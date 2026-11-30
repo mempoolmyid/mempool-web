@@ -551,6 +551,40 @@ a.xic:hover{filter:brightness(1.15)}
 .xb.wa{background:var(--tM)}
 .xb.btc{background:var(--ac);font-family:var(--mo)}
 @media(max-width:700px){.xio{grid-template-columns:minmax(0,1fr);padding:4px 14px 8px}.xmid{transform:rotate(90deg);margin:6px 0}.xth{padding:10px 14px}.xf{padding:10px 14px}}
+
+/* enkul-patch-8 */
+:root{--hds:#299cdb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hds:#233140}}
+:root[data-theme=dark]{--hds:#233140}
+
+/* tanpa efek embos / gradasi pada tombol */
+.obh .obx,.obh .obt{background:var(--hds);text-shadow:none;box-shadow:none}
+.xmid{background:var(--hds);box-shadow:none}
+.ar2{background:var(--ac);box-shadow:none}
+.szb{background:var(--ac)}
+.tl .tp,.tl .ts,.pb .tx,.mk .tx{text-shadow:none}
+.bxc{box-shadow:none}
+.bxc:hover:not([aria-expanded=true]){box-shadow:none}
+.mk .col{box-shadow:none}
+
+/* +N lainnya bisa diklik */
+.xmore{padding:0}
+.xmore summary,.atx .xmore summary{display:block;padding:8px 0;border:0!important;list-style:none;cursor:pointer;color:var(--at);font-size:12.5px;font-weight:500}
+.xmore summary::-webkit-details-marker{display:none}
+.xmore summary::before{content:"▸ "}
+.xmore details[open]>summary::before,details.xmore[open]>summary::before{content:"▾ "}
+.xmore summary:hover{text-decoration:underline;text-underline-offset:3px}
+.xmore ul{list-style:none;margin:0;padding:0}
+.xmore.mu{padding:8px 0;color:var(--mu)}
+
+/* tombol explorer lain */
+.xl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.xlb{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 10px;border:1px solid var(--ln);border-radius:4px;background:var(--th);color:var(--hd);font-size:13px;font-weight:500;line-height:1.25;text-align:center;transition:color .2s,border-color .2s}
+.xlb:hover{color:var(--ac);border-color:var(--ac)}
+.xlb.kurs{background:var(--ac);border-color:var(--ac);color:#fff}
+.xlb.kurs:hover{color:#fff;filter:brightness(1.08)}
+@media(max-width:900px){.xl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.xl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
@@ -771,20 +805,21 @@ applyMB(true)});
 const STY={p2pkh:'P2PKH',p2sh:'P2SH',v0_p2wpkh:'P2WPKH',v0_p2wsh:'P2WSH',v1_p2tr:'P2TR',p2pk:'P2PK'};
 const msig=a=>{const m=/OP_PUSHNUM_(\d+)\b[\s\S]*\bOP_PUSHNUM_(\d+) OP_CHECKMULTISIG/.exec(String(a||''));return m?[+m[1],+m[2]]:null};
 const bdg=(ty,asm)=>{const m=msig(asm);return (STY[ty]?`<span class="tb">${STY[ty]}</span>`:'')+(m?`<span class="tb tm">Multisig ${m[0]} of ${m[1]}</span>`:'')};
-const txCard=(x,full)=>{const vi=x.vin||[],vo=x.vout||[],vb=Math.ceil((x.weight||0)/4)||x.size||0,cb=!!(vi[0]&&vi[0].is_coinbase),lim=full?500:6,tot=vo.reduce((s,v)=>s+(v.value||0),0),st=x.status||{},os=Array.isArray(x.__os)?x.__os:null,
+const txCard=(x,full)=>{const vi=x.vin||[],vo=x.vout||[],vb=Math.ceil((x.weight||0)/4)||x.size||0,cb=!!(vi[0]&&vi[0].is_coinbase),lim=10,tot=vo.reduce((s,v)=>s+(v.value||0),0),st=x.status||{},os=Array.isArray(x.__os)?x.__os:null,
 tip=x.__tip||((Array.isArray(L('bl'))&&L('bl')[0])||{}).height,q=FE();
 const am=v=>{const s=bt(v),m=/^(0\.0*)(\d+)$/.exec(s);return (m?'<span class="z">'+m[1]+'</span>'+m[2]:s)+'<small>BTC</small>'};
 const ad=a=>{a=String(a);const k=Math.min(8,Math.max(4,Math.floor(a.length/4)));return '<a class="xa" href="#explorer" data-x="'+esc(a)+'" title="'+esc(a)+'"><span class="xh">'+esc(a.slice(0,-k))+'</span><span class="xe">'+esc(a.slice(-k))+'</span></a>'};
 const ic=(c,t,id)=>{const sv='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';return id?'<a class="xic '+c+'" href="#tx/'+esc(id)+'" title="'+t+'">'+sv+'</a>':'<span class="xic '+c+'" title="'+t+'">'+sv+'</span>'};
-const inl=vi.slice(0,lim).map(v=>{const p=v.prevout,c=cb||v.is_coinbase;
+const mk=(arr,fn,nm)=>arr.slice(0,lim).map(fn).join('')+(arr.length>lim?'<li class="xmore"><details><summary>+'+f(arr.length-lim)+' '+nm+' lainnya</summary><ul>'+arr.slice(lim,500).map((v,j)=>fn(v,j+lim)).join('')+'</ul>'+(arr.length>500?'<p class="mu" style="margin:0;padding:6px 0">…dan '+f(arr.length-500)+' lagi tidak ditampilkan</p>':'')+'</details></li>':'');
+const inl=mk(vi,v=>{const p=v.prevout,c=cb||v.is_coinbase;
 const who=c?'<span class="xo">Coinbase</span>':p&&p.scriptpubkey_address?ad(p.scriptpubkey_address):'<span class="xo">'+(p&&p.scriptpubkey_type?esc(p.scriptpubkey_type):'—')+'</span>';
 const bd=p&&!c?bdg(p.scriptpubkey_type,v.inner_witnessscript_asm||v.inner_redeemscript_asm||p.scriptpubkey_asm):'';
-return '<li class="xr">'+ic('in','Input')+'<span class="xm">'+who+bd+'</span><em class="xv">'+(p?am(p.value):c?am(tot):'-')+'</em></li>'}).join('')+(vi.length>lim?'<li class="xmore">+'+f(vi.length-lim)+' input lainnya</li>':'');
-const outl=vo.slice(0,lim).map((v,i)=>{const o=os&&os[i],a=v.scriptpubkey_address,nm=v.scriptpubkey_type==='op_return'?'OP_RETURN':'Non-standard';
+return '<li class="xr">'+ic('in','Input')+'<span class="xm">'+who+bd+'</span><em class="xv">'+(p?am(p.value):c?am(tot):'-')+'</em></li>'},'input');
+const outl=mk(vo,(v,i)=>{const o=os&&os[i],a=v.scriptpubkey_address,nm=v.scriptpubkey_type==='op_return'?'OP_RETURN':'Non-standard';
 const who=a?ad(a):'<span class="xo">'+nm+'</span>';
 const bd=a?bdg(v.scriptpubkey_type,v.scriptpubkey_asm):'';
 const icn=!a?ic('',nm):o?(o.spent?ic('sp','Sudah dibelanjakan'+(o.txid?' - buka transaksi yang membelanjakan':''),o.txid):ic('un','Belum dibelanjakan (UTXO)')):ic('','Status belanja belum diketahui');
-return '<li class="xr"><span class="xm">'+who+bd+'</span><em class="xv">'+am(v.value)+'</em>'+icn+'</li>'}).join('')+(vo.length>lim?'<li class="xmore">+'+f(vo.length-lim)+' output lainnya</li>':'');
+return '<li class="xr"><span class="xm">'+who+bd+'</span><em class="xv">'+am(v.value)+'</em>'+icn+'</li>'},'output');
 const rate=vb?x.fee/vb:0,tr=q&&!cb?TC[tierOf(rate,q)]:'var(--ac)',fe=!cb&&x.fee!=null?fiatTx(x.fee):'',cf=st.confirmed&&tip?Math.max(1,tip-st.block_height+1):0;
 const left=cb?'<span class="xch">Coinbase</span><span>Hadiah block + fee</span>':'<span class="xch" style="--c:'+tr+'">'+f2(rate,2)+' sat/vB</span><span>'+f(x.fee)+' sat · '+f(vb)+' vB</span>'+(fe?'<span class="fi">≈ '+fe+'</span>'+inf():'');
 const stb=st.confirmed?'<span class="xb ok">'+(cf?f(cf)+' konfirmasi':'Terkonfirmasi')+'</span>':'<span class="xb wa">Belum terkonfirmasi</span>';
@@ -848,6 +883,16 @@ let TXS=140;
 function txSizeControlsHtml(){return '<div class="txs" role="group" aria-label="Ukuran transaksi">'+[140,250,400].map(n=>'<button type="button" class="obt" data-txs="'+n+'">'+n+'</button>').join('')+'<input id="txs" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="140" aria-label="Ukuran transaksi dalam vB"><span class="txl">vB</span><span class="inf txi" tabindex="0" role="note" aria-label="Total = sat/vB × ukuran transaksi (vB)." data-tip="Total = sat/vB × ukuran transaksi (vB).">i</span></div>'}
 function syncTxSize(){document.querySelectorAll('[data-txs]').forEach(b=>b.classList.toggle('on',+b.dataset.txs===TXS));const i=$('txs');if(i&&document.activeElement!==i)i.value=TXS}
 function setTxSize(v){const n=Math.round(+v);if(!(n>=1&&n<=1e6))return;TXS=n;const z=$('tz');if(z)z.innerHTML=tiersH();syncTxSize()}
+const EXT=[['Mempool.space',{tx:'https://mempool.space/tx/',address:'https://mempool.space/address/',block:'https://mempool.space/block/'}],
+['Blockchair',{tx:'https://blockchair.com/bitcoin/transaction/',address:'https://blockchair.com/bitcoin/address/',block:'https://blockchair.com/bitcoin/block/'}],
+['Blockstream',{tx:'https://blockstream.info/tx/',address:'https://blockstream.info/address/',block:'https://blockstream.info/block/'}],
+['Blockchain.com',{tx:'https://www.blockchain.com/explorer/transactions/btc/',address:'https://www.blockchain.com/explorer/addresses/btc/',block:'https://www.blockchain.com/explorer/blocks/btc/'}],
+['BTCScan',{tx:'https://btcscan.org/tx/',address:'https://btcscan.org/address/',block:'https://btcscan.org/block/'}]];
+function extLinks(kind,id){const u='?utm_source=mempool.my.id',a=(h,l,c)=>'<a class="xlb'+(c?' '+c:'')+'" href="'+h+'" target="_blank" rel="noopener noreferrer">'+l+'</a>';
+return '<nav class="xl" aria-label="Cek di situs lain">'+(kind&&id?EXT.map(e=>a(e[1][kind]+encodeURIComponent(id)+u,'Check on '+e[0])).join(''):'')+a('https://www.coingecko.com/en/coins/bitcoin'+u,'Check Kurs','kurs')+'</nav>'}
+function extSec(kind,id){return '<section class="s"><div class="sb">'+extLinks(kind,id)+'</div></section>'}
+function txKv(x,tp,noId){const st=x.status||{},vb=Math.ceil((x.weight||0)/4)||1,cf=st.confirmed&&tp?tp-st.block_height+1:0;
+return '<dl class="kv bxkv">'+(noId?'':kvr('TXID','<span class="mono wb">'+esc(x.txid)+'</span>'))+kvr('Status',st.confirmed?'<span class="up">Confirmed</span>'+(cf>0?' · '+f(cf)+' konfirmasi':''):'<span class="dw">Unconfirmed</span>')+(st.confirmed?kvr('Block','<a class="lk" href="#block/'+esc(st.block_hash)+'">'+f(st.block_height)+'</a>')+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,2)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+'</dl>'}
 function feeSizeTag(rate){const sat=Math.ceil(rate*TXS);return '<span class="tq"><b>'+f(sat)+' sat</b><small>untuk '+f(TXS)+' vB</small></span>'}
 function feeSizedFoot(rate){const sat=Math.ceil(rate*TXS),r=(L('rates')||{}).rates||{},up=r.usd||(L('all')||{}).price||0;let h='';
 if(up>0){h+='<span>USD: <em>'+mny(sat/1e8*up,'usd')+'</em></span>';if(CUR!=='usd'&&r[CUR]>0)h+='<span>'+esc(CUR.toUpperCase())+': <em>'+mny(sat/1e8*r[CUR],CUR)+'</em></span>'}
@@ -864,7 +909,7 @@ if(mine){const dst=new Map();outs.filter(v=>v.scriptpubkey_address!==q).forEach(
 const rank=m=>[...m.entries()].sort((a,b)=>b[1].v-a[1].v).slice(0,8);return {from:rank(inb),to:rank(out)}}
 function flowPanel(title,desc,list,cls){return '<div class="afc '+cls+'"><h4>'+title+'</h4><p class="cap">'+desc+'</p>'+(list.length?list.map(([a,e])=>'<div class="afr">'+alFull(a)+'<span class="afm">'+bt(e.v)+' BTC · '+f(e.n)+' tx</span></div>').join(''):'<p class="mu" style="margin:6px 0 0">Belum ada pada transaksi terbaru.</p>')+'</div>'}
 function addressTxFeed(q,txs){const row=(a,val,alt)=>'<div class="atr'+(a===q?' me':'')+'">'+(a?alFull(a):'<span class="mu">'+esc(alt||'-')+'</span>')+'<b>'+bt(val)+' BTC</b></div>',
-lst=(arr,mk)=>arr.slice(0,6).map(mk).join('')+(arr.length>6?'<p class="mu atm2">+'+(arr.length-6)+' lainnya</p>':'');
+lst=(arr,mk)=>arr.slice(0,10).map(mk).join('')+(arr.length>10?'<details class="xmore"><summary>+'+(arr.length-10)+' lainnya</summary>'+arr.slice(10,510).map(mk).join('')+'</details>':'');
 return '<div class="atf">'+txs.slice(0,10).map(y=>{const st=y.status||{},vb=Math.ceil((y.weight||0)/4)||1,
 rec=y.vout.reduce((s,v)=>s+(v.scriptpubkey_address===q?v.value:0),0),sp=y.vin.reduce((s,v)=>s+(v.prevout&&v.prevout.scriptpubkey_address===q?v.prevout.value:0),0),net=rec-sp;
 return '<details class="atx '+(net>=0?'rc':'sp')+'"><summary><span class="atn '+(net>=0?'up':'dw')+'">'+(net>=0?'+':'−')+bt(Math.abs(net))+' BTC</span><span class="atm"><a class="mono lk" href="#explorer" data-s="'+esc(y.txid)+'">'+esc(sh(y.txid))+'</a><span class="mu">'+(st.confirmed?'Block '+f(st.block_height)+' · '+dtm(st.block_time):'Unconfirmed')+'</span></span><span class="ats">Fee '+f(y.fee)+' sat · '+f(vb)+' vB · '+f2(y.fee/vb,1)+' sat/vB · '+y.vin.length+' input → '+y.vout.length+' output</span></summary><div class="atb"><div><h4>Input</h4>'+lst(y.vin,v=>row(v.prevout&&v.prevout.scriptpubkey_address,v.prevout?v.prevout.value:0,v.is_coinbase?'Coinbase':'-'))+'</div><div><h4>Output</h4>'+lst(y.vout,v=>row(v.scriptpubkey_address,v.value,v.scriptpubkey_type))+'</div></div></details>'}).join('')+'</div>'}
@@ -872,7 +917,7 @@ function addressResultHtml(q,a,x){const c=a.chain_stats,m=a.mempool_stats,bal=c.
 it=[['Balance',bt(bal)+' BTC'+(fi?'<small class="fia">≈ '+esc(fi)+'</small>':'')],['Total received',bt(c.funded_txo_sum)+' BTC'],['Total sent',bt(c.spent_txo_sum)+' BTC'],['Transactions',f(c.tx_count+m.tx_count)]];
 if(m.tx_count>0)it.push(['Unconfirmed',(um>=0?'+':'−')+bt(Math.abs(um))+' BTC · '+f(m.tx_count)+' tx']);
 const fl=addressFlowData(q,x);
-return '<div class="nums rws">'+it.map(([l,v])=>'<div><b>'+v+'</b><span>'+l+'</span></div>').join('')+'</div><div class="afl">'+flowPanel('Diterima dari','Address pengirim ke address ini',fl.from,'in')+flowPanel('Destinasi','Address penerima dari address ini',fl.to,'out')+'</div><p class="cap" style="margin:26px 0 10px">10 transaksi terakhir</p>'+(x.length?addressTxFeed(q,x):'<p class="mu">Belum ada transaksi.</p>')}
+return '<dl class="kv bxkv">'+it.map(([l,v])=>kvr(l,v)).join('')+'</dl><div class="afl">'+flowPanel('Diterima dari','Address pengirim ke address ini',fl.from,'in')+flowPanel('Destinasi','Address penerima dari address ini',fl.to,'out')+'</div><p class="cap" style="margin:26px 0 10px">10 transaksi terakhir</p>'+(x.length?addressTxFeed(q,x):'<p class="mu">Belum ada transaksi.</p>')}
 let ARG='',BP=0,LASTR='',HFAIL='';
 const hex64=s=>/^[0-9a-fA-F]{64}$/.test(s||'');
 const MS=()=>{const m=L('mn');return m&&Array.isArray(m.slugs)?m.slugs:[]};
@@ -898,13 +943,13 @@ kvr('Median fee',e.medianFee!=null?'~'+f2(e.medianFee,1)+' sat/vB':'')+kvr('Fee 
 kvr('Difficulty',b.difficulty?f2(b.difficulty/1e12,2)+' T':'')+kvr('Nonce',b.nonce!=null?f(b.nonce):'')+kvr('Version','0x'+(b.version>>>0).toString(16))+kvr('Merkle root',`<span class="mono wb">${esc(b.merkle_root)}</span>`)+`</dl>`}
 let th='';
 if(Array.isArray(txs)&&txs.length){const tot=b?b.tx_count:0;th=txs.map(x=>txCard(x,false)).join('')+`<div class="bxpg">${BP>0?`<button type="button" class="btn" data-bp="${BP-BPS}">‹ Sebelumnya</button>`:''}<span class="mu">${f(BP+1)}–${f(BP+txs.length)}${tot?' dari '+f(tot):''}</span>${tot&&BP+BPS<tot?`<button type="button" class="btn" data-bp="${BP+BPS}">Berikutnya ›</button>`:''}</div>`}
-return head('Block'+(b?' '+f(b.height):''))+S('Detail',hd,'',['bi:'+id],`<div class="bxbar">${backButtonHtml()}${bnv}</div>`)+S('Transaksi',th,'',['bt:'+id+':'+BP])};
+return head('Block'+(b?' '+f(b.height):''))+S('Detail',hd,'',['bi:'+id],`<div class="bxbar">${backButtonHtml()}${bnv}</div>`)+S('Transaksi',th,'',['bt:'+id+':'+BP])+extSec('block',id)};
 const txPage=()=>{const id=ARG,x=L('tx:'+id),tp=((Array.isArray(L('bl'))&&L('bl')[0])||{}).height,st=(x&&x.status)||{};let h='';
 if(x){const vb=Math.ceil((x.weight||0)/4)||1,cf=st.confirmed&&tp?tp-st.block_height+1:0;
 h=`<dl class="kv bxkv">`+kvr('TXID',`<span class="mono wb">${esc(x.txid)}</span>`)+kvr('Status',st.confirmed?'<span class="up">Confirmed</span>'+(cf>0?' · '+f(cf)+' konfirmasi':''):'<span class="dw">Unconfirmed</span>')+
 (st.confirmed?kvr('Block',`<a class="lk" href="#block/${esc(st.block_hash)}">${f(st.block_height)}</a>`)+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+
 kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,1)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+`</dl>`}
-return head('Transaksi')+S('Detail',h,'',['tx:'+id],backButtonHtml())+S('Input dan output',x?txCard(Object.assign({},x,{__os:L('os:'+id)}),true):'','',['tx:'+id])};
+return head('Transaksi')+S('Detail',h,'',['tx:'+id],backButtonHtml())+S('Input dan output',x?txCard(Object.assign({},x,{__os:L('os:'+id)}),true):'','',['tx:'+id])+extSec('tx',id)};
 const halvN=bl=>{const t=Array.isArray(bl)&&bl[0]?num(bl[0].height):null;return t==null?null:{t,nx:(Math.floor(t/210000)+1)*210000}};
 const halvingH=(bl,da)=>{const h=halvN(bl);if(!h)return '';const HV=210000,rem=h.nx-h.t,a=da?num(da.timeAvg):null,s=a>0?(a>1e4?a/1e3:a):600,sec=Math.max(480,Math.min(720,s)),eta=new Date(halvingTarget(h.t,rem*sec*1e3)),pg=(h.t%HV)/HV*100;
 return `<div class="prog"><u style="--w:${pg.toFixed(1)}%"></u></div>`+nums([['Progress',pg.toFixed(1)+'%'],['Remaining blocks',f(rem)],['Estimated date',eta.toLocaleDateString('id-ID',{month:'short',year:'numeric'})],['Reward after (BTC)',f2(50/Math.pow(2,h.nx/HV),4)]])+countdownHtml(eta.getTime())};
@@ -1011,7 +1056,7 @@ const opt=sel=>keys.map(k=>`<option value="${k}"${k===sel?' selected':''}>${k.to
 const px=r?['usd','eur','jpy','idr'].filter(k=>r[k]).map(k=>['1 BTC ('+k.toUpperCase()+')',f(r[k])]):[];
 return head('Konverter','Satuan Bitcoin dan kurs fiat.')+
 S('Harga Bitcoin',px.length?nums(px):'',d?`Kurs: ${esc(d.source||'-')}, diperbarui ${hm(d.updatedAt)}.`:'',['rates'])+
-S('BTC ke satuan',`<div class="row">${['BTC','Milli (mBTC)','Bits (µBTC)','Sats','vB'].map((n,i)=>`<div><label for="u${i}">${n}</label><input id="u${i}" data-cv="${i}" inputmode="decimal" value="${i?'':'1'}"></div>`).join('')}<div><label for="rt">Tarif untuk vB (sat/vB)</label><input id="rt" value="${FE()?f2(FE().halfHourFee):'10'}" inputmode="decimal"></div></div>`,'')+
+S('BTC ke satuan',`<div class="row"><div><label for="u5">Harga fiat</label><div style="display:flex;gap:8px"><input id="u5" data-cv="5" inputmode="decimal"><select id="cf" style="width:auto">${opt(keys.indexOf(CUR)>=0?CUR:'usd')}</select></div></div>${['BTC','Milli (mBTC)','Bits (µBTC)','Sats','vB'].map((n,i)=>`<div><label for="u${i}">${n}</label><input id="u${i}" data-cv="${i}" inputmode="decimal" value="${i?'':'1'}"></div>`).join('')}<div><label for="rt">Tarif untuk vB (sat/vB)</label><input id="rt" value="${FE()?f2(FE().halfHourFee):'10'}" inputmode="decimal"></div></div>`,'')+
 S('Fiat ke fiat',r?`<div class="row"><div><label for="fa">Jumlah</label><input id="fa" data-fx value="100" inputmode="decimal"></div><div><label for="ff">Dari</label><select id="ff" data-fx>${opt('usd')}</select></div><div><label for="ft">Ke</label><select id="ft" data-fx>${opt('idr')}</select></div></div><p class="big" id="fr"></p>`:'','',['rates'])},
 
 kontak:()=>head('Kontak','Kirim pesan kepada kami.')+`<section class="s"><div class="sh"><h2>Formulir</h2></div><div class="sb"><form id="cf" style="max-width:520px"><div class="row"><div><label for="cn">Nama</label><input id="cn" name="name" maxlength="100" autocomplete="name" required></div><div><label for="ce">Email</label><input id="ce" name="email" type="email" maxlength="200" autocomplete="email" required></div></div><div style="margin:20px 0"><label for="cm">Pesan</label><textarea id="cm" name="message" rows="5" maxlength="2000" required></textarea></div><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div id="tsb"></div><button class="btn">Kirim pesan</button><p id="cs" role="status"></p></form></div></section>`,
@@ -1021,7 +1066,10 @@ source:()=>head('Sumber data')+S('Sumber',tbl(['Data','Sumber'],[['Fee, mempool,
 
 const U_=[1,1e-3,1e-6,1e-8];let cvT=0;
 const pf=s=>parseFloat(String(s).replace(',','.'))||0;
-function cv(i){if(!$('rt')||!$('u'+i))return;const rt=pf($('rt').value)||1,v=pf($('u'+i).value),b=i<4?v*U_[i]:v*rt*1e-8;for(let k=0;k<5;k++)if(k!=i)$('u'+k).value=+(k<4?b/U_[k]:b*1e8/rt).toFixed(8)}
+function cv(i){if(!$('rt')||!$('u'+i))return;const r=(L('rates')||{}).rates||{},cf=$('cf'),px=cf&&r[cf.value]>0?r[cf.value]:0,rt=pf($('rt').value)||1,v=pf($('u'+i).value),
+nf=(n,d)=>{const s=n.toFixed(d);return s.indexOf('.')<0?s:s.replace(/0+$/,'').replace(/\.$/,'')},b=i===5?(px?v/px:0):i<4?v*U_[i]:v*rt*1e-8;
+for(let k=0;k<5;k++)if(k!==i)$('u'+k).value=nf(k<4?b/U_[k]:b*1e8/rt,8);
+if(i!==5&&$('u5'))$('u5').value=px?nf(b*px,cf.value==='idr'||cf.value==='jpy'?0:2):''}
 function fx(){const r=(L('rates')||{}).rates;if(!r||!$('fa')||!$('fr'))return;const a=pf($('fa').value),from=$('ff').value,to=$('ft').value;$('fr').textContent=f2(a/r[from]*r[to])+' '+to.toUpperCase()}
 
 let org=null,pend=null;
@@ -1032,12 +1080,12 @@ if(/^bc1/i.test(q))q=q.toLowerCase();
 try{if(ADDR_RE.test(q)){const[a,x]=await Promise.all([gj('/address/'+q),gj('/address/'+q+'/txs')]),c=a.chain_stats,m=a.mempool_stats;
 t='Address';b=addressResultHtml(q,a,x)}
 else if(HEX_RE.test(q)){let x=null;try{x=await gj('/tx/'+q)}catch(e){if(e.status!==404)throw e}
-if(x){t='Transaction';const vb=x.weight/4,[os,bl]=await Promise.all([gj('/tx/'+q+'/outspends').catch(()=>null),gj('/v1/blocks').catch(()=>null)]);if(Array.isArray(os))x.__os=os;if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.__tip=bl[0].height;b=nums([['Status',x.status.confirmed?'Block '+f(x.status.block_height):'Unconfirmed'],['Size',f(vb)+' vB'],['Weight',f(x.weight)+' WU'],['Locktime',f(x.locktime)]])+'<div style="height:22px"></div>'+txCard(x,true)}
+if(x){t='Transaction';const [os,bl]=await Promise.all([gj('/tx/'+q+'/outspends').catch(()=>null),gj('/v1/blocks').catch(()=>null)]);if(Array.isArray(os))x.__os=os;if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.__tip=bl[0].height;b=txKv(x,x.__tip,1)+'<p class="pt" style="margin:24px 0 12px">Input dan output</p>'+txCard(x,true)}
 else{const k=await gj('/block/'+q);t='Block '+k.height;b=blkx(k)}}
 else if(/^\d{1,7}$/.test(q)){const k=await gj('/block/'+(await gtx('/block-height/'+q)).trim());t='Block '+k.height;b=blkx(k)}
 else throw {status:400}}
 catch(e){el.innerHTML='<p class="dw" style="margin-top:20px">'+(e&&e.status===429?'Terlalu banyak pencarian. Tunggu semenit lalu coba lagi.':'Tidak ditemukan atau API tidak dapat diakses. Coba address, TXID, block hash, atau block height.')+'</p>';return}
-XQ=q;el.innerHTML=`<div class="res pg"><div class="resh"><h3>${esc(t)}</h3>${backButtonHtml()}</div><p class="mono qrow"><span>${esc(q)}</span><button type="button" class="cpb" data-copy="${esc(q)}">Salin</button></p>${org&&q!==org?`<p><button type="button" class="btn" data-back>↩ Kembali ke pencarian awal</button> <span class="cap">${esc(org.slice(0,24))}…</span></p>`:''}${b}</div>`}
+XQ=q;el.innerHTML=`<div class="res pg"><div class="resh"><h3>${esc(t)}</h3>${backButtonHtml()}</div><p class="mono qrow"><span>${esc(q)}</span><button type="button" class="cpb" data-copy="${esc(q)}">Salin</button></p>${org&&q!==org?`<p><button type="button" class="btn" data-back>↩ Kembali ke pencarian awal</button> <span class="cap">${esc(org.slice(0,24))}…</span></p>`:''}${b}${extLinks(ADDR_RE.test(q)?'address':HEX_RE.test(q)?(t==='Transaction'?'tx':'block'):'',q)}</div>`}
 function go(){const v=$('q').value.trim().replace(/[<>&"'\s]/g,'');if(!v)return;if(/^\d{1,7}$/.test(v)){pushHistory();location.hash='#block/'+v;return}if(XQ)pushHistory();org=v;show(v)}
 function gx(q){pushHistory();pend=q;if(location.hash==='#explorer')route();else location.hash='#explorer'}
 
@@ -1105,7 +1153,7 @@ const t=e.target.closest&&e.target.closest('[data-x],[data-s],[data-back]');if(!
 if(t.hasAttribute('data-back')){trimHistoryTo(org);show(org);return}
 e.preventDefault();if(t.dataset.x!=null)gx(t.dataset.x);else{pushHistory();show(t.dataset.s);scrollTo({top:0})}});
 document.addEventListener('submit',e=>{const t=e.target;if(t.id==='xf'){e.preventDefault();go()}else if(t.id==='cf'){e.preventDefault();sendC(t)}});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv!=null){cvT=1;cv(+t.dataset.cv)}else if(t.id==='rt'){cvT=1;cv(0)}else if(t.dataset&&t.dataset.fx!=null)fx()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv!=null){cvT=1;cv(+t.dataset.cv)}else if(t.id==='rt'||t.id==='cf'){cvT=1;cv(0)}else if(t.dataset&&t.dataset.fx!=null)fx()});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bp]');if(!t)return;BP=+t.dataset.bp||0;route()});
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
