@@ -114,6 +114,7 @@ const ROUTES = [
   { re: new RegExp('^/address/' + ADDR + '$'), lookup: true },
   { re: new RegExp('^/address/' + ADDR + '/txs$'), lookup: true },
   { re: new RegExp('^/tx/' + HEX64 + '$'), lookup: true },
+  { re: new RegExp('^/tx/' + HEX64 + '/outspends$'), ttl: 60, lookup: true },
   { re: new RegExp('^/block/' + HEX64 + '$'), lookup: true },
   { re: /^\/block-height\/\d{1,7}$/, lookup: true, text: true },
 ];
