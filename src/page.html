@@ -614,6 +614,32 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .xsw:hover{border-color:var(--ac)}
 .xsw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:600px){.fxr{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)}.fxr>div:first-child{grid-column:1/-1}}
+
+/* enkul-patch-12 */
+/* dropdown Fiat ke fiat: highlight hover bawaan browser (terbaca) + ikut tema */
+#ff,#ft{color-scheme:light dark}
+:root[data-theme=light] #ff,:root[data-theme=light] #ft{color-scheme:light}
+:root[data-theme=dark] #ff,:root[data-theme=dark] #ft{color-scheme:dark}
+#ff option,#ft option,#ff option:checked,#ft option:checked,#ff option:hover,#ft option:hover{background:revert;color:revert}
+
+/* kalkulator kirim BTC */
+.row .seg{display:inline-flex;border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.row .seg label{position:relative;margin:0;padding:9px 16px;border-right:1px solid var(--ln);color:var(--mu);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s,color .2s}
+.row .seg label:last-child{border-right:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.row .seg label:has(input:checked){background:var(--ac);color:#fff}
+.row .seg label:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:-2px}
+.kout{display:grid;margin-top:20px;border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 14px;border-bottom:1px dashed var(--ln)}
+.kr:last-child{border-bottom:0}
+.kr>span{align-self:center;color:var(--mu);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.kr>b{text-align:right;font:600 15px var(--mo);color:var(--hd);overflow-wrap:anywhere}
+.kr>small{grid-column:1/-1;text-align:right;color:var(--ok);font-size:12px}
+.kr.rc{background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.kr.rc>b{font-size:18px;color:var(--ac)}
+.kr.wr>b{color:var(--bad)}
+.kmh{margin:10px 0 0;color:var(--mu);font-size:12.5px;line-height:1.5}
+.dsc{margin:14px 0 0;padding:12px 16px 12px 30px;border-radius:6px;background:var(--th);color:var(--mu);font-size:12.5px;line-height:1.65}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
@@ -1091,14 +1117,14 @@ const kap=d?`Kurs: ${esc(d.source||'-')}, diperbarui ${hm(d.updatedAt)}.`:'';
 return head('Konverter','Satuan Bitcoin dan kurs fiat.')+
 S('Harga Bitcoin',px.length?nums(px):'',kap,['rates'])+
 S('BTC ke satuan',`<div class="row">${['BTC','Milli (mBTC)','Bits (µBTC)','Sats','mSat (Lightning)','Nilai ('+CUR.toUpperCase()+')'].map((n,i)=>`<div><label for="u${i}">${n}</label><input id="u${i}" data-cv="${i}" inputmode="decimal" value="${i===0?'1':''}"></div>`).join('')}</div>`,'',['rates'])+
-S('Fiat ke fiat',r?`<div class="row fxr"><div><label for="fa">Jumlah</label><input id="fa" data-fx value="1" inputmode="decimal"></div><div><label for="ff">Dari</label><select id="ff" data-fx>${opt('usd')}</select></div><div><button type="button" class="xsw" data-swap aria-label="Tukar mata uang" title="Tukar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button></div><div><label for="ft">Ke</label><select id="ft" data-fx>${opt('idr')}</select></div></div><p class="big" id="fr"></p>`:'',kap.replace('diperbarui','snapshot'),['rates'])},
+S('Fiat ke fiat',r?`<div class="row fxr"><div><label for="fa">Jumlah</label><input id="fa" data-fx value="1" inputmode="decimal"></div><div><label for="ff">Dari</label><select id="ff" data-fx>${opt('usd')}</select></div><div><button type="button" class="xsw" data-swap aria-label="Tukar mata uang" title="Tukar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button></div><div><label for="ft">Ke</label><select id="ft" data-fx>${opt('idr')}</select></div></div><p class="big" id="fr"></p>`:'',kap.replace('diperbarui','snapshot'),['rates'])+S('Kalkulator kirim BTC',`<div class="row"><div><label for="k0">Jumlah (BTC)</label><input id="k0" data-kc="0" inputmode="decimal" value="${fl(0.01,8)}"></div><div><label for="k1">Nilai (${CUR.toUpperCase()})</label><input id="k1" data-kc="1" inputmode="decimal"></div><div><label for="kr">Ongkos (sat/vB)</label><input id="kr" data-kc="2" inputmode="decimal" value="${FE()&&FE().halfHourFee>0?fl(FE().halfHourFee,2):'10'}"></div><div><label for="ks">Ukuran transaksi (vB)</label><input id="ks" data-kc="3" inputmode="decimal" value="${TXS||250}"></div><div style="grid-column:1/-1"><label>Biaya jaringan</label><div class="seg" role="radiogroup" aria-label="Biaya jaringan"><label><input type="radio" name="km" value="in" data-kc="m" checked>Include fee</label><label><input type="radio" name="km" value="ex" data-kc="m">Exclude fee</label></div></div></div><div class="kout" id="kout"></div><p class="kmh" id="kmh"></p><ul class="dsc"><li>Harga bisa berubah sewaktu-waktu.</li><li>Harga estimasi sesuai snapshot terakhir${d?' ('+hm(d.updatedAt)+')':''}.</li><li>Kalkulator hanya estimasi, tidak termasuk biaya atau potongan yang dipungut penerima.</li></ul>`,'',['rates'])},
 
 kontak:()=>head('Kontak','Kirim pesan kepada kami.')+`<section class="s"><div class="sh"><h2>Formulir</h2></div><div class="sb"><form id="cf" style="max-width:520px"><div class="row"><div><label for="cn">Nama</label><input id="cn" name="name" maxlength="100" autocomplete="name" required></div><div><label for="ce">Email</label><input id="ce" name="email" type="email" maxlength="200" autocomplete="email" required></div></div><div style="margin:20px 0"><label for="cm">Pesan</label><textarea id="cm" name="message" rows="5" maxlength="2000" required></textarea></div><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div id="tsb"></div><button class="btn">Kirim pesan</button><p id="cs" role="status"></p></form></div></section>`,
 
 about:()=>head('About')+S('Tentang '+esc(SITE),`<p style="margin:0">${esc(SITE)} menampilkan fee, mempool, block, mining dan statistik jaringan Bitcoin.</p>`),
 source:()=>head('Sumber data')+S('Sumber',tbl(['Data','Sumber'],[['Fee, mempool, block, mining, Lightning','mempool.space'],['Cadangan fee','blockstream.info'],['Harga dan kurs','mempool.space, Coinbase, CoinGecko, Indodax']]))};
 
-const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0;
+const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0,KM='in',KL=0;
 const NFS=(()=>{try{const p=new Intl.NumberFormat(undefined).formatToParts(1234567.5);return{g:(p.find(x=>x.type==='group')||{}).value||',',d:(p.find(x=>x.type==='decimal')||{}).value||'.'}}catch(e){return{g:',',d:'.'}}})();
 const NFC={};
 const fl=(n,d)=>(NFC[d]||(NFC[d]=new Intl.NumberFormat(undefined,{maximumFractionDigits:d,minimumFractionDigits:0}))).format(n);
@@ -1106,6 +1132,14 @@ const fd=(n,c)=>n>=1?(['idr','jpy','krw','vnd'].indexOf(c)>=0?0:2):(n>0?6:0);
 const pf=s=>{let t=String(s).replace(/[\s\u00a0\u202f']/g,'');if(!t)return 0;const g=NFS.g.replace(/[\s\u00a0\u202f']/g,''),d=NFS.d;
 if(g&&t.indexOf(d)<0){const i=t.indexOf(g);if(i>=0&&i===t.lastIndexOf(g)&&t.length-i-1!==3&&/^\d+$/.test(t.slice(i+1)))t=t.replace(g,d)}
 if(g)t=t.split(g).join('');if(d!=='.')t=t.replace(d,'.');return parseFloat(t)||0};
+function kcApply(){const e=document.querySelector('input[name=km][value='+KM+']');if(e)e.checked=true}
+function kc(i){if(!$('k0')||!$('kout'))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0,U=CUR.toUpperCase();
+const amt=i===1&&px?pf($('k1').value)/px:pf($('k0').value);
+if(i===1&&px)$('k0').value=fl(amt,8);else $('k1').value=px?fl(amt*px,fd(amt*px,CUR)):'';
+const rate=pf($('kr').value),sz=pf($('ks').value),fee=Math.ceil(rate*sz),fb=fee/1e8,inc=KM==='in',total=inc?amt:amt+fb,recv=inc?Math.max(0,amt-fb):amt,warn=inc&&amt>0&&amt<=fb;
+const fi=x=>px?'≈ '+fl(x*px,fd(x*px,CUR))+' '+U:'',row=(l,b,sat,cls)=>'<div class="kr'+(cls||'')+'"><span>'+l+'</span><b>'+fl(b,8)+' BTC</b><small>'+fl(sat,0)+' sat'+(px?' · '+fi(b):'')+'</small></div>';
+$('kout').innerHTML=row('Ongkos jaringan',fb,fee)+row('Total keluar dari wallet',total,Math.round(total*1e8))+row('Estimasi diterima',recv,Math.round(recv*1e8),' rc'+(warn?' wr':''));
+$('kmh').textContent=(inc?'Include fee: ongkos dipotong dari jumlah yang dikirim.':'Exclude fee: ongkos ditambahkan di atas jumlah, penerima menerima jumlah penuh.')+(warn?' Jumlah lebih kecil dari ongkos, penerima tidak menerima apa pun.':'')}
 function cv(i){if(!$('u'+i))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0;if(i===5&&!px)return;
 const v=pf($('u'+i).value),b=i===5?v/px:v*U_[i];
 for(let k=0;k<5;k++)if(k!==i)$('u'+k).value=fl(b/U_[k],UD[k]);
@@ -1157,7 +1191,7 @@ const capVals=o=>{const m={};o.querySelectorAll('input[id],select[id],textarea[i
 const restVals=(n,m)=>Object.keys(m).forEach(id=>{const e=n.querySelector('#'+id);if(e)e.value=m[id]});
 const stamp=a=>[...a.children].forEach(n=>{n.dataset.h=hash(n.innerHTML)});
 const render=r=>{try{return P[r]()}catch(e){console.error(e);return '<section class="s"><div class="sh"><h2>Terjadi kesalahan</h2></div><div class="sb"><p class="na">Halaman gagal ditampilkan karena data dari sumber tidak sesuai format. Coba muat ulang.</p></div></section>'}};
-function after(){if(cur==='konverter'){cv(CVL);fx()}if(cur==='fee'){applyG();applyOB(false)}if(cur==='mining')applyMB(false);tickCountdowns();syncTxSize()}
+function after(){if(cur==='konverter'){cv(CVL);fx();kcApply();kc(KL)}if(cur==='fee'){applyG();applyOB(false)}if(cur==='mining')applyMB(false);tickCountdowns();syncTxSize()}
 function paint(whole){const a=$('app');if(!a)return;const html=render(cur);
 if(whole){a.innerHTML=html;stamp(a);tkUi();after();return}
 const t=document.createElement('div');t.innerHTML=html;const nw=[...t.children],od=[...a.children];
@@ -1194,7 +1228,7 @@ if(t.hasAttribute('data-back')){trimHistoryTo(org);show(org);return}
 e.preventDefault();if(t.dataset.x!=null)gx(t.dataset.x);else{pushHistory();show(t.dataset.s);scrollTo({top:0})}});
 document.addEventListener('submit',e=>{const t=e.target;if(t.id==='xf'){e.preventDefault();go()}else if(t.id==='cf'){e.preventDefault();sendC(t)}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-swap]');if(!b)return;const a=$('ff'),c=$('ft');if(!a||!c)return;const v=a.value;a.value=c.value;c.value=v;fx()});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv!=null){cvT=1;CVL=+t.dataset.cv;cv(CVL)}else if(t.dataset&&t.dataset.fx!=null)fx()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv!=null){cvT=1;CVL=+t.dataset.cv;cv(CVL)}else if(t.dataset&&t.dataset.fx!=null)fx();else if(t.dataset&&t.dataset.kc!=null){if(t.name==='km')KM=t.value;else if(+t.dataset.kc<2)KL=+t.dataset.kc;kc(KL)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bp]');if(!t)return;BP=+t.dataset.bp||0;route()});
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
