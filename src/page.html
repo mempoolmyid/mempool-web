@@ -640,6 +640,27 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .kr.wr>b{color:var(--bad)}
 .kmh{margin:10px 0 0;color:var(--mu);font-size:12.5px;line-height:1.5}
 .dsc{margin:14px 0 0;padding:12px 16px 12px 30px;border-radius:6px;background:var(--th);color:var(--mu);font-size:12.5px;line-height:1.65}
+
+/* enkul-patch-13 */
+/* Explorer: form pencarian (class lama "sr" bentrok dengan .sr sembunyi) + Statistics */
+.xsf{display:flex;gap:12px;align-items:stretch}
+.xsi{position:relative;flex:1;min-width:0}
+.xsi svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.xsi input{width:100%;height:46px;padding:0 14px 0 42px;font-size:15px}
+.xsf .btn{height:46px;padding:0 28px}
+.xsh{margin:12px 0 0;color:var(--mu);font-size:12.5px;line-height:1.6}
+.xsh code{padding:1px 6px;border-radius:4px;background:var(--th);font-family:var(--mo);font-size:12px;color:var(--hd)}
+.xsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.xst{padding:18px;border:1px solid var(--ln);border-radius:8px;background:var(--bg2)}
+.xsl{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.xsc{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:var(--chip,var(--th));color:var(--ac)}
+.xsc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xsv{display:block;margin:14px 0 4px;font-size:clamp(20px,2.3vw,26px);font-weight:600;line-height:1.2;color:var(--hd);overflow-wrap:anywhere}
+.xsv small{margin-left:6px;font-size:13px;font-weight:600;color:var(--mu)}
+.xss{margin:0;color:var(--mu);font-size:12.5px;line-height:1.55}
+.xsp{height:6px;margin-top:14px;border-radius:99px;background:var(--ln);overflow:hidden}
+.xsp i{display:block;height:100%;border-radius:99px;background:var(--ac)}
+@media(max-width:600px){.xsf{flex-wrap:wrap}.xsf .btn{width:100%}}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
@@ -684,7 +705,7 @@ block:()=>[['bl','/v1/blocks'],['mn','/api/miners']].concat(hex64(ARG)?[['bi:'+A
 tx:()=>[['bl','/v1/blocks'],['tx:'+ARG,'/tx/'+ARG],['os:'+ARG,'/tx/'+ARG+'/outspends']],
 'stats-non':[['mp','/mempool'],['bl','/v1/blocks'],['sw','/v1/mining/blocks/sizes-weights/1m'],['st','/v1/statistics/2h']],
 'stats-ln':[['lh','/v1/lightning/statistics/3m'],['ll','/v1/lightning/statistics/latest'],['isp','/v1/lightning/nodes/isp-ranking'],['cn','/v1/lightning/nodes/countries']],
-konverter:[['rates','/api/rates']]};
+explorer:[['bl','/v1/blocks']],konverter:[['rates','/api/rates']]};
 
 try{const b=JSON.parse($('boot').textContent);if(b&&b.fees)Cc.all={t:Date.now(),v:b}}catch(e){}
 
@@ -1107,7 +1128,8 @@ S('Channels statistics',x?nums([['Channels',f(x.channel_count)],['Avg capacity',
 S('Lightning network history',ch(hs?line([lh.map(y=>y.channel_count),lh.map(y=>y.node_count)],[C[1],C[0]],220,lb):NA)+lg([['Channel',C[1]],['Node',C[0]]]),'3 bulan',['lh'])},
 
 explorer:()=>head('Explorer','Cari address, TXID, block hash, atau block height di Bitcoin mainnet (live).')+
-`<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="sr" id="xf"><div style="flex:1"><label for="q">Address / TXID / block hash / block height</label><input id="q" placeholder="bc1q… atau 64 hex atau 912340" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="btn">Cari</button></form><div id="rs" aria-live="polite"></div></div></section>`,
+`<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="xsf" id="xf" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-label="Address, TXID, block hash, atau block height" placeholder="Cari address, TXID, block hash, atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="btn">Cari</button></form><p class="xsh">Contoh: <code>bc1q…</code> (address), 64 karakter hex (TXID atau block hash), atau <code>912340</code> (block height).</p><div id="rs" aria-live="polite"></div></div></section>`+
+S('Statistics',xstats(),xcap(),['bl']),
 
 konverter:()=>{const d=L('rates'),r=d&&d.rates;
 const ord=['usd','idr','eur','jpy','gbp','sgd'],keys=r?ord.filter(k=>r[k]).concat(Object.keys(r).filter(k=>ord.indexOf(k)<0).sort()):[];
@@ -1132,6 +1154,20 @@ const fd=(n,c)=>n>=1?(['idr','jpy','krw','vnd'].indexOf(c)>=0?0:2):(n>0?6:0);
 const pf=s=>{let t=String(s).replace(/[\s\u00a0\u202f']/g,'');if(!t)return 0;const g=NFS.g.replace(/[\s\u00a0\u202f']/g,''),d=NFS.d;
 if(g&&t.indexOf(d)<0){const i=t.indexOf(g);if(i>=0&&i===t.lastIndexOf(g)&&t.length-i-1!==3&&/^\d+$/.test(t.slice(i+1)))t=t.replace(g,d)}
 if(g)t=t.split(g).join('');if(d!=='.')t=t.replace(d,'.');return parseFloat(t)||0};
+function btcMined(h){let s=0,r=5e9,n=h+1;while(n>0&&r>0){const c=Math.min(n,210000);s+=c*r;n-=c;r=Math.floor(r/2)}return s/1e8}
+function xblk(){const bl=L('bl');return Array.isArray(bl)&&bl.length&&bl[0].height>0?bl:null}
+function xcap(){const b=xblk();return b?'Dihitung dari block terbaru #'+f(b[0].height)+'.':''}
+function xstats(){const b=xblk();if(!b)return '';const h=b[0].height,mined=btcMined(h),mx=btcMined(7e6),pc=mined/mx*100;
+const tc=b.reduce((s,x)=>s+(x.tx_count||0),0)/b.length;
+const fb=b.filter(x=>x.extras&&x.extras.totalFees!=null&&x.tx_count>0),ft=fb.reduce((s,x)=>s+x.extras.totalFees,0),fn=fb.reduce((s,x)=>s+x.tx_count,0),avgTx=fn?ft/fn:0,avgBlk=fb.length?ft/fb.length:0,fi=avgTx?fiatTx(avgTx):'';
+const ic=p=>'<span class="xsc"><svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg></span>';
+const card=(i,l,v,sub,x)=>'<div class="xst"><div class="xsl">'+ic(i)+l+'</div><b class="xsv">'+v+'</b><p class="xss">'+sub+'</p>'+(x||'')+'</div>';
+return '<div class="xsg">'
++card('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4H10m0 0h4.2a1.7 1.7 0 0 1 0 3.4H9.5"/>','Bitcoin supply',fl(21e6,0)+'<small>BTC</small>','Batas maksimum, tidak akan bertambah. Secara teknis '+fl(mx,4)+' BTC.')
++card('<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 3.6"/>','Circulating supply',fl(mined,2)+'<small>BTC</small>',fl(pc,2)+'% dari batas · sisa '+fl(mx-mined,0)+' BTC belum ditambang. Termasuk koin yang hilang atau tidak aktif.','<div class="xsp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc.toFixed(2)+'"><i style="width:'+pc.toFixed(2)+'%"></i></div>')
++card('<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>','Daily transactions','≈ '+fl(tc*144,0),'Estimasi dari '+b.length+' block terakhir (rata-rata '+fl(tc,0)+' transaksi per block × 144 block per hari).')
++card('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/>','Average fees',fl(avgTx,0)+'<small>sat / transaksi</small>',(fi?'≈ '+fi+' · ':'')+'rata-rata '+fl(avgBlk/1e8,4)+' BTC fee per block.')
++'</div>'}
 function kcApply(){const e=document.querySelector('input[name=km][value='+KM+']');if(e)e.checked=true}
 function kc(i){if(!$('k0')||!$('kout'))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0,U=CUR.toUpperCase();
 const amt=i===1&&px?pf($('k1').value)/px:pf($('k0').value);
