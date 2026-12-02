@@ -694,12 +694,11 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .kc2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;margin-top:20px}
 @media(max-width:600px){.kc2{grid-template-columns:repeat(2,minmax(0,1fr))}.kmd{grid-column:1/-1}}
 
-/* peta channel Lightning */
-.lmw{position:relative}
-.lmw canvas{display:block;width:100%;height:260px;border:1px solid var(--ln);border-radius:8px;background:var(--bg2)}
-.lmo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
-.lmo p,.lmn{margin:0;max-width:440px;color:var(--mu);font-size:13px;line-height:1.6}
-.lmn{margin-top:10px;max-width:none}
+
+/* enkul-patch-16 */
+/* kalkulator: tombol mode biaya sejajar dengan input */
+.kmd .seg{display:flex;width:max-content;max-width:100%;height:51px}
+.kmd .seg label{display:flex;align-items:center;padding:0 16px}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
@@ -1166,8 +1165,7 @@ S('Lightning network capacity',ch(hs?line([lh.map(y=>y.total_capacity/1e8)],[C[0
 S('Top ISPs hosting LN nodes',ispR?hb(ispR.map(r=>[r[0],r[1]]))+tbl(['#','ISP','Share','Nodes','Capacity (BTC)'],ispR.map((r,i)=>[i+1,esc(r[0]),tcap?f2(r[3]/tcap*100,1)+'%':'-',f(r[2]),f(r[1])])):'','Top 10 berdasarkan capacity, node Tor tidak dihitung.',['isp'])+
 S('Lightning nodes per country',cnR?hb(cnR.map(r=>[r[0],r[1]]))+tbl(['#','Country','Nodes','Share'],cnR.map((r,i)=>[i+1,esc(r[0]),f(r[1]),r[2]?f2(r[2],1)+'%':'-'])):'','',['cn'])+
 S('Network statistics',x?nums([['Nodes',f(x.node_count)],['Tor nodes',f(x.tor_nodes)],['Clearnet',f(x.clearnet_nodes)],['Median fee rate',x.med_fee_rate+' ppm']]):'','',['ll'])+
-S('Channels statistics',x?nums([['Channels',f(x.channel_count)],['Avg capacity',(x.avg_capacity/1e8).toFixed(3)+' BTC'],['Median capacity',(x.med_capacity/1e8).toFixed(3)+' BTC'],['Median base fee',(x.med_base_fee_mtokens/1000).toFixed(0)+' sat']]):'','',['ll'])+
-S('Lightning Nodes Channels World Map',lmHtml(),'',[])},
+S('Channels statistics',x?nums([['Channels',f(x.channel_count)],['Avg capacity',(x.avg_capacity/1e8).toFixed(3)+' BTC'],['Median capacity',(x.med_capacity/1e8).toFixed(3)+' BTC'],['Median base fee',(x.med_base_fee_mtokens/1000).toFixed(0)+' sat']]):'','',['ll'])},
 
 explorer:()=>head('Explorer','Cari address, TXID, block hash, atau block height di Bitcoin mainnet (live).')+
 `<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="xsf" id="xf" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-label="Address, TXID, block hash, atau block height" placeholder="Cari address, TXID, block hash, atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="btn">Cari</button></form><p class="xsh">Contoh: <code>bc1q…</code> (address), 64 karakter hex (TXID atau block hash), atau <code>912340</code> (block height).</p><div id="rs" aria-live="polite"></div></div></section>`+
@@ -1234,15 +1232,6 @@ function jkCheck(b){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?
 JKN++;const rep=s=>s.replace('%C',fl(circ,0)).replace('%B',fl(b,0));
 if(JKN>=3){JKN=0;JKP=0;jkShow('Sudah tiga kali, cukup!','Ini kalkulator, bukan mesin pencetak Bitcoin. Semua isian aku reset ke 0. Silakan mulai lagi dengan angka yang masuk akal.','😡');CVL=0;for(let k=0;k<6;k++)if($('u'+k))$('u'+k).value='0';cv(0);return}
 const a=JKT[lv===2?'m':'c'],x=a[(JKN-1)%a.length];jkShow(rep(x[0]),rep(x[1]),lv===2?'🤯':'😅')}
-let LMD=null,LMB=0,LMF=0;
-function lmHtml(){return '<div class="lmw"><canvas id="lmc" aria-label="Peta node dan channel Lightning"></canvas>'+(LMD?'<p class="lmn">'+f(LMD.nd.length)+' node dan '+f(LMD.ch.length)+' channel dengan lokasi yang diketahui. Data dari mempool.space.</p>':'<div class="lmo" id="lmo"><p>'+(LMF?'Peta belum bisa dimuat (data tidak tersedia atau diblokir).':'Peta memuat data channel dari mempool.space (beberapa MB). Data diambil langsung oleh browser Anda, tidak lewat worker, jadi tidak memakai jatah harian.')+'</p><button type="button" class="btn" data-lm>'+(LMF?'Coba lagi':'Muat peta')+'</button></div>')+'</div>'}
-function lmLoad(){if(LMD||LMB)return;LMB=1;LMF=0;const o=$('lmo');if(o)o.innerHTML='<p>Memuat data peta…</p>';
-fetch('https://mempool.space/api/v1/lightning/channels-geo').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{if(!Array.isArray(a))throw 0;const ch=[],nd=new Map();for(const c of a){if(!Array.isArray(c)||c.length<8)continue;const x1=c[2],y1=c[3],x2=c[6],y2=c[7];if(typeof x1!='number'||typeof y1!='number'||typeof x2!='number'||typeof y2!='number')continue;ch.push([x1,y1,x2,y2]);nd.set(c[0],[x1,y1]);nd.set(c[4],[x2,y2])}if(!ch.length)throw 0;LMD={ch:ch,nd:Array.from(nd.values())}}).catch(()=>{LMD=null;LMF=1}).then(()=>{LMB=0;sched()})}
-function lmDraw(){const cv=$('lmc');if(!cv||!LMD)return;const w=Math.max(280,cv.parentNode.clientWidth),h=Math.round(w*.5),dp=window.devicePixelRatio||1;cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);cv.style.height=h+'px';const g=cv.getContext('2d');if(!g)return;g.scale(dp,dp);
-const cs=getComputedStyle(document.documentElement),ln=cs.getPropertyValue('--ln').trim()||'#ccc',ac=cs.getPropertyValue('--ac').trim()||'#299cdb',X=lo=>(lo+180)/360*w,Y=la=>(83-la)/141*h;
-g.strokeStyle=ln;g.lineWidth=1;g.globalAlpha=.7;g.beginPath();for(let lo=-150;lo<=150;lo+=30){g.moveTo(X(lo),0);g.lineTo(X(lo),h)}for(let la=-30;la<=60;la+=30){g.moveTo(0,Y(la));g.lineTo(w,Y(la))}g.stroke();
-g.globalAlpha=.07;g.strokeStyle=ac;g.lineWidth=.6;g.beginPath();for(const c of LMD.ch){g.moveTo(X(c[0]),Y(c[1]));g.lineTo(X(c[2]),Y(c[3]))}g.stroke();
-g.globalAlpha=.85;g.fillStyle=ac;for(const n of LMD.nd)g.fillRect(X(n[0])-.8,Y(n[1])-.8,1.8,1.8);g.globalAlpha=1}
 function kcApply(){const e=document.querySelector('input[name=km][value='+KM+']');if(e)e.checked=true}
 function kc(i){if(!$('k0')||!$('kout'))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0,U=CUR.toUpperCase();
 const amt=i===1&&px?pf($('k1').value)/px:pf($('k0').value);
@@ -1302,7 +1291,7 @@ const capVals=o=>{const m={};o.querySelectorAll('input[id],select[id],textarea[i
 const restVals=(n,m)=>Object.keys(m).forEach(id=>{const e=n.querySelector('#'+id);if(e)e.value=m[id]});
 const stamp=a=>[...a.children].forEach(n=>{n.dataset.h=hash(n.innerHTML)});
 const render=r=>{try{return P[r]()}catch(e){console.error(e);return '<section class="s"><div class="sh"><h2>Terjadi kesalahan</h2></div><div class="sb"><p class="na">Halaman gagal ditampilkan karena data dari sumber tidak sesuai format. Coba muat ulang.</p></div></section>'}};
-function after(){if(cur==='konverter'){cv(CVL);fx();kcApply();kc(KL);cdDraw()}if(cur==='stats-ln')lmDraw();if(cur==='fee'){applyG();applyOB(false)}if(cur==='mining')applyMB(false);tickCountdowns();syncTxSize()}
+function after(){if(cur==='konverter'){cv(CVL);fx();kcApply();kc(KL);cdDraw()}if(cur==='fee'){applyG();applyOB(false)}if(cur==='mining')applyMB(false);tickCountdowns();syncTxSize()}
 function paint(whole){const a=$('app');if(!a)return;const html=render(cur);
 if(whole){a.innerHTML=html;stamp(a);tkUi();after();return}
 const t=document.createElement('div');t.innerHTML=html;const nw=[...t.children],od=[...a.children];
@@ -1338,9 +1327,8 @@ const t=e.target.closest&&e.target.closest('[data-x],[data-s],[data-back]');if(!
 if(t.hasAttribute('data-back')){trimHistoryTo(org);show(org);return}
 e.preventDefault();if(t.dataset.x!=null)gx(t.dataset.x);else{pushHistory();show(t.dataset.s);scrollTo({top:0})}});
 document.addEventListener('submit',e=>{const t=e.target;if(t.id==='xf'){e.preventDefault();go()}else if(t.id==='cf'){e.preventDefault();sendC(t)}});
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-lm]')){lmLoad();return}const t=e.target.closest&&e.target.closest('[data-tf]');if(t&&CDF[t.dataset.tf]){CDT=t.dataset.tf;document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x===t));cdDraw();return}const j=e.target.closest&&(e.target.closest('[data-jk]')||(e.target.classList&&e.target.classList.contains('jkm')?e.target:null));if(j){jkClose()}});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tf]');if(t&&CDF[t.dataset.tf]){CDT=t.dataset.tf;document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x===t));cdDraw();return}const j=e.target.closest&&(e.target.closest('[data-jk]')||(e.target.classList&&e.target.classList.contains('jkm')?e.target:null));if(j){jkClose()}});
 document.addEventListener('pointermove',cdMove);document.addEventListener('keydown',e=>{if(e.key==='Escape')jkClose()});
-window.addEventListener('resize',()=>{if(cur==='stats-ln')lmDraw()});
 {let rz=0;window.addEventListener('resize',()=>{if(cur!=='konverter'||rz)return;rz=requestAnimationFrame(()=>{rz=0;cdDraw()})})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-swap]');if(!b)return;const a=$('ff'),c=$('ft');if(!a||!c)return;const v=a.value;a.value=c.value;c.value=v;fx()});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv!=null){cvT=1;CVL=+t.dataset.cv;cv(CVL)}else if(t.dataset&&t.dataset.fx!=null)fx();else if(t.dataset&&t.dataset.kc!=null){if(t.name==='km')KM=t.value;else if(+t.dataset.kc<2)KL=+t.dataset.kc;kc(KL)}});
