@@ -661,6 +661,33 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .xsp{height:6px;margin-top:14px;border-radius:99px;background:var(--ln);overflow:hidden}
 .xsp i{display:block;height:100%;border-radius:99px;background:var(--ac)}
 @media(max-width:600px){.xsf{flex-wrap:wrap}.xsf .btn{width:100%}}
+
+/* enkul-patch-14 */
+/* chart candlestick di kartu Harga Bitcoin */
+.cdw{margin-top:22px;padding-top:18px;border-top:1px dashed var(--ln)}
+.cdh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px}
+.cdh>b{font-size:13px;color:var(--hd)}
+.cdi{flex:1;min-width:0;overflow:hidden;color:var(--mu);font:12px var(--mo);text-overflow:ellipsis;white-space:nowrap}
+.cdt{display:inline-flex;margin-left:auto;border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.cdt button{padding:5px 11px;border:0;border-right:1px solid var(--ln);background:transparent;color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.cdt button:last-child{border-right:0}
+.cdt button.on{background:var(--ac);color:#fff}
+.cdc{width:100%;min-height:240px}
+.cdc svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.cdm{margin:0;padding:96px 0;text-align:center;color:var(--mu);font-size:13px}
+.cdn{margin:8px 0 0;color:var(--mu);font-size:11.5px}
+.cu{stroke:var(--ok);fill:var(--ok)}
+.cd{stroke:var(--bad);fill:var(--bad)}
+.cdg{stroke:var(--ln);stroke-width:1;stroke-dasharray:3 3}
+.cdl{fill:var(--mu);font-size:11px}
+#cdv{stroke:var(--mu);stroke-width:1;stroke-dasharray:2 3}
+
+/* modal jokes konversi */
+.jkm{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(10,14,20,.55)}
+.jkb{width:100%;max-width:420px;padding:28px 24px 22px;border:1px solid var(--ln);border-radius:10px;background:var(--bg2);text-align:center}
+.jke{font-size:44px;line-height:1}
+.jkb h3{margin:14px 0 8px;font-size:18px;color:var(--hd)}
+.jkb p{margin:0 0 20px;color:var(--mu);font-size:14px;line-height:1.6}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
@@ -1137,7 +1164,7 @@ const opt=sel=>keys.map(k=>`<option value="${k}"${k===sel?' selected':''}>${k.to
 const px=r?['usd','eur','jpy','idr'].filter(k=>r[k]).map(k=>['1 BTC ('+k.toUpperCase()+')',fl(r[k],0)]):[];
 const kap=d?`Kurs: ${esc(d.source||'-')}, diperbarui ${hm(d.updatedAt)}.`:'';
 return head('Konverter','Satuan Bitcoin dan kurs fiat.')+
-S('Harga Bitcoin',px.length?nums(px):'',kap,['rates'])+
+S('Harga Bitcoin',px.length?nums(px)+cdHtml():'',kap,['rates'])+
 S('BTC ke satuan',`<div class="row">${['BTC','Milli (mBTC)','Bits (µBTC)','Sats','mSat (Lightning)','Nilai ('+CUR.toUpperCase()+')'].map((n,i)=>`<div><label for="u${i}">${n}</label><input id="u${i}" data-cv="${i}" inputmode="decimal" value="${i===0?'1':''}"></div>`).join('')}</div>`,'',['rates'])+
 S('Fiat ke fiat',r?`<div class="row fxr"><div><label for="fa">Jumlah</label><input id="fa" data-fx value="1" inputmode="decimal"></div><div><label for="ff">Dari</label><select id="ff" data-fx>${opt('usd')}</select></div><div><button type="button" class="xsw" data-swap aria-label="Tukar mata uang" title="Tukar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button></div><div><label for="ft">Ke</label><select id="ft" data-fx>${opt('idr')}</select></div></div><p class="big" id="fr"></p>`:'',kap.replace('diperbarui','snapshot'),['rates'])+S('Kalkulator kirim BTC',`<div class="row"><div><label for="k0">Jumlah (BTC)</label><input id="k0" data-kc="0" inputmode="decimal" value="${fl(0.01,8)}"></div><div><label for="k1">Nilai (${CUR.toUpperCase()})</label><input id="k1" data-kc="1" inputmode="decimal"></div><div><label for="kr">Ongkos (sat/vB)</label><input id="kr" data-kc="2" inputmode="decimal" value="${FE()&&FE().halfHourFee>0?fl(FE().halfHourFee,2):'10'}"></div><div><label for="ks">Ukuran transaksi (vB)</label><input id="ks" data-kc="3" inputmode="decimal" value="${TXS||250}"></div><div style="grid-column:1/-1"><label>Biaya jaringan</label><div class="seg" role="radiogroup" aria-label="Biaya jaringan"><label><input type="radio" name="km" value="in" data-kc="m" checked>Include fee</label><label><input type="radio" name="km" value="ex" data-kc="m">Exclude fee</label></div></div></div><div class="kout" id="kout"></div><p class="kmh" id="kmh"></p><ul class="dsc"><li>Harga bisa berubah sewaktu-waktu.</li><li>Harga estimasi sesuai snapshot terakhir${d?' ('+hm(d.updatedAt)+')':''}.</li><li>Kalkulator hanya estimasi, tidak termasuk biaya atau potongan yang dipungut penerima.</li></ul>`,'',['rates'])},
 
@@ -1146,7 +1173,7 @@ kontak:()=>head('Kontak','Kirim pesan kepada kami.')+`<section class="s"><div cl
 about:()=>head('About')+S('Tentang '+esc(SITE),`<p style="margin:0">${esc(SITE)} menampilkan fee, mempool, block, mining dan statistik jaringan Bitcoin.</p>`),
 source:()=>head('Sumber data')+S('Sumber',tbl(['Data','Sumber'],[['Fee, mempool, block, mining, Lightning','mempool.space'],['Cadangan fee','blockstream.info'],['Harga dan kurs','mempool.space, Coinbase, CoinGecko, Indodax']]))};
 
-const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0,KM='in',KL=0;
+const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0,KM='in',KL=0,JKP=0,JKN=0,JKO=null,JKF=null,CDT='7D',CDL=0;
 const NFS=(()=>{try{const p=new Intl.NumberFormat(undefined).formatToParts(1234567.5);return{g:(p.find(x=>x.type==='group')||{}).value||',',d:(p.find(x=>x.type==='decimal')||{}).value||'.'}}catch(e){return{g:',',d:'.'}}})();
 const NFC={};
 const fl=(n,d)=>(NFC[d]||(NFC[d]=new Intl.NumberFormat(undefined,{maximumFractionDigits:d,minimumFractionDigits:0}))).format(n);
@@ -1161,13 +1188,37 @@ function xstats(){const b=xblk();if(!b)return '';const h=b[0].height,mined=btcMi
 const tc=b.reduce((s,x)=>s+(x.tx_count||0),0)/b.length;
 const fb=b.filter(x=>x.extras&&x.extras.totalFees!=null&&x.tx_count>0),ft=fb.reduce((s,x)=>s+x.extras.totalFees,0),fn=fb.reduce((s,x)=>s+x.tx_count,0),avgTx=fn?ft/fn:0,avgBlk=fb.length?ft/fb.length:0,fi=avgTx?fiatTx(avgTx):'';
 const ic=p=>'<span class="xsc"><svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg></span>';
-const card=(i,l,v,sub,x)=>'<div class="xst"><div class="xsl">'+ic(i)+l+'</div><b class="xsv">'+v+'</b><p class="xss">'+sub+'</p>'+(x||'')+'</div>';
+const card=(i,l,v,sub,x)=>'<div class="xst"><div class="xsl">'+ic(i)+l+'</div><b class="xsv">'+v+'</b>'+(sub?'<p class="xss">'+sub+'</p>':'')+(x||'')+'</div>';
 return '<div class="xsg">'
-+card('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4H10m0 0h4.2a1.7 1.7 0 0 1 0 3.4H9.5"/>','Bitcoin supply',fl(21e6,0)+'<small>BTC</small>','Batas maksimum, tidak akan bertambah. Secara teknis '+fl(mx,4)+' BTC.')
++card('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4H10m0 0h4.2a1.7 1.7 0 0 1 0 3.4H9.5"/>','Bitcoin supply',fl(21e6,0)+'<small>BTC</small>','')
 +card('<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 3.6"/>','Circulating supply',fl(mined,2)+'<small>BTC</small>',fl(pc,2)+'% dari batas · sisa '+fl(mx-mined,0)+' BTC belum ditambang. Termasuk koin yang hilang atau tidak aktif.','<div class="xsp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc.toFixed(2)+'"><i style="width:'+pc.toFixed(2)+'%"></i></div>')
 +card('<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>','Daily transactions','≈ '+fl(tc*144,0),'Estimasi dari '+b.length+' block terakhir (rata-rata '+fl(tc,0)+' transaksi per block × 144 block per hari).')
 +card('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/>','Average fees',fl(avgTx,0)+'<small>sat / transaksi</small>',(fi?'≈ '+fi+' · ':'')+'rata-rata '+fl(avgBlk/1e8,4)+' BTC fee per block.')
 +'</div>'}
+const CDF={'1D':[900,96,'24 jam'],'7D':[3600,168,'7 hari'],'30D':[21600,120,'30 hari'],'300D':[86400,300,'300 hari']},CDC={};
+function cdHtml(){return '<div class="cdw"><div class="cdh"><b>BTC/USD</b><span id="cdi" class="cdi"></span><div class="cdt" role="group" aria-label="Rentang chart">'+Object.keys(CDF).map(k=>'<button type="button" data-tf="'+k+'"'+(k===CDT?' class="on"':'')+'>'+CDF[k][2]+'</button>').join('')+'</div></div><div class="cdc" id="cdc"></div><p class="cdn">Candlestick BTC/USD dari Coinbase, diambil langsung oleh browser Anda.</p></div>'}
+function cdLoad(tf){const c=CDC[tf];if((c&&Date.now()-c.t<120000)||CDL===tf)return;CDL=tf;const g=CDF[tf][0],n=CDF[tf][1],e=Math.floor(Date.now()/1000),s=e-g*n;
+fetch('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity='+g+'&start='+new Date(s*1000).toISOString()+'&end='+new Date(e*1000).toISOString()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{if(!Array.isArray(a)||!a.length)throw 0;CDC[tf]={t:Date.now(),d:a.slice().sort((x,y)=>x[0]-y[0])}}).catch(()=>{CDC[tf]={t:Date.now(),d:null}}).then(()=>{if(CDL===tf)CDL=0;if(cur==='konverter')cdDraw()})}
+function cdInfo(i){const c=CDC[CDT],el=$('cdi');if(!c||!c.d||!el)return;const k=c.d[i];if(!k)return;el.textContent=new Date(k[0]*1000).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'  O '+fl(k[3],0)+'  H '+fl(k[2],0)+'  L '+fl(k[1],0)+'  C '+fl(k[4],0)}
+function cdDraw(){const el=$('cdc');if(!el)return;const c=CDC[CDT];if(!c||Date.now()-c.t>=120000)cdLoad(CDT);
+if(!c){el.innerHTML='<p class="cdm">Memuat chart…</p>';return}
+if(!c.d){el.innerHTML='<p class="cdm">Chart belum bisa dimuat.</p>';return}
+const d=c.d,n=d.length,W=Math.max(280,el.clientWidth||600),H=250,ml=6,mr=56,mt=10,mb=22,iw=W-ml-mr,ih=H-mt-mb;let lo=Infinity,hi=-Infinity;d.forEach(k=>{if(k[1]<lo)lo=k[1];if(k[2]>hi)hi=k[2]});const pad=(hi-lo)*.04||1;lo-=pad;hi+=pad;
+const X=i=>ml+(i+.5)*iw/n,Y=v=>mt+(hi-v)/(hi-lo)*ih,bw=Math.max(1,iw/n*.62),tf=t=>new Date(t*1000).toLocaleString(undefined,CDT==='1D'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short'});let g='';
+for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" class="cdg"/><text x="'+(W-mr+6)+'" y="'+(y+3.5).toFixed(1)+'" class="cdl">'+fl(v,0)+'</text>'}
+for(let k=0;k<4;k++){const i=Math.round((n-1)*k/3);g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" class="cdl" text-anchor="'+(k===0?'start':k===3?'end':'middle')+'">'+tf(d[i][0])+'</text>'}
+d.forEach((k,i)=>{const x=X(i).toFixed(1),yo=Y(k[3]),yc=Y(k[4]);g+='<g class="'+(k[4]>=k[3]?'cu':'cd')+'"><line x1="'+x+'" x2="'+x+'" y1="'+Y(k[2]).toFixed(1)+'" y2="'+Y(k[1]).toFixed(1)+'"/><rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+Math.min(yo,yc).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,Math.abs(yo-yc)).toFixed(1)+'"/></g>'});
+g+='<line id="cdv" x1="0" x2="0" y1="'+mt+'" y2="'+(H-mb)+'" visibility="hidden"/>';
+el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Candlestick harga BTC/USD">'+g+'</svg>';cdInfo(n-1)}
+function cdMove(e){const el=e.target.closest&&e.target.closest('#cdc');if(!el)return;const c=CDC[CDT],sv=el.querySelector('svg');if(!c||!c.d||!sv)return;const r=sv.getBoundingClientRect(),n=c.d.length,iw=r.width-62,i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-6)/(iw/n)))),v=$('cdv');cdInfo(i);if(v){const x=6+(i+.5)*iw/n;v.setAttribute('x1',x);v.setAttribute('x2',x);v.setAttribute('visibility','visible')}}
+const JKT={c:[['Wah, dompet siapa ini?','Jumlah itu lebih banyak dari seluruh BTC yang beredar saat ini (%C BTC). Kalau memang punya sebanyak itu, kamu bukan pengguna kalkulator lagi, kamu penyebab harga naik.'],['Tunggu dulu, borong dari mana?','Seluruh BTC yang pernah ditambang baru sekitar %C. Angka %B baru ada kalau semua orang di dunia menitipkan BTC-nya padamu.'],['Konversi ini ditolak oleh realitas','BTC yang beredar saat ini sekitar %C. Sisanya cuma ada di imajinasi, dan imajinasi belum bisa dikonversi ke sat.']],
+m:[['Lewat 21 juta? Itu fiksi ilmiah','Bitcoin hanya akan ada 21.000.000 selamanya. Mau lebih dari itu, kamu harus meyakinkan seluruh node di dunia untuk mengubah aturan. Selamat berjuang.'],['Protokol Bitcoin berkata: tidak','Batas 21 juta tertulis di aturan jaringan. Angka %B tidak akan pernah ada, bahkan di sekitar tahun 2140 ketika BTC terakhir selesai ditambang.'],['Yang kamu ketik itu bukan Bitcoin','Satu-satunya mesin pencetak BTC adalah aturan 21 juta, dan ia tidak bisa dibujuk. Itu angka khayalan, bukan saldo.']]};
+function jkClose(){if(!JKO)return;JKO.remove();JKO=null;if(JKF&&JKF.focus&&document.contains(JKF))JKF.focus()}
+function jkShow(t,m,emo){jkClose();JKF=document.activeElement;const o=document.createElement('div');o.className='jkm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML='<div class="jkb"><div class="jke" aria-hidden="true">'+emo+'</div><h3>'+esc(t)+'</h3><p>'+esc(m)+'</p><button type="button" class="btn" data-jk>Tutup</button></div>';document.body.appendChild(o);JKO=o;const b=o.querySelector('button');if(b)b.focus()}
+function jkCheck(b){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?bl[0].height:978144+Math.floor((Date.now()-Date.UTC(2026,10,30))/864e5*144),circ=btcMined(h),lv=b>21e6?2:b>circ?1:0,prev=JKP;JKP=lv;if(lv<=prev||!lv||JKO)return;
+JKN++;const rep=s=>s.replace('%C',fl(circ,0)).replace('%B',fl(b,0));
+if(JKN>=3){JKN=0;JKP=0;jkShow('Sudah tiga kali, cukup!','Ini kalkulator, bukan mesin pencetak Bitcoin. Semua isian aku reset ke 0. Silakan mulai lagi dengan angka yang masuk akal.','😡');CVL=0;for(let k=0;k<6;k++)if($('u'+k))$('u'+k).value='0';cv(0);return}
+const a=JKT[lv===2?'m':'c'],x=a[(JKN-1)%a.length];jkShow(rep(x[0]),rep(x[1]),lv===2?'🤯':'😅')}
 function kcApply(){const e=document.querySelector('input[name=km][value='+KM+']');if(e)e.checked=true}
 function kc(i){if(!$('k0')||!$('kout'))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0,U=CUR.toUpperCase();
 const amt=i===1&&px?pf($('k1').value)/px:pf($('k0').value);
@@ -1179,7 +1230,7 @@ $('kmh').textContent=(inc?'Include fee: ongkos dipotong dari jumlah yang dikirim
 function cv(i){if(!$('u'+i))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0;if(i===5&&!px)return;
 const v=pf($('u'+i).value),b=i===5?v/px:v*U_[i];
 for(let k=0;k<5;k++)if(k!==i)$('u'+k).value=fl(b/U_[k],UD[k]);
-if(i!==5&&$('u5'))$('u5').value=px?fl(b*px,fd(b*px,CUR)):''}
+if(i!==5&&$('u5'))$('u5').value=px?fl(b*px,fd(b*px,CUR)):'';jkCheck(b)}
 function fx(){const r=(L('rates')||{}).rates;if(!r||!$('fa')||!$('fr'))return;const a=pf($('fa').value),from=$('ff').value,to=$('ft').value,v=a/r[from]*r[to];$('fr').textContent=fl(v,fd(v,to))+' '+to.toUpperCase()}
 
 let org=null,pend=null;
@@ -1227,7 +1278,7 @@ const capVals=o=>{const m={};o.querySelectorAll('input[id],select[id],textarea[i
 const restVals=(n,m)=>Object.keys(m).forEach(id=>{const e=n.querySelector('#'+id);if(e)e.value=m[id]});
 const stamp=a=>[...a.children].forEach(n=>{n.dataset.h=hash(n.innerHTML)});
 const render=r=>{try{return P[r]()}catch(e){console.error(e);return '<section class="s"><div class="sh"><h2>Terjadi kesalahan</h2></div><div class="sb"><p class="na">Halaman gagal ditampilkan karena data dari sumber tidak sesuai format. Coba muat ulang.</p></div></section>'}};
-function after(){if(cur==='konverter'){cv(CVL);fx();kcApply();kc(KL)}if(cur==='fee'){applyG();applyOB(false)}if(cur==='mining')applyMB(false);tickCountdowns();syncTxSize()}
+function after(){if(cur==='konverter'){cv(CVL);fx();kcApply();kc(KL);cdDraw()}if(cur==='fee'){applyG();applyOB(false)}if(cur==='mining')applyMB(false);tickCountdowns();syncTxSize()}
 function paint(whole){const a=$('app');if(!a)return;const html=render(cur);
 if(whole){a.innerHTML=html;stamp(a);tkUi();after();return}
 const t=document.createElement('div');t.innerHTML=html;const nw=[...t.children],od=[...a.children];
@@ -1263,6 +1314,9 @@ const t=e.target.closest&&e.target.closest('[data-x],[data-s],[data-back]');if(!
 if(t.hasAttribute('data-back')){trimHistoryTo(org);show(org);return}
 e.preventDefault();if(t.dataset.x!=null)gx(t.dataset.x);else{pushHistory();show(t.dataset.s);scrollTo({top:0})}});
 document.addEventListener('submit',e=>{const t=e.target;if(t.id==='xf'){e.preventDefault();go()}else if(t.id==='cf'){e.preventDefault();sendC(t)}});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tf]');if(t&&CDF[t.dataset.tf]){CDT=t.dataset.tf;document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x===t));cdDraw();return}const j=e.target.closest&&(e.target.closest('[data-jk]')||(e.target.classList&&e.target.classList.contains('jkm')?e.target:null));if(j){jkClose()}});
+document.addEventListener('pointermove',cdMove);document.addEventListener('keydown',e=>{if(e.key==='Escape')jkClose()});
+{let rz=0;window.addEventListener('resize',()=>{if(cur!=='konverter'||rz)return;rz=requestAnimationFrame(()=>{rz=0;cdDraw()})})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-swap]');if(!b)return;const a=$('ff'),c=$('ft');if(!a||!c)return;const v=a.value;a.value=c.value;c.value=v;fx()});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv!=null){cvT=1;CVL=+t.dataset.cv;cv(CVL)}else if(t.dataset&&t.dataset.fx!=null)fx();else if(t.dataset&&t.dataset.kc!=null){if(t.name==='km')KM=t.value;else if(+t.dataset.kc<2)KL=+t.dataset.kc;kc(KL)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bp]');if(!t)return;BP=+t.dataset.bp||0;route()});
