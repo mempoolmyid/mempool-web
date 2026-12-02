@@ -699,6 +699,22 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 /* kalkulator: tombol mode biaya sejajar dengan input */
 .kmd .seg{display:flex;width:max-content;max-width:100%;height:51px}
 .kmd .seg label{display:flex;align-items:center;padding:0 16px}
+
+/* enkul-patch-17 */
+/* kalkulator: label sebaris, kontrol sebaris, tinggi tombol = tinggi input (grid 2 baris) */
+.kc2{align-items:stretch;gap:0 20px}
+.kc2>div{display:contents}
+.kc2>div:nth-child(1)>*{grid-column:1}
+.kc2>div:nth-child(2)>*{grid-column:2}
+.kc2>div:nth-child(3)>*{grid-column:3}
+.kc2>div>label{grid-row:1}
+.kc2>div>input,.kc2>div>.seg{grid-row:2}
+.kmd .seg{height:auto;align-self:stretch}
+@media(max-width:600px){
+.kc2>div:nth-child(3)>*{grid-column:1/-1}
+.kmd>label{grid-row:3;margin-top:20px}
+.kmd>.seg{grid-row:4;width:100%}
+.kmd .seg label{flex:1;justify-content:center}}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
@@ -1224,14 +1240,23 @@ d.forEach((k,i)=>{const x=X(i).toFixed(1),yo=Y(k[3]),yc=Y(k[4]);g+='<g class="'+
 g+='<line id="cdv" x1="0" x2="0" y1="'+mt+'" y2="'+(H-mb)+'" visibility="hidden"/>';
 el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Candlestick harga BTC/USD">'+g+'</svg>';cdInfo(n-1)}
 function cdMove(e){const el=e.target.closest&&e.target.closest('#cdc');if(!el)return;const c=CDC[CDT],sv=el.querySelector('svg');if(!c||!c.d||!sv)return;const r=sv.getBoundingClientRect(),n=c.d.length,iw=r.width-62,i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-6)/(iw/n)))),v=$('cdv');cdInfo(i);if(v){const x=6+(i+.5)*iw/n;v.setAttribute('x1',x);v.setAttribute('x2',x);v.setAttribute('visibility','visible')}}
-const JKT={c:[['Wah, dompet siapa ini?','Jumlah itu lebih banyak dari seluruh BTC yang beredar saat ini (%C BTC). Kalau memang punya sebanyak itu, kamu bukan pengguna kalkulator lagi, kamu penyebab harga naik.'],['Tunggu dulu, borong dari mana?','Seluruh BTC yang pernah ditambang baru sekitar %C. Angka %B baru ada kalau semua orang di dunia menitipkan BTC-nya padamu.'],['Konversi ini ditolak oleh realitas','BTC yang beredar saat ini sekitar %C. Sisanya cuma ada di imajinasi, dan imajinasi belum bisa dikonversi ke sat.']],
-m:[['Lewat 21 juta? Itu fiksi ilmiah','Bitcoin hanya akan ada 21.000.000 selamanya. Mau lebih dari itu, kamu harus meyakinkan seluruh node di dunia untuk mengubah aturan. Selamat berjuang.'],['Protokol Bitcoin berkata: tidak','Batas 21 juta tertulis di aturan jaringan. Angka %B tidak akan pernah ada, bahkan di sekitar tahun 2140 ketika BTC terakhir selesai ditambang.'],['Yang kamu ketik itu bukan Bitcoin','Satu-satunya mesin pencetak BTC adalah aturan 21 juta, dan ia tidak bisa dibujuk. Itu angka khayalan, bukan saldo.']]};
+const JKI={c:-1,m:-1};
+const JKT={c:[
+['Sultan mana nih?','Segitu lebih banyak dari semua BTC yang ada di dunia (%C). Kalau beneran punya, kamu nggak butuh kalkulator, tinggal beli satu kota.'],
+['Saldo atau nomor telepon?','Kamu ngetik %B BTC, padahal seluruh BTC di bumi cuma %C. Ngetiknya kebanyakan nol, Bang.'],
+['Borongnya kebanyakan, Bos','Itu udah lebih dari seluruh BTC yang beredar. Sisanya buat siapa? Orang lain juga pengen kaya, Bang.'],
+['Ini mimpi atau kalkulator?','Coba cubit pipi dulu. Seluruh BTC dunia cuma %C, jadi saldo %B itu cuma ada di imajinasimu yang lagi liburan.']],
+m:[
+['Stok BTC-nya habis duluan','BTC dicetak maksimal 21 juta, titik. Mau %B? Nggak ada, Bang. Nggak bisa nawar, nggak bisa pesan indent.'],
+['Ini mah bukan Bitcoin lagi','Batasnya 21 juta dari dulu, nggak pernah naik, nggak ada promo akhir tahun. Angka %B itu cuma ada di khayalan.'],
+['Jangan bikin penambang ketawa','Bitcoin sepanjang masa cuma 21 juta. Kamu ngetik %B. Penambangnya aja bakal nanya, itu dari mana, Bang?'],
+['Sampai kiamat juga nggak ada segitu','BTC terakhir baru selesai ditambang sekitar tahun 2140 dan totalnya tetap 21 juta. Jadi %B itu fiksi, fiksi ilmiah malah.']]};
 function jkClose(){if(!JKO)return;JKO.remove();JKO=null;if(JKF&&JKF.focus&&document.contains(JKF))JKF.focus()}
 function jkShow(t,m,emo){jkClose();JKF=document.activeElement;const o=document.createElement('div');o.className='jkm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML='<div class="jkb"><div class="jke" aria-hidden="true">'+emo+'</div><h3>'+esc(t)+'</h3><p>'+esc(m)+'</p><button type="button" class="btn" data-jk>Tutup</button></div>';document.body.appendChild(o);JKO=o;const b=o.querySelector('button');if(b)b.focus()}
 function jkCheck(b){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?bl[0].height:978144+Math.floor((Date.now()-Date.UTC(2026,10,30))/864e5*144),circ=btcMined(h),lv=b>21e6?2:b>circ?1:0,prev=JKP;JKP=lv;if(lv<=prev||!lv||JKO)return;
 JKN++;const rep=s=>s.replace('%C',fl(circ,0)).replace('%B',fl(b,0));
-if(JKN>=3){JKN=0;JKP=0;jkShow('Sudah tiga kali, cukup!','Ini kalkulator, bukan mesin pencetak Bitcoin. Semua isian aku reset ke 0. Silakan mulai lagi dengan angka yang masuk akal.','😡');CVL=0;for(let k=0;k<6;k++)if($('u'+k))$('u'+k).value='0';cv(0);return}
-const a=JKT[lv===2?'m':'c'],x=a[(JKN-1)%a.length];jkShow(rep(x[0]),rep(x[1]),lv===2?'🤯':'😅')}
+if(JKN>=3){JKN=0;JKP=0;jkShow('Tiga kali, Bos!','Kalkulator ini bukan tempat halu. Semua isian kuhapus jadi 0. Balik lagi kalau udah ingat angka yang sehat.','😡');CVL=0;for(let k=0;k<6;k++)if($('u'+k))$('u'+k).value='0';cv(0);return}
+const kk=lv===2?'m':'c',a=JKT[kk];let q=Math.floor(Math.random()*a.length);if(q===JKI[kk])q=(q+1)%a.length;JKI[kk]=q;const x=a[q];jkShow(rep(x[0]),rep(x[1]),lv===2?'🤯':'😅')}
 function kcApply(){const e=document.querySelector('input[name=km][value='+KM+']');if(e)e.checked=true}
 function kc(i){if(!$('k0')||!$('kout'))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0,U=CUR.toUpperCase();
 const amt=i===1&&px?pf($('k1').value)/px:pf($('k0').value);
