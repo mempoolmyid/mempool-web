@@ -1,9 +1,10 @@
-<!DOCTYPE html><html lang="id"><head><!-- bloklab-skin v1 --><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!DOCTYPE html><html lang="__HTML_LANG__"><head><!-- bloklab-skin v1 --><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>__SITE_NAME__ – Bitcoin Explorer</title>
 <meta name="description" content="Explorer Bitcoin: fee, mempool, block, mining dan Lightning.">
 <meta name="site-name" content="__SITE_NAME__"><meta name="ts-sitekey" content="__SITEKEY__">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#299cdb"><meta name="theme-color" content="#192330" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="/asset/favicon"><link rel="apple-touch-icon" href="/asset/favicon">
 <script nonce="__NONCE__">try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')document.documentElement.dataset.theme=s}catch(e){}</script>
+<script nonce="__NONCE__">window.__L=__LANG__;</script>
 <style>
 /* design: bloklab-skin v1 */
 :root{--bg:#f3f3f9;--bg2:#ffffff;--sb:#ffffff;--tx:#495057;--hd:#343a40;--mu:#878a99;--ln:#e9ebec;--th:#f3f6f9;--ac:#299cdb;--at:#1f87c0;--a2:#66b9ea;--am:#f7b84b;--ok:#0ab39c;--bad:#f06548;--chip:#dff0fa;--glow:rgba(41,156,219,.28);--gr:#299cdb;--sh:0 1px 2px rgba(56,65,74,.15);--mo:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -721,7 +722,7 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .kmd .seg{margin:0;gap:0}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
-<header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
+<header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
 <main><div class="w" id="app" tabindex="-1"><noscript><p class="na" style="padding:40px 0">Halaman ini membutuhkan JavaScript untuk menampilkan data live.</p></noscript></div></main>
 <footer><div class="fw"><span class="cp">© <span id="yr"></span> __SITE_NAME__</span><span class="fl"><a href="#about">About</a><a href="#source">Sumber data</a></span></div></footer>
 <button id="up" type="button" aria-label="Kembali ke atas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -729,15 +730,16 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 <script id="boot" type="application/json">__BOOT__</script>
 <script nonce="__NONCE__">
 (()=>{'use strict';
+const LG=window.__L||null,LOC=(LG&&LG.loc)||'id-ID';
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{v=Number(v);return isFinite(v)?v:null};
-const f=n=>{n=num(n);return n==null?'-':Math.round(n).toLocaleString('id-ID')};
-const f2=(n,d=2)=>{n=num(n);return n==null?'-':n.toLocaleString('id-ID',{maximumFractionDigits:d})};
+const f=n=>{n=num(n);return n==null?'-':Math.round(n).toLocaleString(LOC)};
+const f2=(n,d=2)=>{n=num(n);return n==null?'-':n.toLocaleString(LOC,{maximumFractionDigits:d})};
 const sh=h=>{h=String(h||'');return h.length>16?h.slice(0,8)+'…'+h.slice(-6):h};
-const dt=t=>new Date(t>1e12?t:t*1e3).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
-const hm=t=>new Date(t*1e3).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+const dt=t=>new Date(t>1e12?t:t*1e3).toLocaleDateString(LOC,{day:'numeric',month:'short'});
+const hm=t=>new Date(t*1e3).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
 const ago=t=>Math.max(1,Math.round((Date.now()/1e3-t)/60))+' mnt lalu';
 const agoS=t=>{const s=Math.max(0,Math.round(Date.now()/1e3-t));return s<90?s+' dtk':Math.round(s/60)+' mnt'};
 const SITE=(document.querySelector('meta[name=site-name]')||{}).content||'mempool.my.id';
@@ -824,7 +826,7 @@ document.querySelectorAll('svg.cc.h').forEach(x=>{if(x!==s)x.classList.remove('h
 const r=s.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*600,d=JSON.parse(s.dataset.d),l=JSON.parse(s.dataset.l),c=s.dataset.c.split(','),[mn,mx,h]=s.dataset.r.split(',').map(Number),n=d[0].length,bar=s.dataset.t=='b',pw=+s.dataset.pw||554,ax=s.dataset.ax?s.dataset.ax.split(',').map(Number):[],mm=s.dataset.mm?JSON.parse(s.dataset.mm):[[mn,mx]],un=s.dataset.u?JSON.parse(s.dataset.u):[],nm=s.dataset.nm?JSON.parse(s.dataset.nm):[],tl=s.dataset.tl?JSON.parse(s.dataset.tl):null,off=k=>s.classList.contains('o'+k);
 let i=bar?Math.floor((vx-40)/(pw/n)):Math.round((vx-40)/pw*(n-1));i=Math.max(0,Math.min(n-1,i));
 if(!bar){const x=40+i/(n-1)*pw;s.querySelector('.xh').setAttribute('x1',x);s.querySelector('.xh').setAttribute('x2',x);s.querySelectorAll('.dots circle').forEach((o,k)=>{const g=mm[ax[k]||0]||mm[0];o.setAttribute('cx',x);o.setAttribute('cy',h-18-(d[k][i]-g[0])/((g[1]-g[0])||1)*(h-28))});s.classList.add('h')}
-t.innerHTML=esc((tl&&tl[i])||l[i]||'#'+(i+1)).replace(/\n/g,'<br>')+'<br>'+d.map((x,k)=>off(k)?'':`<span style="color:${c[k]}">●</span> ${nm[k]?esc(nm[k])+': ':''}${(+x[i]).toLocaleString('id-ID',{maximumFractionDigits:3})}${un[k]?' '+esc(un[k]):''}`).filter(Boolean).join('<br>');
+t.innerHTML=esc((tl&&tl[i])||l[i]||'#'+(i+1)).replace(/\n/g,'<br>')+'<br>'+d.map((x,k)=>off(k)?'':`<span style="color:${c[k]}">●</span> ${nm[k]?esc(nm[k])+': ':''}${(+x[i]).toLocaleString(LOC,{maximumFractionDigits:3})}${un[k]?' '+esc(un[k]):''}`).filter(Boolean).join('<br>');
 t.style.left=Math.min(e.clientX+14,innerWidth-180)+'px';t.style.top=Math.max(8,e.clientY-50)+'px';t.style.opacity=1};
 let tpT=0;
 const tpHide=()=>{clearTimeout(tpT);const t=$('tp');if(t)t.style.opacity=0;document.querySelectorAll('svg.cc.h').forEach(x=>x.classList.remove('h'))};
@@ -844,8 +846,8 @@ const ks=CORD.filter(k=>r[k]).concat(Object.keys(r).filter(k=>CORD.indexOf(k)<0)
 if(sel.dataset.k!==sig){sel.dataset.k=sig;sel.innerHTML=ks.map(k=>`<option value="${esc(k)}">${esc(k.toUpperCase())}</option>`).join('')}
 if(!r[CUR])CUR=r.usd?'usd':ks[0];sel.value=CUR};
 const mny=(v,c)=>{const dg=v>=100?0:v>=1?2:v>=.01?3:4;
-if(c==='usd')return '$'+v.toLocaleString('id-ID',{minimumFractionDigits:v>=1?2:dg,maximumFractionDigits:v>=1?2:dg});
-try{return new Intl.NumberFormat('id-ID',{style:'currency',currency:c.toUpperCase(),minimumFractionDigits:dg,maximumFractionDigits:dg}).format(v)}catch(e){return f2(v,dg)+' '+c.toUpperCase()}};
+if(c==='usd')return '$'+v.toLocaleString(LOC,{minimumFractionDigits:v>=1?2:dg,maximumFractionDigits:v>=1?2:dg});
+try{return new Intl.NumberFormat(LOC,{style:'currency',currency:c.toUpperCase(),minimumFractionDigits:dg,maximumFractionDigits:dg}).format(v)}catch(e){return f2(v,dg)+' '+c.toUpperCase()}};
 const feeFoot=sat=>{const r=(L('rates')||{}).rates||{},up=r.usd||(L('all')||{}).price||0;
 let h=`<span>SATS: <em class="u">${f(sat)} sats</em></span>`;
 if(up>0){h+=`<span>USD: <em>${mny(sat/1e8*up,'usd')}</em></span>`;
@@ -870,9 +872,9 @@ if(tip!=null){if(PB.tip!=null&&tip>PB.tip){PB.at=Date.now();PB.ghost=PB.first.re
 const an=!!(PB.at&&PB.ghost&&Date.now()-PB.at<2000),n=Math.min(8,m.length),cs=m.slice(0,n).map((b,i)=>pbCube(b,i,q,an&&i===n-1));
 PB.first=cs[0].replace(' new"','"');
 return minedCube()+(an?PB.ghost:'')+cs.join('')};
-const usdF=v=>'$'+v.toLocaleString('id-ID',{minimumFractionDigits:v<10?2:0,maximumFractionDigits:v<10?2:0});
+const usdF=v=>'$'+v.toLocaleString(LOC,{minimumFractionDigits:v<10?2:0,maximumFractionDigits:v<10?2:0});
 
-const fcN=(v,a,b)=>v.toLocaleString('id-ID',{minimumFractionDigits:a,maximumFractionDigits:b==null?a:b});
+const fcN=(v,a,b)=>v.toLocaleString(LOC,{minimumFractionDigits:a,maximumFractionDigits:b==null?a:b});
 const fcAx=v=>v<10?fcN(v,2):v<100?fcN(v,1):fcN(v,0);
 const fcPt=v=>v<1?fcN(v,3):v<10?fcN(v,2):v<100?fcN(v,1):fcN(v,0);
 const fcChart=(fr,H,W0)=>{H=H||300;const W=W0||760,L0=46,R0=16,T0=28,B0=28,iw=W-L0-R0,ih=H-T0-B0;
@@ -986,9 +988,9 @@ function countdownHtml(ts){if(!isFinite(ts))return '';return '<div class="cd" da
 function tickCountdowns(){document.querySelectorAll('[data-cd]').forEach(el=>{const t=+el.dataset.cd;if(!isFinite(t))return;const s=Math.max(0,Math.floor((t-Date.now())/1e3)),p=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60],b=el.querySelectorAll('b');p.forEach((v,i)=>{const x=i?String(v).padStart(2,'0'):String(v);if(b[i]&&b[i].textContent!==x)b[i].textContent=x})})}
 function halvingTarget(tip,ms){if(HVT.t!==tip){HVT.t=tip;HVT.at=Date.now()}return HVT.at+ms}
 function retargetTimeMs(da){const t=+da.estimatedRetargetDate;return t>0?(t<1e12?t*1e3:t):NaN}
-function currencySymbol(c){try{const p=new Intl.NumberFormat('id-ID',{style:'currency',currency:c.toUpperCase(),minimumFractionDigits:0,maximumFractionDigits:0}).formatToParts(0).find(x=>x.type==='currency');return p?p.value:c.toUpperCase()}catch(e){return c.toUpperCase()}}
+function currencySymbol(c){try{const p=new Intl.NumberFormat(LOC,{style:'currency',currency:c.toUpperCase(),minimumFractionDigits:0,maximumFractionDigits:0}).formatToParts(0).find(x=>x.type==='currency');return p?p.value:c.toUpperCase()}catch(e){return c.toUpperCase()}}
 function formatMoneyAbbrev(v,c){const idr=c==='idr',a=Math.abs(v),steps=idr?[[1e12,' T'],[1e9,' M'],[1e6,' JT']]:[[1e12,'T'],[1e9,'B'],[1e6,'M']];
-for(const [d,s] of steps){if(a>=d){const x=v/d,n=+x.toFixed(Math.abs(x)>=100?0:Math.abs(x)>=10?1:2),sy=c==='usd'?'$':idr?'Rp ':currencySymbol(c),pre=/[A-Za-z]$/.test(sy)?sy+' ':sy;return pre+n.toLocaleString('id-ID',{maximumFractionDigits:2})+s}}
+for(const [d,s] of steps){if(a>=d){const x=v/d,n=+x.toFixed(Math.abs(x)>=100?0:Math.abs(x)>=10?1:2),sy=c==='usd'?'$':idr?'Rp ':currencySymbol(c),pre=/[A-Za-z]$/.test(sy)?sy+' ':sy;return pre+n.toLocaleString(LOC,{maximumFractionDigits:2})+s}}
 return mny(v,c)}
 function fiatAbbrevText(sat){const r=(L('rates')||{}).rates||{},up=r.usd||(L('all')||{}).price||0;if(!(up>0))return '';let h=formatMoneyAbbrev(sat/1e8*up,'usd');if(CUR!=='usd'&&r[CUR]>0)h+=' / '+formatMoneyAbbrev(sat/1e8*r[CUR],CUR);return h}
 function btcText(sat){const v=sat/1e8,d=v>=100?2:v>=1?3:v>=.01?4:8;return f2(v,d)+' BTC'}
@@ -1064,7 +1066,7 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG'|
 const poolOf=b=>(b&&b.extras&&b.extras.pool)||{};
 const poolCell=b=>{const p=poolOf(b);return `<span class="pc">${mlogo(p.slug,p.name)}${esc(p.name||'-')}</span>`};
 const bt=v=>(v/1e8).toFixed(8);
-const dtm=t=>new Date(t*1e3).toLocaleString('id-ID');
+const dtm=t=>new Date(t*1e3).toLocaleString(LOC);
 const kvr=(k,v)=>v!=null&&v!==''?`<div><dt>${k}</dt><dd>${v}</dd></div>`:'';
 const adl=a=>`<a class="mono lk" href="#explorer" data-x="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>`;
 const cube=(b,i)=>{const e=b.extras||{},p=poolOf(b),fr=Array.isArray(e.feeRange)&&e.feeRange.length>1?e.feeRange:null,fl=Math.max(8,Math.min(100,Math.round((b.weight||b.size*4)/4e4)));
@@ -1090,7 +1092,7 @@ kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,1)+' sat/vB')+kvr('Size',f
 return head('Transaksi')+S('Detail',h,'',['tx:'+id],backButtonHtml())+S('Input dan output',x?txCard(Object.assign({},x,{__os:L('os:'+id)}),true):'','',['tx:'+id])+extSec('tx',id)};
 const halvN=bl=>{const t=Array.isArray(bl)&&bl[0]?num(bl[0].height):null;return t==null?null:{t,nx:(Math.floor(t/210000)+1)*210000}};
 const halvingH=(bl,da)=>{const h=halvN(bl);if(!h)return '';const HV=210000,rem=h.nx-h.t,a=da?num(da.timeAvg):null,s=a>0?(a>1e4?a/1e3:a):600,sec=Math.max(480,Math.min(720,s)),eta=new Date(halvingTarget(h.t,rem*sec*1e3)),pg=(h.t%HV)/HV*100;
-return `<div class="prog"><u style="--w:${pg.toFixed(1)}%"></u></div>`+nums([['Progress',pg.toFixed(1)+'%'],['Remaining blocks',f(rem)],['Estimated date',eta.toLocaleDateString('id-ID',{month:'short',year:'numeric'})],['Reward after (BTC)',f2(50/Math.pow(2,h.nx/HV),4)]])+countdownHtml(eta.getTime())};
+return `<div class="prog"><u style="--w:${pg.toFixed(1)}%"></u></div>`+nums([['Progress',pg.toFixed(1)+'%'],['Remaining blocks',f(rem)],['Estimated date',eta.toLocaleDateString(LOC,{month:'short',year:'numeric'})],['Reward after (BTC)',f2(50/Math.pow(2,h.nx/HV),4)]])+countdownHtml(eta.getTime())};
 const halvingC=bl=>{const h=halvN(bl);return (h?'Block '+f(h.nx)+' · reward':'Reward')+' turun separuh tiap 210.000 block'};
 const FEEL=[1,2,3,4,5,6,8,10,12,15,20,30,40,50,60,70,80,90,100,125,150,175,200,250,300,350,400,500];
 const mpVs=x=>{if(Array.isArray(x.vsizes)&&x.vsizes.length>1)return x.vsizes.map(v=>+v||0);const a=FEEL.map(l=>x['vsize_'+l]);return a.some(v=>v!=null)?a.map(v=>+v||0):null};
@@ -1146,7 +1148,7 @@ return head('Mining','Block terbaru, reward, pool, dan difficulty jaringan.')+
 S('Recent block',Array.isArray(bl)&&bl.length?`<div class="bxrow" id="mbr">${bl.slice(0,8).map(cube).join('')}</div><div class="ob" id="mob"><div class="obi" id="mobi"></div></div>`:'','',['bl','mn'],backButtonHtml())+
 S('Pool ranking',poolRankingCard(rs,pr24),'24 jam terakhir',['rs','p24'])+
 S('Pools luck',luck?hb(luck,'%'):'','100% = sesuai ekspektasi',['pl','hp'])+
-S('Difficulty adjustment',da?`<div class="prog"><u style="--w:${da.progressPercent}%"></u></div>`+nums([['Progress',da.progressPercent.toFixed(1)+'%'],['Estimated change',(da.difficultyChange>0?'+':'')+da.difficultyChange.toFixed(2)+'%'],['Remaining blocks',f(da.remainingBlocks)],['Estimated date',new Date(da.estimatedRetargetDate).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})]])+countdownHtml(retargetTimeMs(da)):'','',['da'])+
+S('Difficulty adjustment',da?`<div class="prog"><u style="--w:${da.progressPercent}%"></u></div>`+nums([['Progress',da.progressPercent.toFixed(1)+'%'],['Estimated change',(da.difficultyChange>0?'+':'')+da.difficultyChange.toFixed(2)+'%'],['Remaining blocks',f(da.remainingBlocks)],['Estimated date',new Date(da.estimatedRetargetDate).toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'})]])+countdownHtml(retargetTimeMs(da)):'','',['da'])+
 S('Next halving',halvingH(bl,da),halvingC(bl),['bl','da'])+
 S('Last difficulty adjustment',da?nums([['Previous change',(da.previousRetarget>0?'+':'')+da.previousRetarget.toFixed(2)+'%'],...(hr&&hr.currentDifficulty?[['Current difficulty',(hr.currentDifficulty/1e12).toFixed(2)+' T']]:[]),...(hr&&hr.currentHashrate?[['Hashrate',(hr.currentHashrate/1e18).toFixed(0)+' EH/s']]:[])])+(dh?`<p class="pt" style="margin:24px 0 8px">Difficulty tiap adjustment (T) · 3 bulan</p>`+ch(line([dh.map(x=>x.difficulty/1e12)],[C[2]],200,dh.map(x=>dt(tmOf(x))))):''):'','',['da','hr'])+
 S('Hashrate vs difficulty',ch(HX||NA)+lg([['Hashrate',C[2]],['Difficulty',C[3]],['Hashrate (MA 7 hari)',C[0]]]),'Hashrate EH/s (kiri) · Difficulty T (kanan) · 3 bulan',['hr'])+
@@ -1261,6 +1263,23 @@ function jkCheck(b){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?
 JKN++;const rep=s=>s.replace('%C',fl(circ,0)).replace('%B',fl(b,0));
 if(JKN>=3){JKN=0;JKP=0;jkShow('Tiga kali, Bos!','Kalkulator ini bukan tempat halu. Semua isian kuhapus jadi 0. Balik lagi kalau udah ingat angka yang sehat.','😡');CVL=0;for(let k=0;k<6;k++)if($('u'+k))$('u'+k).value='0';cv(0);return}
 const kk=lv===2?'m':'c',a=JKT[kk];let q=Math.floor(Math.random()*a.length);if(q===JKI[kk])q=(q+1)%a.length;JKI[kk]=q;const x=a[q];jkShow(rep(x[0]),rep(x[1]),lv===2?'🤯':'😅')}
+const TRP=[];let TRD=null;
+function trBuild(){const d=(LG&&LG.d)||{};TRD={};TRP.length=0;for(const k in d){const v=d[k];if(typeof v!=='string'||!v)continue;
+if(/\{\d+#?\}/.test(k)){const pt=k.split(/\{(\d+)(#?)\}/);let re='^';const ix=[];for(let i=0;i<pt.length;i+=3){re+=pt[i].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(i+1<pt.length){re+=pt[i+2]?'([\\d.,\\s\\u2013+\\-]+?)':'([\\s\\S]+?)';ix.push(+pt[i+1])}}
+TRP.push({r:new RegExp(re+'$'),ix:ix,v:v,n:k.replace(/\{\d+#?\}/g,'').length})}else TRD[k]=v}
+TRP.sort((a,b)=>b.n-a.n)}
+function T(s){if(!LG||typeof s!=='string')return s;const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),c=m[2];if(!c)return s;if(!TRD)trBuild();let r=TRD[c];
+if(r===undefined){for(const p of TRP){const x=p.r.exec(c);if(x){r=p.v.replace(/\{(\d+)#?\}/g,(_,n)=>{const i=p.ix.indexOf(+n);return i<0?'':T(x[i+1])});break}}}
+return r===undefined?s:m[1]+r+m[3]}
+const TRA=['placeholder','title','aria-label','data-tip','alt'];
+function trAttr(n,a){const v=n.getAttribute(a);if(v==null)return;const r=T(v);if(r!==v)n.setAttribute(a,r)}
+function trNode(n){if(n.nodeType===3){const v=n.nodeValue,r=T(v);if(r!==v)n.nodeValue=r;return}if(n.nodeType!==1)return;const g=n.tagName;if(g==='SCRIPT'||g==='STYLE'||g==='TEXTAREA'||g==='NOSCRIPT')return;
+for(const a of TRA)if(n.hasAttribute(a))trAttr(n,a);for(let c=n.firstChild;c;c=c.nextSibling)trNode(c)}
+function trInit(){const s=$('lg');
+if(s&&LG&&LG.list&&LG.list.length>1){s.innerHTML=LG.list.map(x=>'<option value="'+esc(x.code)+'" title="'+esc(x.name)+'"'+(x.code===LG.code?' selected':'')+'>'+esc(x.code)+'</option>').join('');
+s.onchange=()=>{try{document.cookie='lang='+s.value+';path=/;max-age=31536000;samesite=lax'}catch(e){}location.reload()}}else if(s)s.hidden=true;
+if(!LG||!LG.d||!Object.keys(LG.d).length)return;trBuild();trNode(document.body);
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trAttr(m.target,m.attributeName)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TRA})}
 function kcApply(){const e=document.querySelector('input[name=km][value='+KM+']');if(e)e.checked=true}
 function kc(i){if(!$('k0')||!$('kout'))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0,U=CUR.toUpperCase();
 const amt=i===1&&px?pf($('k1').value)/px:pf($('k0').value);
@@ -1277,7 +1296,7 @@ function fx(){const r=(L('rates')||{}).rates;if(!r||!$('fa')||!$('fr'))return;co
 
 let org=null,pend=null;
 const ADDR_RE=/^(bc1[ac-hj-np-z02-9]{8,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,39})$/,HEX_RE=/^[0-9a-fA-F]{64}$/;
-const blkx=k=>nums([['Transactions',f(k.tx_count)],['Size',(k.size/1e6).toFixed(2)+' MB'],['Timestamp',new Date(k.timestamp*1e3).toLocaleString('id-ID')]])+`<p class="mono" style="word-break:break-all">${esc(k.id)}</p>`;
+const blkx=k=>nums([['Transactions',f(k.tx_count)],['Size',(k.size/1e6).toFixed(2)+' MB'],['Timestamp',new Date(k.timestamp*1e3).toLocaleString(LOC)]])+`<p class="mono" style="word-break:break-all">${esc(k.id)}</p>`;
 async function show(q){const el=$('rs');el.innerHTML='<p class="cap" style="margin-top:20px">Mencari…</p>';let t,b;
 if(/^bc1/i.test(q))q=q.toLowerCase();
 try{if(ADDR_RE.test(q)){const[a,x]=await Promise.all([gj('/address/'+q),gj('/address/'+q+'/txs')]),c=a.chain_stats,m=a.mempool_stats;
@@ -1383,6 +1402,7 @@ dd.addEventListener('mouseleave',()=>{shut();dd.classList.remove('x')});
 document.addEventListener('click',e=>{if(!dd.contains(e.target))shut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){shut();dd.classList.add('x');bt.blur()}})})();
 $('th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+trInit();
 $('cu').onchange=()=>{CUR=$('cu').value;try{localStorage.setItem('cur',CUR)}catch(e){}if(CUR!=='usd')ld('rates','/api/rates');sched()};
 $('yr').textContent=new Date().getFullYear();
 /*PX2*/(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;

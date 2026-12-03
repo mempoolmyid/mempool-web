@@ -1,4 +1,5 @@
 import PAGE from './page.html';
+import LANGS from '../lang/index.js';
 
 const db = (env) => env.stagingconnect;
 
@@ -589,6 +590,23 @@ function hostOf(v) {
   return i >= 0 ? s.slice(0, i) : s;
 }
 
+const LANG_DEFAULT = 'EN';
+
+// Urutan: ?lang=XX  >  cookie lang  >  header Accept-Language  >  bahasa bawaan.
+function pickLang(request, url) {
+  const ok = (c) => { c = String(c || '').toUpperCase(); return Object.prototype.hasOwnProperty.call(LANGS, c) ? c : ''; };
+  let c = ok(url.searchParams.get('lang'));
+  if (!c) { const m = /(?:^|;\s*)lang=([A-Za-z-]{2,5})/.exec(request.headers.get('Cookie') || ''); c = m ? ok(m[1]) : ''; }
+  if (!c) {
+    for (const part of String(request.headers.get('Accept-Language') || '').split(',')) {
+      const p = part.trim().split(';')[0].split('-')[0].toLowerCase();
+      const k = ok(p === 'in' ? 'id' : p);
+      if (k) { c = k; break; }
+    }
+  }
+  return c || ok(LANG_DEFAULT) || Object.keys(LANGS)[0];
+}
+
 async function bootData(env) {
   try {
     const snap = await Promise.race([db(env).prepare(SELECT_FEES).first(), sleep(400).then(() => null)]);
@@ -597,17 +615,29 @@ async function bootData(env) {
   return null;
 }
 
-function pageResponse(env, boot) {
+function pageResponse(env, boot, lang) {
   const nonce = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
   const name = siteName(env);
   const repo = /^https:\/\/[^\s"'<>]+$/.test(String(env.REPO_URL || '')) ? String(env.REPO_URL) : '';
   const key = String(env.TURNSTILE_SITEKEY || '').replace(/[^A-Za-z0-9_-]/g, '');
-  const html = PAGE
+  const LD = LANGS[lang] || LANGS[LANG_DEFAULT] || LANGS[Object.keys(LANGS)[0]];
+  const LJ = JSON.stringify({
+    code: LD.meta.code,
+    loc: LD.meta.locale || 'en-US',
+    d: LD.strings || {},
+    list: Object.keys(LANGS).map((k) => ({ code: LANGS[k].meta.code, name: LANGS[k].meta.name })),
+  }).replace(/</g, '\\u003c');
+  let html = PAGE
+    .split('__LANG__').join(LJ)
+    .split('__HTML_LANG__').join(escAttr(String(LD.meta.code).toLowerCase()))
     .split('__NONCE__').join(nonce)
     .split('__BOOT__').join(JSON.stringify(boot || null).replace(/</g, '\\u003c'))
     .split('__SITE_NAME__').join(escAttr(name))
     .split('__SITEKEY__').join(key)
     .split('__REPO_LINK__').join(repo ? '<a href="' + escAttr(repo) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' : '');
+  for (const K of ['Explorer Bitcoin: fee, mempool, block, mining dan Lightning.', 'Halaman ini membutuhkan JavaScript untuk menampilkan data live.']) {
+    if (LD.strings && LD.strings[K]) html = html.split(K).join(escAttr(LD.strings[K]));
+  }
   const csp = [
     "default-src 'self'",
     "script-src 'self' 'nonce-" + nonce + "' https://challenges.cloudflare.com",
@@ -623,6 +653,7 @@ function pageResponse(env, boot) {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-cache',
+      'Vary': 'Cookie, Accept-Language',
       'Content-Security-Policy': csp,
       'Strict-Transport-Security': 'max-age=31536000',
       'X-Frame-Options': 'DENY',
@@ -659,7 +690,12 @@ export default {
       return json({ error: 'not_found' }, 404);
     }
 
-    if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/') return pageResponse(env, await bootData(env));
+    if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/') {
+      const lg = pickLang(request, url);
+      const res = pageResponse(env, await bootData(env), lg);
+      if (url.searchParams.get('lang')) res.headers.append('Set-Cookie', 'lang=' + lg + '; Path=/; Max-Age=31536000; SameSite=Lax');
+      return res;
+    }
     return json({ error: 'not_found' }, 404);
   },
 
