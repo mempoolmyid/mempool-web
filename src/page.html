@@ -720,6 +720,18 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 /* enkul-patch-18 */
 /* .seg lama punya margin-bottom:20px dan gap:4px yang memendekkan tombol mode biaya */
 .kmd .seg{margin:0;gap:0}
+
+/* enkul-patch-19 */
+/* kartu Difficulty adjustment / Next halving: 4 kolom rata, nilai satu baris, ukuran font menyesuaikan lebar kartu (ID & EN) */
+.s:has(.cd) .nums{container-type:inline-size;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.s:has(.cd) .nums>div{min-width:0}
+.s:has(.cd) .nums b{white-space:nowrap;font-size:clamp(12px,2.9cqi,24px)}
+.s:has(.cd) .nums span{overflow-wrap:anywhere}
+@media(max-width:600px){.s:has(.cd) .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.s:has(.cd) .nums b{font-size:clamp(14px,6cqi,22px)}}
+/* countdown */
+.cd>div{background:#D4FCFC;border-color:rgba(0,150,150,.25)}
+.cd b{color:#0b3b3b}
+.cd span{color:#2f6b6b}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
