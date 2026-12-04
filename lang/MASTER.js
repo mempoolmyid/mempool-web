@@ -1,215 +1,373 @@
-// MASTER - template kosong untuk bahasa baru.
+// MASTER - empty template for a new language (the reference language is ENGLISH).
 //
-// Cara menambah bahasa (contoh Prancis):
-//   1. Salin file ini menjadi lang/FR.js
-//   2. Ubah meta: code 'FR', name 'Français', locale 'fr-FR' (kode bahasa 2 huruf, huruf besar)
-//   3. Isi terjemahan di sebelah kanan tiap baris. Baris yang dibiarkan '' tidak diterjemahkan.
-//      Komentar "// EN: ..." hanya sebagai rujukan, boleh dihapus.
-//   4. Daftarkan di lang/index.js:  import FR from './FR.js';  lalu tambahkan FR ke objek ekspor.
+// How to add a language (example: French):
+//   1. Copy this file to lang/FR.js
+//   2. Edit meta: code 'FR', name 'Français', locale 'fr-FR'. Keep from: 'EN'.
+//   3. Fill in the translation on the right side of each line. Lines left as '' stay in English.
+//      The key (left side) is the English text exactly as shown on the site. Do not change keys.
+//   4. Register it in lang/index.js:  import FR from './FR.js';  then add FR to the exported object.
 //
-// Catatan: file ini sendiri TIDAK didaftarkan di lang/index.js.
-// Cara kerja singkat
-// - Bahasa sumber situs = Indonesia. Kunci di bawah adalah teks Indonesia persis seperti tampil di situs.
-// - {0} {1} = bagian dinamis (angka, nama, waktu). Tulis ulang di terjemahan, urutan boleh diubah.
-// - {0#} = bagian dinamis yang hanya berisi angka/tanda baca (tidak akan salah cocok ke teks lain).
-// - Teks yang tidak ada di daftar ini tetap tampil apa adanya (Indonesia).
+// Placeholders (keep them in your translation, you may reorder them):
+//   {0} {1} ... = a dynamic part (number, name, time).
+//   {0#} {1#} ... = a dynamic part that only contains digits and punctuation.
+// Example:  'Back to {0}': 'Retour à {0}',
+//
+// Terms that are standard Bitcoin vocabulary (block, mempool, mining, hashrate, difficulty, pool, fee, TXID, node ...)
+// are normally kept as-is by translators; translate everything else.
+//
+// This file itself is NOT registered in lang/index.js.
 export default {
-  meta: { code: 'XX', name: '', locale: '' },
+  meta: { code: 'XX', name: '', locale: '', from: 'EN' },
   strings: {
-    'Menu utama': '', // EN: Main menu
-    'Bahasa': '', // EN: Language
-    'Cari address, TXID, block hash atau block height': '', // EN: Search address, TXID, block hash or block height
-    'Layar penuh': '', // EN: Full screen
-    'Mata uang lokal': '', // EN: Local currency
-    'Ganti tema': '', // EN: Toggle theme
-    'Konverter': '', // EN: Converter
-    'Kontak': '', // EN: Contact
-    'Sumber data': '', // EN: Data sources
-    'Tentang {0}': '', // EN: About {0}
-    'Kembali ke atas': '', // EN: Back to top
-    'Lewati ke konten': '', // EN: Skip to content
-    'Cek di situs lain': '', // EN: Check on other sites
-    'Klik untuk tampil/sembunyikan': '', // EN: Click to show/hide
-    'Salin': '', // EN: Copy
-    'Tersalin': '', // EN: Copied
-    'Tukar': '', // EN: Swap
-    'Tukar mata uang': '', // EN: Swap currencies
-    'Rentang chart': '', // EN: Chart range
-    'Candlestick harga BTC/USD': '', // EN: BTC/USD price candlesticks
-    'Kembali ke {0}': '', // EN: Back to {0}
-    '← Kembali ke {0}': '', // EN: ← Back to {0}
-    '↩ Kembali ke pencarian awal': '', // EN: ↩ Back to original search
-    'halaman sebelumnya': '', // EN: previous page
-    'Hasil pencarian': '', // EN: Search results
-    '{0}, tampilkan detail': '', // EN: {0}, show details
-    'Block {0}, buka di halaman Mining': '', // EN: Block {0}, open on the Mining page
-    'Explorer Bitcoin: fee, mempool, block, mining dan Lightning.': '', // EN: Bitcoin explorer: fees, mempool, blocks, mining and Lightning.
-    'Estimasi fee dan kondisi mempool, langsung dari jaringan Bitcoin.': '', // EN: Fee estimates and mempool conditions, straight from the Bitcoin network.
-    'Block terbaru, reward, pool, dan difficulty jaringan.': '', // EN: Latest blocks, rewards, pools, and network difficulty.
-    'Kondisi mempool dan aktivitas on-chain Bitcoin.': '', // EN: Mempool conditions and Bitcoin on-chain activity.
-    'Lightning Network: nodes, capacity, ISP, dan negara.': '', // EN: Lightning Network: nodes, capacity, ISPs, and countries.
-    'Cari address, TXID, block hash, atau block height di Bitcoin mainnet (live).': '', // EN: Search an address, TXID, block hash, or block height on Bitcoin mainnet (live).
-    'Satuan Bitcoin dan kurs fiat.': '', // EN: Bitcoin units and fiat exchange rates.
-    'Kirim pesan kepada kami.': '', // EN: Send us a message.
-    '{0} menampilkan fee, mempool, block, mining dan statistik jaringan Bitcoin.': '', // EN: {0} shows fees, mempool, blocks, mining and Bitcoin network statistics.
-    'Harga dan kurs': '', // EN: Prices and rates
-    'Cadangan fee': '', // EN: Fee reserve
-    'Memuat harga dan fee…': '', // EN: Loading prices and fees…
-    'Pencarian': '', // EN: Search
-    'Address, TXID, block hash, atau block height': '', // EN: Address, TXID, block hash, or block height
-    'Cari address, TXID, block hash, atau block height': '', // EN: Search address, TXID, block hash, or block height
-    'Ukuran mempool (MvB)': '', // EN: Mempool size (MvB)
-    'Cari': '', // EN: Search
-    'Contoh:': '', // EN: Example:
-    '(address), 64 karakter hex (TXID atau block hash), atau': '', // EN: (address), 64 hex characters (TXID or block hash), or
-    'Mencari…': '', // EN: Searching…
-    'Mencari block…': '', // EN: Looking up block…
-    'Tidak ditemukan atau API tidak dapat diakses. Coba address, TXID, block hash, atau block height.': '', // EN: Not found, or the API could not be reached. Try an address, TXID, block hash, or block height.
-    'Terlalu banyak pencarian. Tunggu semenit lalu coba lagi.': '', // EN: Too many searches. Wait a minute and try again.
-    '{0#} transaksi terakhir': '', // EN: Latest {0#} transactions
-    '{0#} dari {1#}': '', // EN: {0#} of {1#}
-    '‹ Sebelumnya': '', // EN: ‹ Previous
-    'Berikutnya ›': '', // EN: Next ›
-    '‹ Block sebelumnya': '', // EN: ‹ Previous block
-    'Block berikutnya ›': '', // EN: Next block ›
-    'Detail lengkap ›': '', // EN: Full details ›
-    'Tutup': '', // EN: Close
-    'Lainnya': '', // EN: Others
-    'Transaksi': '', // EN: Transactions
-    '{0#} transaksi': '', // EN: {0#} transactions
-    'Input dan output': '', // EN: Inputs and outputs
-    'Terkonfirmasi': '', // EN: Confirmed
-    'Belum terkonfirmasi': '', // EN: Unconfirmed
-    '{0#} konfirmasi': '', // EN: {0#} confirmations
-    'Sudah dibelanjakan': '', // EN: Spent
-    'Sudah dibelanjakan - buka transaksi yang membelanjakan': '', // EN: Spent - open the spending transaction
-    'Belum dibelanjakan (UTXO)': '', // EN: Unspent (UTXO)
-    'Status belanja belum diketahui': '', // EN: Spend status unknown
-    'Hadiah block + fee': '', // EN: Block reward + fees
-    'Address penerima dari address ini': '', // EN: Recipient addresses from this address
-    'Address pengirim ke address ini': '', // EN: Sender addresses to this address
-    'Diterima dari': '', // EN: Received from
-    'Destinasi': '', // EN: Destination
-    'Sumber': '', // EN: Source
-    'Jumlah': '', // EN: Amount
-    'Waktu': '', // EN: Time
-    '+{0#} input lainnya': '', // EN: +{0#} more inputs
-    '+{0#} output lainnya': '', // EN: +{0#} more outputs
-    '+{0#} lainnya': '', // EN: +{0#} more
-    '…dan {0#} lagi tidak ditampilkan': '', // EN: …and {0#} more not shown
-    'Perkiraan fiat memakai kurs snapshot, bukan kurs saat transaksi terjadi.': '', // EN: Fiat estimates use the snapshot rate, not the rate at the time of the transaction.
-    'Perkiraan fiat memakai kurs snapshot ({0}), bukan kurs saat transaksi terjadi.': '', // EN: Fiat estimates use the snapshot rate ({0}), not the rate at the time of the transaction.
-    'Hari': '', // EN: Days
-    'Jam': '', // EN: Hours
-    'Menit': '', // EN: Minutes
-    'Detik': '', // EN: Seconds
-    '{0#} mnt lalu': '', // EN: {0#} min ago
-    '{0#} dtk': '', // EN: {0#} s
-    '{0#} mnt': '', // EN: {0#} min
-    '~{0#} menit': '', // EN: ~{0#} min
-    '24 jam': '', // EN: 24 hours
-    '7 hari': '', // EN: 7 days
-    '30 hari': '', // EN: 30 days
-    '300 hari': '', // EN: 300 days
-    '1 bulan': '', // EN: 1 month
-    '3 bulan': '', // EN: 3 months
-    '12 block terbaru': '', // EN: Latest 12 blocks
-    '2 jam terakhir': '', // EN: Last 2 hours
-    '24 jam terakhir': '', // EN: Last 24 hours
-    'blok · 24 jam': '', // EN: blocks · 24h
-    'Hashrate (MA 7 hari)': '', // EN: Hashrate (7-day MA)
-    '100% = sesuai ekspektasi': '', // EN: 100% = as expected
-    '{0}: {1#} blok ({2#}%)': '', // EN: {0}: {1#} blocks ({2#}%)
-    'Reward turun separuh tiap 210.000 block': '', // EN: Reward halves every 210,000 blocks
-    'Block {0} · reward turun separuh tiap 210.000 block': '', // EN: Block {0} · reward halves every 210,000 blocks
-    'Avg fee per block (BTC), 1 bulan': '', // EN: Avg fee per block (BTC), 1 month
-    'BTC per block (subsidy + fee), 1 bulan': '', // EN: BTC per block (subsidy + fee), 1 month
-    'Difficulty tiap adjustment (T) · 3 bulan': '', // EN: Difficulty per adjustment (T) · 3 months
-    'Hashrate EH/s (kiri) · Difficulty T (kanan) · 3 bulan': '', // EN: Hashrate EH/s (left) · Difficulty T (right) · 3 months
-    'Mempool by vBytes · 2 jam terakhir': '', // EN: Mempool by vBytes · last 2 hours
-    'Size MB (kiri) · Weight MWU (kanan) · 1 bulan': '', // EN: Size MB (left) · Weight MWU (right) · 1 month
-    'sat/vB, 1 bulan': '', // EN: sat/vB, 1 month
-    '% blok yang cocok dengan prediksi template, 1 bulan': '', // EN: % of blocks matching the template prediction, 1 month
-    'Top 10 berdasarkan capacity, node Tor tidak dihitung.': '', // EN: Top 10 by capacity; Tor nodes are not counted.
-    'Harga Bitcoin': '', // EN: Bitcoin price
-    'BTC ke satuan': '', // EN: BTC to units
-    'Fiat ke fiat': '', // EN: Fiat to fiat
-    'Kalkulator kirim BTC': '', // EN: BTC send calculator
-    'Jumlah (BTC)': '', // EN: Amount (BTC)
-    'Nilai ({0})': '', // EN: Value ({0})
-    'Ongkos (sat/vB)': '', // EN: Fee rate (sat/vB)
-    'Ukuran transaksi': '', // EN: Transaction size
-    'Ukuran transaksi (vB)': '', // EN: Transaction size (vB)
-    'Ukuran transaksi dalam vB': '', // EN: Transaction size in vB
-    'Total = sat/vB × ukuran transaksi (vB).': '', // EN: Total = sat/vB × transaction size (vB).
-    'Biaya jaringan': '', // EN: Network fee
-    'Ongkos jaringan': '', // EN: Network fee
-    'Total keluar dari wallet': '', // EN: Total leaving wallet
-    'Estimasi diterima': '', // EN: Estimated received
-    'Dari': '', // EN: From
-    'Ke': '', // EN: To
-    'untuk {0#} vB': '', // EN: for {0#} vB
-    'Include fee: ongkos dipotong dari jumlah yang dikirim.': '', // EN: Include fee: the fee is deducted from the amount you send.
-    'Exclude fee: ongkos ditambahkan di atas jumlah, penerima menerima jumlah penuh.': '', // EN: Exclude fee: the fee is added on top of the amount, so the recipient gets the full amount.
-    'Include fee: ongkos dipotong dari jumlah yang dikirim. Jumlah lebih kecil dari ongkos, penerima tidak menerima apa pun.': '', // EN: Include fee: the fee is deducted from the amount you send. The amount is smaller than the fee, so the recipient receives nothing.
-    'Harga bisa berubah sewaktu-waktu.': '', // EN: Prices can change at any time.
-    'Harga estimasi sesuai snapshot terakhir.': '', // EN: Prices are estimates based on the latest snapshot.
-    'Harga estimasi sesuai snapshot terakhir ({0}).': '', // EN: Prices are estimates based on the latest snapshot ({0}).
-    'Kalkulator hanya estimasi, tidak termasuk biaya atau potongan yang dipungut penerima.': '', // EN: This calculator is an estimate only and does not include any fees or deductions charged by the recipient.
-    'Kurs: {0}, diperbarui {1}.': '', // EN: Rates: {0}, updated {1}.
-    'Kurs: {0}, snapshot {1}.': '', // EN: Rates: {0}, snapshot {1}.
-    'Candlestick BTC/USD dari Coinbase.': '', // EN: BTC/USD candlesticks from Coinbase.
-    'Memuat chart…': '', // EN: Loading chart…
-    'Chart belum bisa dimuat.': '', // EN: Could not load the chart.
-    '{0#}% dari batas · sisa {1#} BTC belum ditambang. Termasuk koin yang hilang atau tidak aktif.': '', // EN: {0#}% of the cap · {1#} BTC not yet mined. Includes lost or inactive coins.
-    'Dihitung dari block terbaru #{0#}.': '', // EN: Based on the latest block #{0#}.
-    'Estimasi dari {0#} block terakhir (rata-rata {1#} transaksi per block × 144 block per hari).': '', // EN: Estimated from the last {0#} blocks (average {1#} transactions per block × 144 blocks per day).
-    'sat / transaksi': '', // EN: sat / transaction
-    '{0} · rata-rata {1#} BTC fee per block.': '', // EN: {0} · average {1#} BTC in fees per block.
-    'rata-rata {0#} BTC fee per block.': '', // EN: average {0#} BTC in fees per block.
-    'Belum ada data.': '', // EN: No data yet.
-    'Belum ada transaksi.': '', // EN: No transactions yet.
-    'Belum ada RBF replacement terbaru.': '', // EN: No recent RBF replacements yet.
-    'Belum ada pada transaksi terbaru.': '', // EN: None in recent transactions.
-    'Data chart mempool belum tersedia dari sumber.': '', // EN: Mempool chart data is not available from the source.
-    'Data fee belum tersedia untuk block ini.': '', // EN: Fee data is not available for this block.
-    'Data belum tersedia saat ini. Coba muat ulang beberapa saat lagi.': '', // EN: Data is not available right now. Try reloading in a moment.
-    'Halaman gagal ditampilkan karena data dari sumber tidak sesuai format. Coba muat ulang.': '', // EN: The page could not be displayed because the source data was in an unexpected format. Try reloading.
-    'Halaman ini membutuhkan JavaScript untuk menampilkan data live.': '', // EN: This page needs JavaScript to show live data.
-    'Formulir': '', // EN: Form
-    'Nama': '', // EN: Name
-    'Pesan': '', // EN: Message
-    'Kirim pesan': '', // EN: Send message
-    'Mengirim…': '', // EN: Sending…
-    'Terjadi kesalahan': '', // EN: Something went wrong
-    'Captcha belum dikonfigurasi di server.': '', // EN: Captcha is not configured on the server.
-    'Captcha gagal dimuat. Muat ulang halaman.': '', // EN: Captcha failed to load. Please reload the page.
-    'Form kontak belum dikonfigurasi di server.': '', // EN: The contact form is not configured on the server.
-    'Periksa kembali nama, email, dan pesan (minimal 5 karakter).': '', // EN: Please check your name, email, and message (at least 5 characters).
-    'Pesan belum bisa dikirim. Coba lagi nanti.': '', // EN: Your message couldn't be sent. Please try again later.
-    'Pesan belum bisa dikirim. Periksa koneksi Anda.': '', // EN: Your message couldn't be sent. Please check your connection.
-    'Selesaikan captcha terlebih dahulu.': '', // EN: Please complete the captcha first.
-    'Terima kasih, pesan Anda terkirim.': '', // EN: Thank you, your message has been sent.
-    'Terlalu banyak pesan. Coba lagi nanti.': '', // EN: Too many messages. Please try again later.
-    'Verifikasi captcha gagal. Coba lagi.': '', // EN: Captcha verification failed. Please try again.
-    'Check Kurs': '', // EN: Check Rate
-    'Sultan mana nih?': '', // EN: Look who's a whale
-    'Segitu lebih banyak dari semua BTC yang ada di dunia ({0}). Kalau beneran punya, kamu nggak butuh kalkulator, tinggal beli satu kota.': '', // EN: That's more than all the BTC in the world ({0}). If you really had that much, you wouldn't need a calculator. You'd just buy a city.
-    'Saldo atau nomor telepon?': '', // EN: Balance or phone number?
-    'Kamu ngetik {0} BTC, padahal seluruh BTC di bumi cuma {1}. Ngetiknya kebanyakan nol, Bang.': '', // EN: You typed {0} BTC, but all the BTC on Earth is only {1}. Too many zeros, buddy.
-    'Borongnya kebanyakan, Bos': '', // EN: Easy on the shopping spree, boss
-    'Itu udah lebih dari seluruh BTC yang beredar. Sisanya buat siapa? Orang lain juga pengen kaya, Bang.': '', // EN: That's already more than all the BTC in circulation. What's left for everyone else? Other people want to get rich too.
-    'Ini mimpi atau kalkulator?': '', // EN: Is this a dream or a calculator?
-    'Coba cubit pipi dulu. Seluruh BTC dunia cuma {0}, jadi saldo {1} itu cuma ada di imajinasimu yang lagi liburan.': '', // EN: Go pinch yourself. All the BTC in the world is only {0}, so a balance of {1} only exists in your imagination, which is on vacation.
-    'Stok BTC-nya habis duluan': '', // EN: BTC is sold out
-    'BTC dicetak maksimal 21 juta, titik. Mau {0}? Nggak ada, Bang. Nggak bisa nawar, nggak bisa pesan indent.': '', // EN: BTC is capped at 21 million, period. You want {0}? Doesn't exist. No haggling, no pre-orders.
-    'Ini mah bukan Bitcoin lagi': '', // EN: That's not Bitcoin anymore
-    'Batasnya 21 juta dari dulu, nggak pernah naik, nggak ada promo akhir tahun. Angka {0} itu cuma ada di khayalan.': '', // EN: The cap has been 21 million from day one. No increase, no year-end sale. {0} only exists in your head.
-    'Jangan bikin penambang ketawa': '', // EN: Don't make the miners laugh
-    'Bitcoin sepanjang masa cuma 21 juta. Kamu ngetik {0}. Penambangnya aja bakal nanya, itu dari mana, Bang?': '', // EN: There will only ever be 21 million bitcoin. You typed {0}. Even the miners would ask: where did that come from?
-    'Sampai kiamat juga nggak ada segitu': '', // EN: Not even by doomsday
-    'BTC terakhir baru selesai ditambang sekitar tahun 2140 dan totalnya tetap 21 juta. Jadi {0} itu fiksi, fiksi ilmiah malah.': '', // EN: The last BTC won't be mined until around the year 2140, and the total stays at 21 million. So {0} is fiction. Science fiction, even.
-    'Tiga kali, Bos!': '', // EN: Three times, boss!
-    'Kalkulator ini bukan tempat halu. Semua isian kuhapus jadi 0. Balik lagi kalau udah ingat angka yang sehat.': '', // EN: This calculator is not a place for fantasies. I've reset everything to 0. Come back when you remember some sane numbers.
+    'Main menu': '',
+    'Language': '',
+    'Search address, TXID, block hash or block height': '',
+    'Full screen': '',
+    'Local currency': '',
+    'Toggle theme': '',
+    'Converter': '',
+    'Contact': '',
+    'Data sources': '',
+    'About {0}': '',
+    'Back to top': '',
+    'Skip to content': '',
+    'Check on other sites': '',
+    'Click to show/hide': '',
+    'Copy': '',
+    'Copied': '',
+    'Swap': '',
+    'Swap currencies': '',
+    'Chart range': '',
+    'BTC/USD price candlesticks': '',
+    'Back to {0}': '',
+    '← Back to {0}': '',
+    '↩ Back to original search': '',
+    'previous page': '',
+    'Search results': '',
+    '{0}, show details': '',
+    'Block {0}, open on the Mining page': '',
+    'Bitcoin explorer: fees, mempool, blocks, mining and Lightning.': '',
+    'Fee estimates and mempool conditions, straight from the Bitcoin network.': '',
+    'Latest blocks, rewards, pools, and network difficulty.': '',
+    'Mempool conditions and Bitcoin on-chain activity.': '',
+    'Lightning Network: nodes, capacity, ISPs, and countries.': '',
+    'Search an address, TXID, block hash, or block height on Bitcoin mainnet (live).': '',
+    'Bitcoin units and fiat exchange rates.': '',
+    'Send us a message.': '',
+    '{0} shows fees, mempool, blocks, mining and Bitcoin network statistics.': '',
+    'Prices and rates': '',
+    'Fee reserve': '',
+    'Loading prices and fees…': '',
+    'Search': '',
+    'Address, TXID, block hash, or block height': '',
+    'Search address, TXID, block hash, or block height': '',
+    'Mempool size (MvB)': '',
+    'Example:': '',
+    '(address), 64 hex characters (TXID or block hash), or': '',
+    'Searching…': '',
+    'Looking up block…': '',
+    'Not found, or the API could not be reached. Try an address, TXID, block hash, or block height.': '',
+    'Too many searches. Wait a minute and try again.': '',
+    'Latest {0#} transactions': '',
+    '{0#} of {1#}': '',
+    '‹ Previous': '',
+    'Next ›': '',
+    '‹ Previous block': '',
+    'Next block ›': '',
+    'Full details ›': '',
+    'Close': '',
+    'Others': '',
+    'Transactions': '',
+    '{0#} transactions': '',
+    'Inputs and outputs': '',
+    'Confirmed': '',
+    'Unconfirmed': '',
+    '{0#} confirmations': '',
+    'Spent': '',
+    'Spent - open the spending transaction': '',
+    'Unspent (UTXO)': '',
+    'Spend status unknown': '',
+    'Block reward + fees': '',
+    'Recipient addresses from this address': '',
+    'Sender addresses to this address': '',
+    'Received from': '',
+    'Destination': '',
+    'Source': '',
+    'Amount': '',
+    'Time': '',
+    '+{0#} more inputs': '',
+    '+{0#} more outputs': '',
+    '+{0#} more': '',
+    '…and {0#} more not shown': '',
+    'Fiat estimates use the snapshot rate, not the rate at the time of the transaction.': '',
+    'Fiat estimates use the snapshot rate ({0}), not the rate at the time of the transaction.': '',
+    'Days': '',
+    'Hours': '',
+    'Minutes': '',
+    'Seconds': '',
+    '{0#} min ago': '',
+    '{0#} s': '',
+    '{0#} min': '',
+    '~{0#} min': '',
+    '24 hours': '',
+    '7 days': '',
+    '30 days': '',
+    '300 days': '',
+    '1 month': '',
+    '3 months': '',
+    'Latest 12 blocks': '',
+    'Last 2 hours': '',
+    'Last 24 hours': '',
+    'blocks · 24h': '',
+    'Hashrate (7-day MA)': '',
+    '100% = as expected': '',
+    '{0}: {1#} blocks ({2#}%)': '',
+    'Reward halves every 210,000 blocks': '',
+    'Block {0} · reward halves every 210,000 blocks': '',
+    'Avg fee per block (BTC), 1 month': '',
+    'BTC per block (subsidy + fee), 1 month': '',
+    'Difficulty per adjustment (T) · 3 months': '',
+    'Hashrate EH/s (left) · Difficulty T (right) · 3 months': '',
+    'Mempool by vBytes · last 2 hours': '',
+    'Size MB (left) · Weight MWU (right) · 1 month': '',
+    'sat/vB, 1 month': '',
+    '% of blocks matching the template prediction, 1 month': '',
+    'Top 10 by capacity; Tor nodes are not counted.': '',
+    'Bitcoin price': '',
+    'BTC to units': '',
+    'Fiat to fiat': '',
+    'BTC send calculator': '',
+    'Amount (BTC)': '',
+    'Value ({0})': '',
+    'Fee rate (sat/vB)': '',
+    'Transaction size': '',
+    'Transaction size (vB)': '',
+    'Transaction size in vB': '',
+    'Total = sat/vB × transaction size (vB).': '',
+    'Network fee': '',
+    'Total leaving wallet': '',
+    'Estimated received': '',
+    'From': '',
+    'To': '',
+    'for {0#} vB': '',
+    'Include fee: the fee is deducted from the amount you send.': '',
+    'Exclude fee: the fee is added on top of the amount, so the recipient gets the full amount.': '',
+    'Include fee: the fee is deducted from the amount you send. The amount is smaller than the fee, so the recipient receives nothing.': '',
+    'Prices can change at any time.': '',
+    'Prices are estimates based on the latest snapshot.': '',
+    'Prices are estimates based on the latest snapshot ({0}).': '',
+    'This calculator is an estimate only and does not include any fees or deductions charged by the recipient.': '',
+    'Rates: {0}, updated {1}.': '',
+    'Rates: {0}, snapshot {1}.': '',
+    'BTC/USD candlesticks from Coinbase.': '',
+    'Loading chart…': '',
+    'Could not load the chart.': '',
+    '{0#}% of the cap · {1#} BTC not yet mined. Includes lost or inactive coins.': '',
+    'Based on the latest block #{0#}.': '',
+    'Estimated from the last {0#} blocks (average {1#} transactions per block × 144 blocks per day).': '',
+    'sat / transaction': '',
+    '{0} · average {1#} BTC in fees per block.': '',
+    'average {0#} BTC in fees per block.': '',
+    'No data yet.': '',
+    'No transactions yet.': '',
+    'No recent RBF replacements yet.': '',
+    'None in recent transactions.': '',
+    'Mempool chart data is not available from the source.': '',
+    'Fee data is not available for this block.': '',
+    'Data is not available right now. Try reloading in a moment.': '',
+    'The page could not be displayed because the source data was in an unexpected format. Try reloading.': '',
+    'This page needs JavaScript to show live data.': '',
+    'Form': '',
+    'Name': '',
+    'Message': '',
+    'Send message': '',
+    'Sending…': '',
+    'Something went wrong': '',
+    'Captcha is not configured on the server.': '',
+    'Captcha failed to load. Please reload the page.': '',
+    'The contact form is not configured on the server.': '',
+    'Please check your name, email, and message (at least 5 characters).': '',
+    'Your message couldn\'t be sent. Please try again later.': '',
+    'Your message couldn\'t be sent. Please check your connection.': '',
+    'Please complete the captcha first.': '',
+    'Thank you, your message has been sent.': '',
+    'Too many messages. Please try again later.': '',
+    'Captcha verification failed. Please try again.': '',
+    'Check Rate': '',
+    'Look who\'s a whale': '',
+    'That\'s more than all the BTC in the world ({0}). If you really had that much, you wouldn\'t need a calculator. You\'d just buy a city.': '',
+    'Balance or phone number?': '',
+    'You typed {0} BTC, but all the BTC on Earth is only {1}. Too many zeros, buddy.': '',
+    'Easy on the shopping spree, boss': '',
+    'That\'s already more than all the BTC in circulation. What\'s left for everyone else? Other people want to get rich too.': '',
+    'Is this a dream or a calculator?': '',
+    'Go pinch yourself. All the BTC in the world is only {0}, so a balance of {1} only exists in your imagination, which is on vacation.': '',
+    'BTC is sold out': '',
+    'BTC is capped at 21 million, period. You want {0}? Doesn\'t exist. No haggling, no pre-orders.': '',
+    'That\'s not Bitcoin anymore': '',
+    'The cap has been 21 million from day one. No increase, no year-end sale. {0} only exists in your head.': '',
+    'Don\'t make the miners laugh': '',
+    'There will only ever be 21 million bitcoin. You typed {0}. Even the miners would ask: where did that come from?': '',
+    'Not even by doomsday': '',
+    'The last BTC won\'t be mined until around the year 2140, and the total stays at 21 million. So {0} is fiction. Science fiction, even.': '',
+    'Three times, boss!': '',
+    'This calculator is not a place for fantasies. I\'ve reset everything to 0. Come back when you remember some sane numbers.': '',
+    'Original search': '',
+    'Back to the previous page: {0}.': '',
+    'Back to your original search ({0}) and skip every result you opened after it.': '',
+    'Previous block': '',
+    'Latest block #{0#}': '',
+    'Genesis block': '',
+    '2024 halving': '',
+    'Pizza transaction': '',
+    'Genesis address': '',
+    'Try:': '',
+    'About': '',
+    'Average fees': '',
+    'Avg block fee': '',
+    'Avg capacity': '',
+    'Avg fee per tx': '',
+    'Balance': '',
+    'Bitcoin supply': '',
+    'Circulating supply': '',
+    'Block fee rates': '',
+    'Block fees chart': '',
+    'Block fees vs subsidy': '',
+    'Block health': '',
+    'Block rewards': '',
+    'Block sizes and weights': '',
+    'Channels statistics': '',
+    'Network statistics': '',
+    'Country': '',
+    'Current difficulty': '',
+    'Daily transactions': '',
+    'Difficulty adjustment': '',
+    'Last difficulty adjustment': '',
+    'Next halving': '',
+    'Estimated change': '',
+    'Estimated date': '',
+    'Previous change': '',
+    'Progress': '',
+    'Remaining blocks': '',
+    'Reward after (BTC)': '',
+    'Fee distribution · sat/vB': '',
+    'Fee history (24h)': '',
+    'Fee rate distribution': '',
+    'Fee span': '',
+    'Minimum fee': '',
+    'Health': '',
+    'High': '',
+    'Medium': '',
+    'Low': '',
+    'No Priority': '',
+    'Next Block': '',
+    'Next {0#} Blocks': '',
+    'next block': '',
+    'economy': '',
+    'Last block': '',
+    'Lightning network capacity': '',
+    'Lightning nodes per country': '',
+    'Lightning nodes per network': '',
+    'Top ISPs hosting LN nodes': '',
+    'Memory (vsize)': '',
+    'Miner reward (24h)': '',
+    'Multisig {0#} of {1#}': '',
+    'New rate': '',
+    'Old rate': '',
+    'Non-standard': '',
+    'Pending Transaction': '',
+    'Pool dominance': '',
+    'Pool ranking': '',
+    'Pools luck': '',
+    'Recent block': '',
+    'Recent replacements': '',
+    'Recent transaction': '',
+    'Replaced': '',
+    'Replacement': '',
+    'Share': '',
+    'Size': '',
+    'Size (MB)': '',
+    'Statistics': '',
+    'Stats': '',
+    'Stats · Lightning': '',
+    'Stats · On-chain': '',
+    'Stats ▾': '',
+    'Timestamp': '',
+    'Total received': '',
+    'Total sent': '',
+    'Transaction': '',
+    'Transaction Fees': '',
+    'Transaction fee': '',
+    'Transaction vBytes per second (vB/s)': '',
+    'Transactions per block': '',
+    'Unannounced': '',
+    'Unconfirmed TX': '',
+    'Unconfirmed Transaction Data': '',
+    'Unconfirmed transactions': '',
+    'Unknown': '',
+    'Version': '',
+    'Website': '',
+    'kvB per fee rate range': '',
+    '~30 min': '',
+    '~60 min': '',
+    'Address': '',
+    'Address / TXID / block…': '',
+    'BTC': '',
+    'BTC/USD': '',
+    'Capacity (BTC)': '',
+    'Channels': '',
+    'Clearnet': '',
+    'Data': '',
+    'Detail': '',
+    'Difficulty': '',
+    'Email': '',
+    'Exclude fee': '',
+    'Explorer': '',
+    'Fee': '',
+    'Fee rate': '',
+    'Hash': '',
+    'Hashrate': '',
+    'Hashrate (MA)': '',
+    'Hashrate vs difficulty': '',
+    'Include fee': '',
+    'Input': '',
+    'Output': '',
+    'ISP': '',
+    'Lightning': '',
+    'Locktime': '',
+    'Median': '',
+    'Median base fee': '',
+    'Median capacity': '',
+    'Median fee': '',
+    'Median fee (BTC)': '',
+    'Median fee (FIAT)': '',
+    'Median fee rate': '',
+    'Mempool': '',
+    'Mempool by vBytes (sat/vByte)': '',
+    'Menu': '',
+    'Merkle root': '',
+    'Mining': '',
+    'Nodes': '',
+    'Nonce': '',
+    'On-chain': '',
+    'Reward': '',
+    'Reward (BTC)': '',
+    'Reward (FIAT)': '',
+    'Status': '',
+    'Subsidy 3,125 BTC': '',
+    'TXID': '',
+    'Tor': '',
+    'Tor nodes': '',
+    'Total capacity (BTC)': '',
+    'Total fee': '',
+    'Total fees (BTC)': '',
+    'Total fees (FIAT)': '',
+    'Weight': '',
+    'Weight (MWU)': '',
+    'Check on': '',
+    '10th percentile': '',
+    '90th percentile': '',
+    '500+ sat/vB': '',
+    'Unconfirmed TX (tooltip)': '',
   },
 };

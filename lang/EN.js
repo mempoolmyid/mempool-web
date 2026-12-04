@@ -7,6 +7,16 @@
 export default {
   meta: { code: 'EN', name: 'English', locale: 'en-US' },
   strings: {
+    'Pencarian awal': 'Original search',
+    'Kembali ke halaman sebelumnya: {0}.': 'Back to the previous page: {0}.',
+    'Kembali ke pencarian awal Anda ({0}) dan lewati semua hasil yang dibuka setelahnya.': 'Back to your original search ({0}) and skip every result you opened after it.',
+    'Block sebelumnya': 'Previous block',
+    'Block terbaru #{0#}': 'Latest block #{0#}',
+    'Block genesis': 'Genesis block',
+    'Halving 2024': '2024 halving',
+    'Transaksi pizza': 'Pizza transaction',
+    'Address genesis': 'Genesis address',
+    'Coba:': 'Try:',
     'Menu utama': 'Main menu',
     'Bahasa': 'Language',
     'Cari address, TXID, block hash atau block height': 'Search address, TXID, block hash or block height',

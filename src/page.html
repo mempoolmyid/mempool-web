@@ -732,6 +732,40 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .cd>div{background:#D4FCFC;border-color:rgba(0,150,150,.25)}
 .cd b{color:#0b3b3b}
 .cd span{color:#2f6b6b}
+
+/* enkul-patch-20 */
+/* Explorer v2: navigasi kembali, header hasil, tile ringkasan, chips, loading/error */
+.xnv{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.xbk{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 14px;border:1px solid var(--ln);border-radius:6px;background:var(--bg2);color:var(--hd);font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;transition:border-color .2s,color .2s}
+.xbk svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xbk:hover,.xbk:focus-visible{border-color:var(--ac);color:var(--ac)}
+.xbk.org{border-style:dashed}
+.xbk code{padding:1px 7px;border-radius:4px;background:var(--th);color:var(--mu);font:12px var(--mo)}
+.xbk[data-tip]:hover::after,.xbk[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;z-index:60;top:calc(100% + 8px);left:0;width:max-content;max-width:min(300px,calc(100vw - 48px));padding:8px 11px;border-radius:4px;background:var(--hd);color:var(--bg2);font-size:12px;font-weight:400;line-height:1.5;text-align:left;white-space:normal;box-shadow:0 8px 20px -8px rgba(15,18,22,.45);pointer-events:none}
+.xr0{margin-top:26px}
+.xhd{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+.xbg{padding:4px 12px;border-radius:99px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.xbg.tx{background:var(--tM)}
+.xbg.block{background:var(--ok)}
+.xqw{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.xq{min-width:0;color:var(--hd);font-size:13.5px;word-break:break-all}
+.xtl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:0 0 22px}
+.xtc{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--bg2)}
+.xtk{color:var(--mu);font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.xtv{color:var(--hd);font-size:clamp(17px,2vw,22px);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.xtv small{margin-left:5px;color:var(--mu);font-size:12px;font-weight:600}
+.xts{color:var(--mu);font-size:12px}
+.xts em{color:var(--tM);font-style:normal;font-weight:600}
+.xsub{margin:26px 0 12px;color:var(--hd);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.xlk{margin:18px 0 0}
+.xch2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;color:var(--mu);font-size:12.5px}
+.xcp{padding:4px 12px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:var(--hd);font-size:12.5px;cursor:pointer;transition:border-color .2s,color .2s}
+.xcp:hover{border-color:var(--ac);color:var(--ac)}
+.xld{display:flex;align-items:center;gap:10px;margin:22px 0 0;color:var(--mu);font-size:13px}
+.xspn{width:16px;height:16px;border:2px solid var(--ln);border-top-color:var(--ac);border-radius:50%;animation:xsp .8s linear infinite}
+@keyframes xsp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.xspn{animation:none}}
+.xer{margin:22px 0 0;padding:14px 16px;border:1px solid var(--ln);border-left:3px solid var(--bad);border-radius:6px;background:var(--bg2);color:var(--hd);font-size:13.5px;line-height:1.6}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
@@ -984,11 +1018,11 @@ const applyG=()=>{const gg=$('gg'),gt=$('gt');if(!gg||!gt)return;[...gg.children
 
 const HIST=[],HVT={t:null,at:0};let XQ='';
 function currentView(){return {h:location.hash||'#fee',x:cur==='explorer'?XQ:''}}
-function pushHistory(){const v=currentView(),t=HIST[HIST.length-1];if(v.h==='#explorer'&&!v.x)return;if(t&&t.h===v.h&&t.x===v.x)return;HIST.push(v);if(HIST.length>60)HIST.shift()}
+function pushHistory(){const v=currentView(),t=HIST[HIST.length-1];if(v.h==='#explorer'&&!v.x)return;if(t&&t.h===v.h&&t.x===v.x)return;HIST.push(Object.assign({o:org},v));if(HIST.length>60)HIST.shift()}
 function trimHistoryTo(q){const k=String(q||'').toLowerCase();for(let i=HIST.length-1;i>=0;i--)if(HIST[i].h==='#explorer'&&String(HIST[i].x).toLowerCase()===k){HIST.length=i;return}}
 function viewLabel(e){const k=String(e.h||'').slice(1).split('/')[0]||'fee';if(k==='explorer')return e.x?'Hasil pencarian':'Explorer';return ({fee:'Fee',mining:'Mining',block:'Block',tx:'Transaksi','stats-non':'Stats','stats-ln':'Stats',konverter:'Konverter',kontak:'Kontak',about:'About',source:'Sumber data'})[k]||'halaman sebelumnya'}
 function backButtonHtml(){const e=HIST[HIST.length-1];return e?`<button type="button" class="obt bkb" data-nback>← Kembali ke ${esc(viewLabel(e))}</button>`:''}
-function navigateBack(){const c=currentView();let e=HIST.pop();while(e&&e.h===c.h&&e.x===c.x)e=HIST.pop();if(!e)return;if(e.h==='#explorer'&&e.x)pend=e.x;if(location.hash===e.h||(!location.hash&&e.h==='#fee'))route();else location.replace(e.h)}
+function navigateBack(){const c=currentView();let e=HIST.pop();while(e&&e.h===c.h&&e.x===c.x)e=HIST.pop();if(!e)return;if(e.h==='#explorer'&&e.x){pend=e.x;pendO=e.o||e.x}if(location.hash===e.h||(!location.hash&&e.h==='#fee'))route();else location.replace(e.h)}
 function fitFeeChart(){const w=document.querySelector('#obi .fcw[data-fr]');if(!w)return;
 const kv=w.parentNode.querySelector('.kv'),s=w.querySelector('svg.fc');if(!kv||!s)return;
 let fr;try{fr=JSON.parse(w.dataset.fr)}catch(e){return}
@@ -1066,10 +1100,8 @@ const rank=m=>[...m.entries()].sort((a,b)=>b[1].v-a[1].v).slice(0,8);return {fro
 function flowPanel(title,desc,list,cls){return '<div class="afc '+cls+'"><h4>'+title+'</h4><p class="cap">'+desc+'</p>'+(list.length?list.map(([a,e])=>'<div class="afr">'+alFull(a)+'<span class="afm">'+bt(e.v)+' BTC · '+f(e.n)+' tx</span></div>').join(''):'<p class="mu" style="margin:6px 0 0">Belum ada pada transaksi terbaru.</p>')+'</div>'}
 function addressTxFeed(q,txs){return '<div class="atf">'+txs.slice(0,25).map(y=>txCard(y,true,q)).join('')+'</div>'}
 function addressResultHtml(q,a,x){const c=a.chain_stats,m=a.mempool_stats,bal=c.funded_txo_sum-c.spent_txo_sum,um=m.funded_txo_sum-m.spent_txo_sum,fi=fiatAbbrevText(Math.max(0,bal)),
-it=[['Balance',bt(bal)+' BTC'+(fi?'<small class="fia">≈ '+esc(fi)+'</small>':'')],['Total received',bt(c.funded_txo_sum)+' BTC'],['Total sent',bt(c.spent_txo_sum)+' BTC'],['Transactions',f(c.tx_count+m.tx_count)]];
-if(m.tx_count>0)it.push(['Unconfirmed',(um>=0?'+':'−')+bt(Math.abs(um))+' BTC · '+f(m.tx_count)+' tx']);
-const fl=addressFlowData(q,x);
-return '<dl class="kv bxkv">'+it.map(([l,v])=>kvr(l,v)).join('')+'</dl><div class="afl">'+flowPanel('Diterima dari','Address pengirim ke address ini',fl.from,'in')+flowPanel('Destinasi','Address penerima dari address ini',fl.to,'out')+'</div><p class="cap" style="margin:26px 0 10px">'+Math.min(25,x.length)+' transaksi terakhir</p>'+(x.length?addressTxFeed(q,x):'<p class="mu">Belum ada transaksi.</p>')}
+un=m.tx_count>0?'<em>Unconfirmed</em> '+(um>=0?'+':'−')+bt(Math.abs(um))+' BTC · '+f(m.tx_count)+' tx':'',fw=addressFlowData(q,x);
+return xtl([['Balance',bt(bal)+'<small>BTC</small>',fi?'≈ '+esc(fi):''],['Total received',bt(c.funded_txo_sum)+'<small>BTC</small>',''],['Total sent',bt(c.spent_txo_sum)+'<small>BTC</small>',''],['Transactions',f(c.tx_count+m.tx_count),un]])+'<div class="afl">'+flowPanel('Diterima dari','Address pengirim ke address ini',fw.from,'in')+flowPanel('Destinasi','Address penerima dari address ini',fw.to,'out')+'</div><p class="xsub">'+Math.min(25,x.length)+' transaksi terakhir</p>'+(x.length?addressTxFeed(q,x):'<p class="mu">Belum ada transaksi.</p>')}
 let ARG='',BP=0,LASTR='',HFAIL='';
 const hex64=s=>/^[0-9a-fA-F]{64}$/.test(s||'');
 const MS=()=>{const m=L('mn');return m&&Array.isArray(m.slugs)?m.slugs:[]};
@@ -1202,7 +1234,7 @@ S('Network statistics',x?nums([['Nodes',f(x.node_count)],['Tor nodes',f(x.tor_no
 S('Channels statistics',x?nums([['Channels',f(x.channel_count)],['Avg capacity',(x.avg_capacity/1e8).toFixed(3)+' BTC'],['Median capacity',(x.med_capacity/1e8).toFixed(3)+' BTC'],['Median base fee',(x.med_base_fee_mtokens/1000).toFixed(0)+' sat']]):'','',['ll'])},
 
 explorer:()=>head('Explorer','Cari address, TXID, block hash, atau block height di Bitcoin mainnet (live).')+
-`<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="xsf" id="xf" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-label="Address, TXID, block hash, atau block height" placeholder="Cari address, TXID, block hash, atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="btn">Cari</button></form><p class="xsh">Contoh: <code>bc1q…</code> (address), 64 karakter hex (TXID atau block hash), atau <code>912340</code> (block height).</p><div id="rs" aria-live="polite"></div></div></section>`+
+`<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="xsf" id="xf" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-label="Address, TXID, block hash, atau block height" placeholder="Cari address, TXID, block hash, atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="btn">Cari</button></form><p class="xsh">Contoh: <code>bc1q…</code> (address), 64 karakter hex (TXID atau block hash), atau <code>912340</code> (block height).</p>${xchips()}<div id="rs" aria-live="polite"></div></div></section>`+
 S('Statistics',xstats(),xcap(),['bl']),
 
 konverter:()=>{const d=L('rates'),r=d&&d.rates;
@@ -1276,13 +1308,18 @@ JKN++;const rep=s=>s.replace('%C',fl(circ,0)).replace('%B',fl(b,0));
 if(JKN>=3){JKN=0;JKP=0;jkShow('Tiga kali, Bos!','Kalkulator ini bukan tempat halu. Semua isian kuhapus jadi 0. Balik lagi kalau udah ingat angka yang sehat.','😡');CVL=0;for(let k=0;k<6;k++)if($('u'+k))$('u'+k).value='0';cv(0);return}
 const kk=lv===2?'m':'c',a=JKT[kk];let q=Math.floor(Math.random()*a.length);if(q===JKI[kk])q=(q+1)%a.length;JKI[kk]=q;const x=a[q];jkShow(rep(x[0]),rep(x[1]),lv===2?'🤯':'😅')}
 const TRP=[];let TRD=null;
-function trBuild(){const d=(LG&&LG.d)||{};TRD={};TRP.length=0;for(const k in d){const v=d[k];if(typeof v!=='string'||!v)continue;
+function trComp(d){const ex={},ps=[];for(const k in d){const v=d[k];if(typeof v!=='string'||!v)continue;
 if(/\{\d+#?\}/.test(k)){const pt=k.split(/\{(\d+)(#?)\}/);let re='^';const ix=[];for(let i=0;i<pt.length;i+=3){re+=pt[i].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(i+1<pt.length){re+=pt[i+2]?'([\\d.,\\s\\u2013+\\-]+?)':'([\\s\\S]+?)';ix.push(+pt[i+1])}}
-TRP.push({r:new RegExp(re+'$'),ix:ix,v:v,n:k.replace(/\{\d+#?\}/g,'').length})}else TRD[k]=v}
-TRP.sort((a,b)=>b.n-a.n)}
-function T(s){if(!LG||typeof s!=='string')return s;const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),c=m[2];if(!c)return s;if(!TRD)trBuild();let r=TRD[c];
-if(r===undefined){for(const p of TRP){const x=p.r.exec(c);if(x){r=p.v.replace(/\{(\d+)#?\}/g,(_,n)=>{const i=p.ix.indexOf(+n);return i<0?'':T(x[i+1])});break}}}
-return r===undefined?s:m[1]+r+m[3]}
+ps.push({r:new RegExp(re+'$'),ix:ix,v:v,n:k.replace(/\{\d+#?\}/g,'').length})}else ex[k]=v}
+ps.sort((a,b)=>b.n-a.n);return{ex:ex,ps:ps}}
+function trX(c,x){const r=x.ex[c];if(r!==undefined)return r;
+for(const p of x.ps){const m=p.r.exec(c);if(m)return p.v.replace(/\{(\d+)#?\}/g,(_,n)=>{const i=p.ix.indexOf(+n);if(i<0)return '';const g=m[i+1],t=trX(g,x);return t===undefined?g:t})}
+return undefined}
+let TRS=null;
+function trBuild(){TRS=[];if(LG&&LG.p)TRS.push(trComp(LG.p));TRS.push(trComp((LG&&LG.d)||{}))}
+function T(s){if(!LG||typeof s!=='string')return s;const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);let c=m[2];if(!c)return s;if(!TRS)trBuild();let ch=false;
+for(const x of TRS){const r=trX(c,x);if(r!==undefined){c=r;ch=true}}
+return ch?m[1]+c+m[3]:s}
 const TRA=['placeholder','title','aria-label','data-tip','alt'];
 function trAttr(n,a){const v=n.getAttribute(a);if(v==null)return;const r=T(v);if(r!==v)n.setAttribute(a,r)}
 function trNode(n){if(n.nodeType===3){const v=n.nodeValue,r=T(v);if(r!==v)n.nodeValue=r;return}if(n.nodeType!==1)return;const g=n.tagName;if(g==='SCRIPT'||g==='STYLE'||g==='TEXTAREA'||g==='NOSCRIPT')return;
@@ -1290,8 +1327,21 @@ for(const a of TRA)if(n.hasAttribute(a))trAttr(n,a);for(let c=n.firstChild;c;c=c
 function trInit(){const s=$('lg');
 if(s&&LG&&LG.list&&LG.list.length>1){s.innerHTML=LG.list.map(x=>'<option value="'+esc(x.code)+'" title="'+esc(x.name)+'"'+(x.code===LG.code?' selected':'')+'>'+esc(x.code)+'</option>').join('');
 s.onchange=()=>{try{document.cookie='lang='+s.value+';path=/;max-age=31536000;samesite=lax'}catch(e){}location.reload()}}else if(s)s.hidden=true;
-if(!LG||!LG.d||!Object.keys(LG.d).length)return;trBuild();trNode(document.body);
+if(!LG||!((LG.p&&Object.keys(LG.p).length)||(LG.d&&Object.keys(LG.d).length)))return;trBuild();trNode(document.body);
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trAttr(m.target,m.attributeName)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TRA})}
+const SVGBK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',SVGOR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
+function xNav(q){const e=HIST[HIST.length-1];let h='';
+if(e){const lb=viewLabel(e),tp='Kembali ke halaman sebelumnya: '+lb+'.';h+='<button type="button" class="xbk" data-nback data-tip="'+esc(tp)+'" aria-label="'+esc(tp)+'">'+SVGBK+'<span>Kembali ke '+esc(lb)+'</span></button>'}
+if(org&&q!==org){const os=org.length>22?org.slice(0,10)+'…'+org.slice(-8):org,tp='Kembali ke pencarian awal Anda ('+os+') dan lewati semua hasil yang dibuka setelahnya.';h+='<button type="button" class="xbk org" data-back data-tip="'+esc(tp)+'" aria-label="'+esc(tp)+'">'+SVGOR+'<span>Pencarian awal</span><code>'+esc(os)+'</code></button>'}
+return h?'<div class="xnv">'+h+'</div>':''}
+const xtl=a=>'<div class="xtl">'+a.map(t=>'<div class="xtc"><span class="xtk">'+t[0]+'</span><b class="xtv">'+t[1]+'</b>'+(t[2]?'<span class="xts">'+t[2]+'</span>':'')+'</div>').join('')+'</div>';
+function txExplorer(x){const st=x.status||{},vb=Math.ceil((x.weight||0)/4)||1,tp=x.__tip,cf=st.confirmed&&tp?tp-st.block_height+1:0,fi=x.fee!=null?fiatTx(x.fee):'';
+const tl=xtl([['Status',st.confirmed?'<span class="up">Confirmed</span>':'<span class="dw">Unconfirmed</span>',cf>0?f(cf)+' konfirmasi':''],['Fee',f(x.fee)+'<small>sat</small>',fi?'≈ '+esc(fi):''],['Fee rate',f2(x.fee/vb,2)+'<small>sat/vB</small>',''],['Size',f(vb)+'<small>vB</small>',f(x.weight)+' WU']]);
+const kv='<dl class="kv bxkv">'+(st.confirmed?kvr('Block','<a class="lk" href="#block/'+esc(st.block_hash)+'">'+f(st.block_height)+'</a>')+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+'</dl>';
+return tl+kv+'<p class="xsub">Input dan output</p>'+txCard(x,true)}
+function xchips(){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?bl[0].height:0,c=[];
+if(h)c.push(['Block terbaru #'+f(h),String(h)]);c.push(['Block genesis','0'],['Halving 2024','840000'],['Transaksi pizza','a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d'],['Address genesis','1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa']);
+return '<div class="xch2"><span>Coba:</span>'+c.map(a=>'<button type="button" class="xcp" data-q="'+esc(a[1])+'">'+esc(a[0])+'</button>').join('')+'</div>'}
 function kcApply(){const e=document.querySelector('input[name=km][value='+KM+']');if(e)e.checked=true}
 function kc(i){if(!$('k0')||!$('kout'))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0,U=CUR.toUpperCase();
 const amt=i===1&&px?pf($('k1').value)/px:pf($('k0').value);
@@ -1306,22 +1356,23 @@ for(let k=0;k<5;k++)if(k!==i)$('u'+k).value=fl(b/U_[k],UD[k]);
 if(i!==5&&$('u5'))$('u5').value=px?fl(b*px,fd(b*px,CUR)):'';jkCheck(b)}
 function fx(){const r=(L('rates')||{}).rates;if(!r||!$('fa')||!$('fr'))return;const a=pf($('fa').value),from=$('ff').value,to=$('ft').value,v=a/r[from]*r[to];$('fr').textContent=fl(v,fd(v,to))+' '+to.toUpperCase()}
 
-let org=null,pend=null;
+let org=null,pend=null,pendO;
 const ADDR_RE=/^(bc1[ac-hj-np-z02-9]{8,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,39})$/,HEX_RE=/^[0-9a-fA-F]{64}$/;
-const blkx=k=>nums([['Transactions',f(k.tx_count)],['Size',(k.size/1e6).toFixed(2)+' MB'],['Timestamp',new Date(k.timestamp*1e3).toLocaleString(LOC)]])+`<p class="mono" style="word-break:break-all">${esc(k.id)}</p>`;
-async function show(q){const el=$('rs');el.innerHTML='<p class="cap" style="margin-top:20px">Mencari…</p>';let t,b;
+const blkx=k=>xtl([['Transactions',f(k.tx_count),''],['Size',(k.size/1e6).toFixed(2)+'<small>MB</small>',''],['Weight',(k.weight/1e6).toFixed(2)+'<small>MWU</small>',''],['Timestamp',dtm(k.timestamp),'']])+'<dl class="kv bxkv">'+kvr('Hash','<span class="mono wb">'+esc(k.id)+'</span>')+(k.previousblockhash?kvr('Block sebelumnya','<a class="mono lk wb" href="#explorer" data-x="'+esc(k.previousblockhash)+'">'+esc(k.previousblockhash)+'</a>'):'')+kvr('Merkle root','<span class="mono wb">'+esc(k.merkle_root||'')+'</span>')+kvr('Difficulty',k.difficulty?fl(k.difficulty,0):'')+kvr('Nonce',k.nonce!=null?f(k.nonce):'')+'</dl><p class="xlk"><a class="obt" href="#block/'+esc(k.id)+'">Detail lengkap ›</a></p>';
+async function show(q){const el=$('rs');el.innerHTML='<div class="xld"><span class="xspn"></span>Mencari…</div>';let t,b;
 if(/^bc1/i.test(q))q=q.toLowerCase();
 try{if(ADDR_RE.test(q)){const[a,x]=await Promise.all([gj('/address/'+q),gj('/address/'+q+'/txs')]),c=a.chain_stats,m=a.mempool_stats;
 t='Address';const bl=await gj('/v1/blocks').catch(()=>null);if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.forEach(y=>{y.__tip=bl[0].height});b=addressResultHtml(q,a,x)}
 else if(HEX_RE.test(q)){let x=null;try{x=await gj('/tx/'+q)}catch(e){if(e.status!==404)throw e}
-if(x){t='Transaction';const [os,bl]=await Promise.all([gj('/tx/'+q+'/outspends').catch(()=>null),gj('/v1/blocks').catch(()=>null)]);if(Array.isArray(os))x.__os=os;if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.__tip=bl[0].height;b=txKv(x,x.__tip,1)+'<p class="pt" style="margin:24px 0 12px">Input dan output</p>'+txCard(x,true)}
+if(x){t='Transaction';const [os,bl]=await Promise.all([gj('/tx/'+q+'/outspends').catch(()=>null),gj('/v1/blocks').catch(()=>null)]);if(Array.isArray(os))x.__os=os;if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.__tip=bl[0].height;b=txExplorer(x)}
 else{const k=await gj('/block/'+q);t='Block '+k.height;b=blkx(k)}}
 else if(/^\d{1,7}$/.test(q)){const k=await gj('/block/'+(await gtx('/block-height/'+q)).trim());t='Block '+k.height;b=blkx(k)}
 else throw {status:400}}
-catch(e){el.innerHTML='<p class="dw" style="margin-top:20px">'+(e&&e.status===429?'Terlalu banyak pencarian. Tunggu semenit lalu coba lagi.':'Tidak ditemukan atau API tidak dapat diakses. Coba address, TXID, block hash, atau block height.')+'</p>';return}
-XQ=q;el.innerHTML=`<div class="res pg"><div class="resh"><h3>${esc(t)}</h3>${backButtonHtml()}</div><p class="mono qrow"><span>${esc(q)}</span>${cpBtn(q)}</p>${org&&q!==org?`<p><button type="button" class="btn" data-back>↩ Kembali ke pencarian awal</button> <span class="cap">${esc(org.slice(0,24))}…</span></p>`:''}${b}${extLinks(ADDR_RE.test(q)?'address':HEX_RE.test(q)?(t==='Transaction'?'tx':'block'):'',q)}</div>`}
+catch(e){el.innerHTML='<div class="xer">'+(e&&e.status===429?'Terlalu banyak pencarian. Tunggu semenit lalu coba lagi.':'Tidak ditemukan atau API tidak dapat diakses. Coba address, TXID, block hash, atau block height.')+'</div>';return}
+XQ=q;const ty=ADDR_RE.test(q)?'address':HEX_RE.test(q)?(t==='Transaction'?'tx':'block'):'';
+el.innerHTML='<div class="xr0 pg">'+xNav(q)+'<div class="xhd"><span class="xbg '+(ty||'block')+'">'+esc(t)+'</span><div class="xqw"><span class="mono xq">'+esc(q)+'</span>'+cpBtn(q)+'</div></div>'+b+extLinks(ty,q)+'</div>'}
 function go(){const v=$('q').value.trim().replace(/[<>&"'\s]/g,'');if(!v)return;if(/^\d{1,7}$/.test(v)){pushHistory();location.hash='#block/'+v;return}if(XQ)pushHistory();org=v;show(v)}
-function gx(q){pushHistory();pend=q;if(location.hash==='#explorer')route();else location.hash='#explorer'}
+function gx(q){const keep=location.hash==='#explorer'&&org;pushHistory();pend=q;pendO=keep?org:undefined;if(location.hash==='#explorer')route();else location.hash='#explorer'}
 
 let tsId=null,tsTok='';
 function initTs(){const key=(document.querySelector('meta[name=ts-sitekey]')||{}).content,st=$('cs');tsTok='';tsId=null;if(!st)return;
@@ -1380,16 +1431,17 @@ if(!first)scrollTo(0,0);first=false;
 need.forEach(([k,u])=>ld(k,u));
 if(!need.some(x=>x[0]=='all'))ld('all','/api/all');
 if(r=='kontak')initTs();
-if(r=='explorer'&&pend){const v=pend;pend=null;$('q').value=v;org=v;show(v)}}
+if(r=='explorer'&&pend){const v=pend,o=pendO;pend=null;pendO=undefined;$('q').value=v;org=o||v;show(v)}}
 
 document.addEventListener('click',e=>{const ob=e.target.closest&&e.target.closest('.bk,.obx');if(ob){const bi=ob.classList.contains('obx')?-1:[...ob.parentNode.querySelectorAll('.bk:not(.gone)')].indexOf(ob);OB=bi===OB?-1:bi;applyOB(true);return}const g=e.target.closest&&e.target.closest('#gg [data-f]');if(g){GF=+g.dataset.f;applyG();return}
 const t=e.target.closest&&e.target.closest('[data-x],[data-s],[data-back]');if(!t)return;
-if(t.hasAttribute('data-back')){trimHistoryTo(org);show(org);return}
+if(t.hasAttribute('data-back')){trimHistoryTo(org);$('q').value=org;show(org);return}
 e.preventDefault();if(t.dataset.x!=null)gx(t.dataset.x);else{pushHistory();show(t.dataset.s);scrollTo({top:0})}});
 document.addEventListener('submit',e=>{const t=e.target;if(t.id==='xf'){e.preventDefault();go()}else if(t.id==='cf'){e.preventDefault();sendC(t)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tf]');if(t&&CDF[t.dataset.tf]){CDT=t.dataset.tf;document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x===t));cdDraw();return}const j=e.target.closest&&(e.target.closest('[data-jk]')||(e.target.classList&&e.target.classList.contains('jkm')?e.target:null));if(j){jkClose()}});
 document.addEventListener('pointermove',cdMove);document.addEventListener('keydown',e=>{if(e.key==='Escape')jkClose()});
 {let rz=0;window.addEventListener('resize',()=>{if(cur!=='konverter'||rz)return;rz=requestAnimationFrame(()=>{rz=0;cdDraw()})})}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-q]');if(!c)return;$('q').value=c.dataset.q;go()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-swap]');if(!b)return;const a=$('ff'),c=$('ft');if(!a||!c)return;const v=a.value;a.value=c.value;c.value=v;fx()});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv!=null){cvT=1;CVL=+t.dataset.cv;cv(CVL)}else if(t.dataset&&t.dataset.fx!=null)fx();else if(t.dataset&&t.dataset.kc!=null){if(t.name==='km')KM=t.value;else if(+t.dataset.kc<2)KL=+t.dataset.kc;kc(KL)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bp]');if(!t)return;BP=+t.dataset.bp||0;route()});

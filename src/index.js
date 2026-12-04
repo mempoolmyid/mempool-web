@@ -625,6 +625,7 @@ function pageResponse(env, boot, lang) {
     code: LD.meta.code,
     loc: LD.meta.locale || 'en-US',
     d: LD.strings || {},
+    p: LD.meta.from && LANGS[LD.meta.from] ? LANGS[LD.meta.from].strings || {} : null,
     list: Object.keys(LANGS).map((k) => ({ code: LANGS[k].meta.code, name: LANGS[k].meta.name })),
   }).replace(/</g, '\\u003c');
   let html = PAGE
