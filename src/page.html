@@ -1,10 +1,13 @@
 <!DOCTYPE html><html lang="__HTML_LANG__"><head><!-- bloklab-skin v1 --><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>__SITE_NAME__ – Bitcoin Explorer</title>
-<meta name="description" content="Explorer Bitcoin: fee, mempool, block, mining dan Lightning.">
+<title>__SEO_TITLE__</title>
+<meta name="description" content="__SEO_DESC__"><link rel="canonical" href="__SEO_URL__">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mempool.my.id"><meta property="og:title" content="__SEO_TITLE__"><meta property="og:description" content="__SEO_DESC__"><meta property="og:url" content="__SEO_URL__">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="__SEO_TITLE__"><meta name="twitter:description" content="__SEO_DESC__">
+<script type="application/ld+json" nonce="__NONCE__">__SEO_LD__</script>
 <meta name="site-name" content="__SITE_NAME__"><meta name="ts-sitekey" content="__SITEKEY__">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#299cdb"><meta name="theme-color" content="#192330" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="/asset/favicon"><link rel="apple-touch-icon" href="/asset/favicon">
 <script nonce="__NONCE__">try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')document.documentElement.dataset.theme=s}catch(e){}</script>
-<script nonce="__NONCE__">window.__L=__LANG__;</script>
+<script nonce="__NONCE__">window.__L=__LANG__;window.__SEO=__SEO_MAP__;</script>
 <style>
 /* design: bloklab-skin v1 */
 :root{--bg:#f3f3f9;--bg2:#ffffff;--sb:#ffffff;--tx:#495057;--hd:#343a40;--mu:#878a99;--ln:#e9ebec;--th:#f3f6f9;--ac:#299cdb;--at:#1f87c0;--a2:#66b9ea;--am:#f7b84b;--ok:#0ab39c;--bad:#f06548;--chip:#dff0fa;--glow:rgba(41,156,219,.28);--gr:#299cdb;--sh:0 1px 2px rgba(56,65,74,.15);--mo:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -786,7 +789,7 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .xbk code{background:rgba(0,0,0,.06);color:#3d5560}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
-<header><div class="bar"><a class="logo" href="#fee" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="#fee" data-r="fee">Fee</a><a href="#mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="#stats-non" data-r="stats-non">On-chain</a><a href="#stats-ln" data-r="stats-ln">Lightning</a></div></div><a href="#explorer" data-r="explorer">Explorer</a><a href="#konverter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
+<header><div class="bar"><a class="logo" href="/" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="/fee" data-r="fee">Fee</a><a href="/mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="/stats/onchain" data-r="stats-non">On-chain</a><a href="/stats/lightning" data-r="stats-ln">Lightning</a></div></div><a href="/explorer" data-r="explorer">Explorer</a><a href="/converter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
 <main><div class="w" id="app" tabindex="-1"><noscript><p class="na" style="padding:40px 0">Halaman ini membutuhkan JavaScript untuk menampilkan data live.</p></noscript></div></main>
 <footer><div class="fw"><span class="cp">© <span id="yr"></span> __SITE_NAME__</span><span class="fl"><a href="#about">About</a><a href="#source">Sumber data</a></span></div></footer>
 <button id="up" type="button" aria-label="Kembali ke atas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -1000,7 +1003,7 @@ else if(cur==='mining'){const row=$('mbr'),ob=$('mob');if(row&&ob&&MBS){const k=
 addEventListener('resize',reCaret);document.addEventListener('scroll',reCaret,true);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-mb],[data-mbx]');if(!t)return;
 if(t.hasAttribute('data-mbx'))MBS='';else{e.preventDefault();MBS=MBS===t.dataset.mb?'':t.dataset.mb}
-try{history.replaceState(null,'',MBS?'#mining/'+MBS:'#mining')}catch(_){}
+try{history.replaceState(null,'',MBS?'#mining/'+MBS:'/mining'+location.search)}catch(_){}
 applyMB(true)});
 const STY={p2pkh:'P2PKH',p2sh:'P2SH',v0_p2wpkh:'P2WPKH',v0_p2wsh:'P2WSH',v1_p2tr:'P2TR',p2pk:'P2PK'};
 const msig=a=>{const m=/OP_PUSHNUM_(\d+)\b[\s\S]*\bOP_PUSHNUM_(\d+) OP_CHECKMULTISIG/.exec(String(a||''));return m?[+m[1],+m[2]]:null};
@@ -1035,12 +1038,12 @@ if(!anim)ob.style.transition='none';ob.classList.toggle('o',OB>=0&&!!h);if(!anim
 const applyG=()=>{const gg=$('gg'),gt=$('gt');if(!gg||!gt)return;[...gg.children].forEach(c=>c.classList.toggle('on',+c.dataset.f===GF));GF?gt.setAttribute('data-g',GF):gt.removeAttribute('data-g')};
 
 const HIST=[],HVT={t:null,at:0};let XQ='';
-function currentView(){return {h:location.hash||'#fee',x:cur==='explorer'?XQ:''}}
+function currentView(){return {h:HH()||'#fee',x:cur==='explorer'?XQ:''}}
 function pushHistory(){const v=currentView(),t=HIST[HIST.length-1];if(v.h==='#explorer'&&!v.x)return;if(t&&t.h===v.h&&t.x===v.x)return;HIST.push(Object.assign({o:org},v));if(HIST.length>60)HIST.shift()}
 function trimHistoryTo(q){const k=String(q||'').toLowerCase();for(let i=HIST.length-1;i>=0;i--)if(HIST[i].h==='#explorer'&&String(HIST[i].x).toLowerCase()===k){HIST.length=i;return}}
 function viewLabel(e){const k=String(e.h||'').slice(1).split('/')[0]||'fee';if(k==='explorer')return e.x?'Hasil pencarian':'Explorer';return ({fee:'Fee',mining:'Mining',block:'Block',tx:'Transaksi','stats-non':'Stats','stats-ln':'Stats',konverter:'Konverter',kontak:'Kontak',about:'About',source:'Sumber data'})[k]||'halaman sebelumnya'}
 function backButtonHtml(){const e=HIST[HIST.length-1];return e?`<button type="button" class="obt bkb" data-nback>← Kembali ke ${esc(viewLabel(e))}</button>`:''}
-function navigateBack(){const c=currentView();let e=HIST.pop();while(e&&e.h===c.h&&e.x===c.x)e=HIST.pop();if(!e)return;if(e.h==='#explorer'&&e.x){pend=e.x;pendO=e.o||e.x}if(location.hash===e.h||(!location.hash&&e.h==='#fee'))route();else location.replace(e.h)}
+function navigateBack(){const c=currentView();let e=HIST.pop();while(e&&e.h===c.h&&e.x===c.x)e=HIST.pop();if(!e)return;if(e.h==='#explorer'&&e.x){pend=e.x;pendO=e.o||e.x}if(HH()===e.h||(!HH()&&e.h==='#fee'))route();else location.replace(e.h)}
 function fitFeeChart(){const w=document.querySelector('#obi .fcw[data-fr]');if(!w)return;
 const kv=w.parentNode.querySelector('.kv'),s=w.querySelector('svg.fc');if(!kv||!s)return;
 let fr;try{fr=JSON.parse(w.dataset.fr)}catch(e){return}
@@ -1360,6 +1363,19 @@ return tl+kv+'<p class="xsub">Input dan output</p>'+txCard(x,true)}
 function xchips(){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?bl[0].height:0,c=[];
 if(h)c.push(['Block terbaru #'+f(h),String(h)]);c.push(['Block genesis','0'],['Halving 2024','840000'],['Transaksi pizza','a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d'],['Address genesis','1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa']);
 return '<div class="xch2"><span>Coba:</span>'+c.map(a=>'<button type="button" class="xcp" data-q="'+esc(a[1])+'">'+esc(a[0])+'</button>').join('')+'</div>'}
+const PATHS={'/fee':'fee','/mining':'mining','/stats/onchain':'stats-non','/stats/lightning':'stats-ln','/explorer':'explorer','/converter':'konverter'},RPATH={fee:'/fee',mining:'/mining','stats-non':'/stats/onchain','stats-ln':'/stats/lightning',explorer:'/explorer',konverter:'/converter'},SEO=window.__SEO||{};
+let LVH='';
+function HH(){if(location.hash.length>1)return location.hash;const p=location.pathname.replace(/\/+$/,'')||'/';return PATHS[p]?'#'+PATHS[p]:''}
+function urlSync(hh){try{const k=hh.split('/')[0],pp=RPATH[k];let u=null;
+if(pp&&hh===k){if(!(k==='fee'&&location.pathname==='/'&&!location.hash)&&(location.pathname!==pp||location.hash))u=pp+location.search}
+else if(pp&&k==='mining'){if(location.pathname!==pp)u=pp+location.search+location.hash}
+else if(location.pathname!=='/'&&location.hash)u='/'+location.search+location.hash;
+if(u!==null)history.replaceState(null,'',u)}catch(e){}}
+function setSeo(r){const k=(r==='fee'&&location.pathname==='/'&&!location.hash)?'home':r,s=SEO[k]||SEO.home;if(!s)return;document.title=s.t;
+const q=(sel,v,a)=>{const e=document.querySelector(sel);if(e)e.setAttribute(a||'content',v)};
+q('meta[name=description]',s.d);q('link[rel=canonical]',s.u,'href');q('meta[property="og:title"]',s.t);q('meta[property="og:description"]',s.d);q('meta[property="og:url"]',s.u);q('meta[name="twitter:title"]',s.t);q('meta[name="twitter:description"]',s.d)}
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||a.hasAttribute('download'))return;let u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}
+if(u.origin!==location.origin)return;const p=u.pathname.replace(/\/+$/,'')||'/';if(p!=='/'&&!PATHS[p])return;e.preventDefault();history.pushState(null,'',p+u.search);route()});
 function kcApply(){const e=document.querySelector('input[name=km][value='+KM+']');if(e)e.checked=true}
 function kc(i){if(!$('k0')||!$('kout'))return;const r=(L('rates')||{}).rates||{},px=r[CUR]>0?r[CUR]:0,U=CUR.toUpperCase();
 const amt=i===1&&px?pf($('k1').value)/px:pf($('k0').value);
@@ -1390,7 +1406,7 @@ catch(e){el.innerHTML='<div class="xer">'+(e&&e.status===429?'Terlalu banyak pen
 XQ=q;const ty=ADDR_RE.test(q)?'address':HEX_RE.test(q)?(t==='Transaction'?'tx':'block'):'';
 el.innerHTML='<div class="xr0 pg">'+xNav(q)+'<div class="xhd"><span class="xbg '+(ty||'block')+'">'+esc(t)+'</span><div class="xqw"><span class="mono xq">'+esc(q)+'</span>'+cpBtn(q)+'</div></div>'+b+extLinks(ty,q)+'</div>'}
 function go(){const v=$('q').value.trim().replace(/[<>&"'\s]/g,'');if(!v)return;if(/^\d{1,7}$/.test(v)){pushHistory();location.hash='#block/'+v;return}if(XQ)pushHistory();org=v;show(v)}
-function gx(q){const keep=location.hash==='#explorer'&&org;pushHistory();pend=q;pendO=keep?org:undefined;if(location.hash==='#explorer')route();else location.hash='#explorer'}
+function gx(q){const keep=HH()==='#explorer'&&org;pushHistory();pend=q;pendO=keep?org:undefined;if(HH()==='#explorer')route();else location.hash='#explorer'}
 
 let tsId=null,tsTok='';
 function initTs(){const key=(document.querySelector('meta[name=ts-sitekey]')||{}).content,st=$('cs');tsTok='';tsId=null;if(!st)return;
@@ -1431,12 +1447,12 @@ const ae=document.activeElement;if(ae&&o.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)
 const kv=capVals(o),sl=(o.querySelector('.blocks')||{}).scrollLeft;n.dataset.h=h;if(o.dataset.b==='1')n.classList.add('in');if(o.classList.contains('v'))n.classList.add('v');o.replaceWith(n);restVals(n,kv);const nb=n.querySelector('.blocks');if(nb&&sl)nb.scrollLeft=sl;ch=true});
 tkUi();if(ch)after()}
 
-function route(){const my=++rid;OB=-1;XQ='';tpHide();const hh=location.hash.slice(1)||'fee',sl=hh.indexOf('/');let r=sl>0?hh.slice(0,sl):hh;ARG=sl>0?hh.slice(sl+1):'';
+function route(){const my=++rid;OB=-1;XQ='';tpHide();const hh=HH().slice(1)||'fee',sl=hh.indexOf('/');urlSync(hh);LVH=HH();let r=sl>0?hh.slice(0,sl):hh;ARG=sl>0?hh.slice(sl+1):'';
 if(!P[r])r='fee';
 if(r==='block'&&!(hex64(ARG)||/^\d{1,7}$/.test(ARG)))r='mining';
 if(r==='tx'&&!hex64(ARG))r='mining';
 const lk=r+'/'+ARG;if(lk!==LASTR){LASTR=lk;BP=0;HFAIL=''}
-cur=r;cvT=0;$('app').dataset.p=r;MBS=r==='mining'&&hex64(ARG)?ARG:'';
+cur=r;setSeo(r);cvT=0;$('app').dataset.p=r;MBS=r==='mining'&&hex64(ARG)?ARG:'';
 if(r==='block'&&/^\d{1,7}$/.test(ARG)){const h0=ARG;gtx('/block-height/'+h0).then(t=>{t=t.trim();if(hex64(t)&&ARG===h0&&cur==='block')location.replace('#block/'+t);else throw 0}).catch(()=>{HFAIL=h0;sched()})}const a=$('app');
 document.querySelectorAll('nav [data-r]').forEach(x=>x.classList.toggle('on',x.dataset.r==(r==='block'||r==='tx'?'mining':r)));
 document.querySelector('.dd').classList.toggle('on',r.indexOf('stats')==0);
@@ -1463,13 +1479,13 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-swap]');if(!b)return;const a=$('ff'),c=$('ft');if(!a||!c)return;const v=a.value;a.value=c.value;c.value=v;fx()});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv!=null){cvT=1;CVL=+t.dataset.cv;cv(CVL)}else if(t.dataset&&t.dataset.fx!=null)fx();else if(t.dataset&&t.dataset.kc!=null){if(t.name==='km')KM=t.value;else if(+t.dataset.kc<2)KL=+t.dataset.kc;kc(KL)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bp]');if(!t)return;BP=+t.dataset.bp||0;route()});
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if(HH()!==LVH)route()});addEventListener('popstate',()=>{if(HH()!==LVH)route()});
 document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
 if(T.closest('[data-nback]')){e.preventDefault();navigateBack();return}
 const z=T.closest('.prd .pz');if(z){z.classList.toggle('sel');return}
 if(T.closest('nav a,.logo,footer a')){HIST.length=0;return}
 const a=T.closest('#app a[href^="#"]');
-if(a&&!a.hasAttribute('data-x')&&!a.hasAttribute('data-s')&&!a.hasAttribute('data-mb')&&a.getAttribute('href')!==location.hash)pushHistory()});
+if(a&&!a.hasAttribute('data-x')&&!a.hasAttribute('data-s')&&!a.hasAttribute('data-mb')&&a.getAttribute('href')!==HH())pushHistory()});
 let fitT=0;addEventListener('resize',()=>{cancelAnimationFrame(fitT);fitT=requestAnimationFrame(fitFeeChart)});
 document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
 const c=T.closest('[data-copy]');if(c){e.preventDefault();copyText(c.dataset.copy,c);return}

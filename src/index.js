@@ -615,7 +615,50 @@ async function bootData(env) {
   return null;
 }
 
-function pageResponse(env, boot, lang) {
+// SEO per halaman. Judul + deskripsi dipasang di HTML oleh server (untuk crawler) dan diperbarui lagi oleh page.html saat pindah halaman.
+const SEO_PAGES = {
+  '/': {
+    k: 'home',
+    title: 'Mempool.my.id – Bitcoin Explorer, Mempool Stats & BTC Converter',
+    desc: 'Explore the Bitcoin network with real-time mempool fees, mining statistics, on-chain analytics, Lightning Network data, blockchain explorer, BTC converter, and Bitcoin transaction calculators.',
+  },
+  '/fee': {
+    k: 'fee',
+    title: 'Bitcoin Transaction Fee & Mempool Statistics – Live BTC Fees',
+    desc: 'Monitor current Bitcoin transaction fees and live mempool statistics. Compare BTC fee estimates across priority levels, track pending transactions, mempool size, and network congestion.',
+  },
+  '/mining': {
+    k: 'mining',
+    title: 'Bitcoin Mining Statistics – Mined Blocks & Mining Pools',
+    desc: 'Explore Bitcoin mining statistics, recently mined blocks, winning mining pools, block rewards, hash rate distribution, mining difficulty, and blockchain mining activity.',
+  },
+  '/stats/onchain': {
+    k: 'stats-non',
+    title: 'Bitcoin On-Chain Statistics – Blockchain Network Data',
+    desc: 'Explore Bitcoin on-chain statistics, including transaction volume, network activity, blockchain data, daily transactions, block information, and other key Bitcoin network metrics.',
+  },
+  '/stats/lightning': {
+    k: 'stats-ln',
+    title: 'Lightning Network Statistics – Bitcoin LN Analytics',
+    desc: 'Track Bitcoin Lightning Network statistics, including network capacity, payment channels, node distribution, channel activity, and Lightning Network growth.',
+  },
+  '/explorer': {
+    k: 'explorer',
+    title: 'Bitcoin Explorer – Search BTC Transactions, Blocks & Addresses',
+    desc: 'Explore the Bitcoin blockchain with a powerful BTC explorer. Search Bitcoin addresses, transaction IDs (TXID), and block hashes to inspect transaction details, balances, confirmations, and block data.',
+  },
+  '/converter': {
+    k: 'konverter',
+    title: 'Bitcoin Converter – BTC to Fiat, Exchange Rates & Calculator',
+    desc: 'Convert Bitcoin (BTC) to satoshi and other BTC units, calculate Bitcoin transaction amounts, and check BTC exchange rates against USD, IDR, EUR, GBP, JPY, and 25+ fiat currencies. Calculate fiat-to-fiat exchange rates with ease.',
+  },
+};
+const SITE_DESC = 'Mempool.my.id is a comprehensive Bitcoin explorer and analytics platform alternatives providing real-time mempool fee estimates, mining statistics, on-chain data, Lightning Network statistics, blockchain exploration, BTC unit conversion, fiat exchange rates, and Bitcoin transaction calculators.';
+
+function seoPath(p) { return p.length > 1 ? p.replace(/\/+$/, '') || '/' : p; }
+function seoBase(env, url) { return 'https://' + (hostOf(env.CUSTDOMAIN) || url.hostname.toLowerCase()); }
+
+function pageResponse(env, boot, lang, pth, base) {
   const nonce = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
   const name = siteName(env);
   const repo = /^https:\/\/[^\s"'<>]+$/.test(String(env.REPO_URL || '')) ? String(env.REPO_URL) : '';
@@ -628,8 +671,20 @@ function pageResponse(env, boot, lang) {
     p: LD.meta.from && LANGS[LD.meta.from] ? LANGS[LD.meta.from].strings || {} : null,
     list: Object.keys(LANGS).map((k) => ({ code: LANGS[k].meta.code, name: LANGS[k].meta.name })),
   }).replace(/</g, '\\u003c');
+  const SP = SEO_PAGES[seoPath(pth || '/')] || SEO_PAGES['/'];
+  const SB = base || 'https://' + (hostOf(env.CUSTDOMAIN) || 'mempool.my.id');
+  const seoUrl = (p) => SB + (p === '/' ? '/' : p);
+  const seoMap = {};
+  for (const p of Object.keys(SEO_PAGES)) seoMap[SEO_PAGES[p].k] = { t: SEO_PAGES[p].title, d: SEO_PAGES[p].desc, u: seoUrl(p) };
+  const SJ = JSON.stringify(seoMap).replace(/</g, '\\u003c');
+  const LDJ = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mempool.my.id', url: SB + '/', description: SITE_DESC }).replace(/</g, '\\u003c');
   let html = PAGE
     .split('__LANG__').join(LJ)
+    .split('__SEO_MAP__').join(SJ)
+    .split('__SEO_LD__').join(LDJ)
+    .split('__SEO_TITLE__').join(escAttr(SP.title))
+    .split('__SEO_DESC__').join(escAttr(SP.desc))
+    .split('__SEO_URL__').join(escAttr(seoUrl(seoPath(pth || '/'))))
     .split('__HTML_LANG__').join(escAttr(String(LD.meta.code).toLowerCase()))
     .split('__NONCE__').join(nonce)
     .split('__BOOT__').join(JSON.stringify(boot || null).replace(/</g, '\\u003c'))
@@ -691,9 +746,10 @@ export default {
       return json({ error: 'not_found' }, 404);
     }
 
-    if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/') {
+    if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(SEO_PAGES, seoPath(url.pathname))) {
+      if (seoPath(url.pathname) !== url.pathname) return Response.redirect(url.origin + seoPath(url.pathname) + url.search, 301);
       const lg = pickLang(request, url);
-      const res = pageResponse(env, await bootData(env), lg);
+      const res = pageResponse(env, await bootData(env), lg, url.pathname, seoBase(env, url));
       if (url.searchParams.get('lang')) res.headers.append('Set-Cookie', 'lang=' + lg + '; Path=/; Max-Age=31536000; SameSite=Lax');
       return res;
     }
