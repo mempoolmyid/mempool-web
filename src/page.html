@@ -2,7 +2,7 @@
 <title>__SEO_TITLE__</title>
 <meta name="description" content="__SEO_DESC__"><link rel="canonical" href="__SEO_URL__">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mempool.my.id"><meta property="og:title" content="__SEO_TITLE__"><meta property="og:description" content="__SEO_DESC__"><meta property="og:url" content="__SEO_URL__">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="__SEO_TITLE__"><meta name="twitter:description" content="__SEO_DESC__">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="__SEO_IMG__"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="360"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:image" content="__SEO_IMG__"><meta name="twitter:title" content="__SEO_TITLE__"><meta name="twitter:description" content="__SEO_DESC__">
 <script type="application/ld+json" nonce="__NONCE__">__SEO_LD__</script>
 <meta name="site-name" content="__SITE_NAME__"><meta name="ts-sitekey" content="__SITEKEY__">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#299cdb"><meta name="theme-color" content="#192330" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="/asset/favicon"><link rel="apple-touch-icon" href="/asset/favicon">
@@ -787,6 +787,22 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .xbk{background:#DFF3F7;border-color:#c5e4ea;color:#12343b}
 .xbk:hover,.xbk:focus-visible{background:#D4FCFC;border-color:var(--ac);color:var(--ac)}
 .xbk code{background:rgba(0,0,0,.06);color:#3d5560}
+
+/* enkul: about-sources-footer */
+/* footer: link di kiri, copyright di tengah, kanan dikosongkan untuk tombol back-to-top */
+.fw{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px}
+.fw .fl{grid-column:1;grid-row:1;justify-self:start}
+.fw .cp{grid-column:2;grid-row:1;text-align:center}
+@media(max-width:700px){.fw{grid-template-columns:1fr;justify-items:center;text-align:center}.fw .fl{grid-column:1;grid-row:1;justify-self:center}.fw .cp{grid-column:1;grid-row:2}}
+/* halaman About */
+.abi{margin:0 0 12px;color:var(--hd);font-size:15px;line-height:1.75}
+.abi:last-child{margin-bottom:0}
+.abg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.abc{padding:16px 18px;border:1px solid var(--ln);border-radius:8px;background:var(--bg2)}
+.abc b{display:block;margin:0 0 6px;color:var(--hd);font-size:15px}
+.abc p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.65}
+.abl{margin:0;padding-left:20px;color:var(--mu);font-size:14px;line-height:1.85}
+.abl li+li{margin-top:4px}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="/" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="/fee" data-r="fee">Fee</a><a href="/mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="/stats/onchain" data-r="stats-non">On-chain</a><a href="/stats/lightning" data-r="stats-ln">Lightning</a></div></div><a href="/explorer" data-r="explorer">Explorer</a><a href="/converter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
@@ -1270,8 +1286,20 @@ S('Fiat ke fiat',r?`<div class="row fxr"><div><label for="fa">Jumlah</label><inp
 
 kontak:()=>head('Kontak','Kirim pesan kepada kami.')+`<section class="s"><div class="sh"><h2>Formulir</h2></div><div class="sb"><form id="cf" style="max-width:520px"><div class="row"><div><label for="cn">Nama</label><input id="cn" name="name" maxlength="100" autocomplete="name" required></div><div><label for="ce">Email</label><input id="ce" name="email" type="email" maxlength="200" autocomplete="email" required></div></div><div style="margin:20px 0"><label for="cm">Pesan</label><textarea id="cm" name="message" rows="5" maxlength="2000" required></textarea></div><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div id="tsb"></div><button class="btn">Kirim pesan</button><p id="cs" role="status"></p></form></div></section>`,
 
-about:()=>head('About')+S('Tentang '+esc(SITE),`<p style="margin:0">${esc(SITE)} menampilkan fee, mempool, block, mining dan statistik jaringan Bitcoin.</p>`),
-source:()=>head('Sumber data')+S('Sumber',tbl(['Data','Sumber'],[['Fee, mempool, block, mining, Lightning','mempool.space'],['Cadangan fee','blockstream.info'],['Harga dan kurs','mempool.space, Coinbase, CoinGecko, Indodax']]))};
+about:()=>head('About')+S('Tentang '+esc(SITE),`<p class="abi">${esc(SITE)} adalah platform explorer dan analitik Bitcoin yang menampilkan estimasi fee mempool secara real-time, statistik mining, data on-chain, statistik Lightning Network, penelusuran blockchain, konversi satuan BTC, kurs fiat, dan kalkulator transaksi Bitcoin.</p><p class="abi">Tujuannya sederhana: membuat data jaringan Bitcoin mudah dibaca, cepat dimuat, dan nyaman dipakai di ponsel, dalam bahasa Indonesia maupun Inggris.</p>`)+
+S('Fitur utama',`<div class="abg">${[['Fee dan mempool','Estimasi fee per tingkat prioritas, antrean transaksi, dan kondisi mempool yang diperbarui otomatis.'],['Mining','Block terbaru, pool pemenang, reward, hashrate, dan difficulty.'],['Statistik on-chain','Transaksi harian, ukuran dan weight block, serta metrik jaringan lainnya.'],['Lightning Network','Capacity, node, channel, ISP, dan sebaran per negara.'],['Explorer','Cari address, TXID, block hash, atau block height lengkap dengan saldo, konfirmasi, dan rincian input dan output.'],['Konverter dan kalkulator','Satuan BTC hingga mSat, kurs ke 25+ mata uang, kurs fiat ke fiat, dan kalkulator ongkos kirim BTC.']].map(a=>`<div class="abc"><b>${a[0]}</b><p>${a[1]}</p></div>`).join('')}</div>`)+
+S('Catatan penting',`<ul class="abl"><li>Data berasal dari API publik pihak ketiga dan disimpan sementara (cache) agar situs tetap cepat. Lihat <a class="lk" href="#source">Sumber data</a> untuk rinciannya.</li><li>Angka bersifat informatif dan bisa terlambat beberapa detik hingga menit. Ini bukan nasihat keuangan atau investasi.</li><li>Estimasi fee dan hasil kalkulator tidak menjamin sebuah transaksi terkonfirmasi pada waktu tertentu.</li><li>Kurs fiat dihitung dari harga BTC di beberapa sumber, bukan kurs resmi bank.</li></ul>`)+
+S('Kontak dan masukan',`<p class="abi">Punya saran atau menemukan data yang keliru? Silakan kirim pesan kepada kami.</p><p style="margin:0"><a class="obt" href="#kontak">Kirim pesan</a></p>`),
+source:()=>{const xl=d=>'<a class="lk" href="https://'+d+'" target="_blank" rel="noopener noreferrer">'+d+'</a>',mu=t=>'<span class="mu">'+t+'</span>',mp=xl('mempool.space'),alt=xl('mempool.emzy.de')+', '+xl('mempool.bitmixlist.org');
+return head('Sumber data')+S('Sumber data dan cadangannya',tbl(['Data','Sumber utama','Alternatif / cadangan'],[
+['Block, mempool, mining, Lightning, dan Explorer',mp,alt+' '+mu('(dipanggil bersamaan, hasil valid tercepat dipakai)')],
+['Estimasi fee',mp,xl('blockstream.info')],
+['Harga BTC (USD) di halaman Fee',mp,xl('coingecko.com')],
+['Kurs BTC ke mata uang lain',xl('coinbase.com'),xl('coingecko.com')+', '+xl('indodax.com')+' '+mu('(khusus IDR)')+', '+mp],
+['Mata uang yang belum tersedia langsung','Harga USD × kurs dari '+xl('open.er-api.com'),'<a class="lk" href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener noreferrer">currency-api (fawazahmed0)</a>'],
+['Candlestick BTC/USD',xl('exchange.coinbase.com')+' '+mu('(diambil langsung oleh browser)'),'Tidak ada. Chart disembunyikan jika gagal.'],
+['Logo mining pool',mp,alt+' '+mu('(logo disimpan di database setelah pertama kali diambil)')]]),'Jika sumber utama gagal atau terlambat, situs memakai alternatif sesuai urutan di kolom kanan.')+
+S('Layanan pendukung',tbl(['Layanan','Fungsi'],[['Cloudflare Workers dan D1','Hosting situs dan database cache'],['Cloudflare Turnstile','Perlindungan anti-spam pada formulir Kontak']]),'Setiap sumber adalah layanan pihak ketiga; ketersediaan dan akurasi data mengikuti masing-masing penyedia.')}};
 
 const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0,KM='in',KL=0,JKP=0,JKN=0,JKO=null,JKF=null,CDT='7D',CDL=0;
 const NFS=(()=>{try{const p=new Intl.NumberFormat(undefined).formatToParts(1234567.5);return{g:(p.find(x=>x.type==='group')||{}).value||',',d:(p.find(x=>x.type==='decimal')||{}).value||'.'}}catch(e){return{g:',',d:'.'}}})();

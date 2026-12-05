@@ -482,7 +482,7 @@ async function loadAsset(env, kind, name) {
 }
 
 async function handleAsset(request, env, ctx, url) {
-  const m = /^\/asset\/(?:(logo|favicon)|miner\/([a-z0-9-]{1,40}))$/.exec(url.pathname);
+  const m = /^\/asset\/(?:(logo|favicon|banner)|miner\/([a-z0-9-]{1,40}))$/.exec(url.pathname);
   if (!m) return json({ error: 'not_found' }, 404);
   const cache = caches.default;
   const ckey = new Request(url.origin + url.pathname);
@@ -685,6 +685,7 @@ function pageResponse(env, boot, lang, pth, base) {
     .split('__SEO_TITLE__').join(escAttr(SP.title))
     .split('__SEO_DESC__').join(escAttr(SP.desc))
     .split('__SEO_URL__').join(escAttr(seoUrl(seoPath(pth || '/'))))
+    .split('__SEO_IMG__').join(escAttr(SB + '/asset/banner'))
     .split('__HTML_LANG__').join(escAttr(String(LD.meta.code).toLowerCase()))
     .split('__NONCE__').join(nonce)
     .split('__BOOT__').join(JSON.stringify(boot || null).replace(/</g, '\\u003c'))
