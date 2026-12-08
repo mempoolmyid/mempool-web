@@ -732,8 +732,8 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .abl li+li{margin-top:4px}
 #app[data-p=about] .s,#app[data-p=source] .s{grid-column:1/-1}
 .abr{margin:0;display:flex;flex-wrap:wrap;gap:10px}
-.xpv{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:10px 14px;border:1px solid var(--ln);border-left:3px solid var(--ok);border-radius:4px;background:var(--th);color:var(--tx);font-size:12.5px;line-height:1.65}
-.xpv svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--ok);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xpv{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:10px 14px;border:1px solid #e8a999;border-left:3px solid #d9644a;border-radius:4px;background:#F5C0B5;color:#4a1f14;font-size:12.5px;line-height:1.65}
+.xpv svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:#a3341c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tgx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
 .tgt{color:var(--mu);font-size:12.5px}
 .tgb{display:inline-block;max-width:200px;margin-left:6px;padding:1px 10px;border-radius:99px;background:var(--chip);color:var(--at);font-size:11.5px;font-weight:600;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
@@ -1241,7 +1241,7 @@ contact:()=>head('Kontak','Kirim pesan kepada kami.')+`<section class="s"><div c
 
 about:()=>{const card=a=>`<div class="abc"><b>${a[0]}</b><p>${a[1]}</p></div>`,grid=l=>`<div class="abg">${l.map(card).join('')}</div>`,li=l=>`<ul class="abl">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 return head('About')+
-S('Tentang '+esc(SITE),`<p class="abi">${esc(SITE)} adalah platform eksplorasi dan analitik jaringan Bitcoin yang menyajikan data mempool, biaya transaksi, aktivitas mining, metrik on-chain, dan statistik Lightning Network dalam satu antarmuka yang ringkas dan responsif.</p><p class="abi">Platform ini dirancang bagi pengguna, pengembang, dan pelaku usaha yang membutuhkan data jaringan yang akurat dan mudah diakses, tersedia dalam bahasa Indonesia dan Inggris serta dioptimalkan untuk perangkat seluler.</p>`)+
+S('Tentang '+esc(SITE),`<p class="abi">${esc(SITE)} adalah platform eksplorasi dan analitik jaringan Bitcoin yang menyajikan data mempool, biaya transaksi, aktivitas mining, metrik on-chain, dan statistik Lightning Network dalam satu antarmuka yang ringkas dan responsif.</p><p class="abi">Platform ini dirancang bagi pengguna yang membutuhkan data jaringan yang mudah diakses, serta dioptimalkan untuk perangkat seluler.</p>`)+
 S('Cakupan layanan',grid([['Fee dan mempool','Estimasi biaya per tingkat prioritas, kepadatan antrean, dan komposisi mempool yang diperbarui secara berkala.'],['Mining','Block terbaru, distribusi pool, reward, hashrate, dan penyesuaian difficulty beserta tren historisnya.'],['Statistik on-chain','Volume transaksi harian, ukuran dan weight block, serta indikator kesehatan jaringan.'],['Lightning Network','Capacity, jumlah node dan channel, distribusi ISP, serta sebaran node per negara.'],['Explorer','Penelusuran address, TXID, block hash, dan block height lengkap dengan saldo, status konfirmasi, serta rincian input dan output.'],['Konverter dan kalkulator','Konversi satuan BTC hingga mSat, kurs terhadap lebih dari 25 mata uang fiat, dan kalkulator biaya pengiriman.']]))+
 S('Prinsip kami',grid([['Akurasi dan transparansi','Setiap data bersumber dari penyedia publik yang terdokumentasi dan dapat ditelusuri melalui halaman Sumber data.'],['Performa dan keandalan','Arsitektur multi-sumber dengan failover otomatis dan caching di jaringan edge menjaga situs tetap cepat dan tersedia.'],['Privasi sejak awal','Tanpa akun dan tanpa pendaftaran. Pencarian address maupun transaction hash tidak disimpan ke database.']]))+
 S('Privasi dan penyimpanan data',li(['Pencarian address dan transaction hash tidak disimpan ke database. Permintaan hanya diteruskan ke penyedia data publik untuk menampilkan hasil.','Tag wallet, tema, bahasa, mata uang, dan cache data disimpan hanya di browser Anda dan dapat dihapus kapan saja melalui pengaturan browser.','Isi formulir kontak hanya digunakan untuk menindaklanjuti pesan Anda, dan formulir dilindungi Cloudflare Turnstile untuk mencegah spam.']))+
@@ -1252,15 +1252,14 @@ source:()=>{const xl=d=>'<a class="lk" href="https://'+d+'" target="_blank" rel=
 return head('Sumber data')+
 S('Sumber data dan keandalan',`<p class="abi">${esc(SITE)} menggabungkan beberapa penyedia data publik terkemuka dengan mekanisme failover otomatis untuk menjaga ketersediaan dan akurasi informasi. Setiap kategori data memiliki sumber utama dan cadangan yang diprioritaskan secara berurutan.</p><div class="abg">${[['Redundansi multi-sumber','Permintaan dikirim ke beberapa node secara paralel dan respons valid tercepat yang digunakan.'],['Validasi respons','Setiap respons divalidasi sebelum ditampilkan. Sumber yang gagal atau lambat dilewati secara otomatis.'],['Caching terkontrol','Data disimpan sementara di jaringan edge dengan masa berlaku yang disesuaikan per jenis data agar tetap segar dan responsif.']].map(card).join('')}</div>`)+
 S('Matriks sumber data',tbl(['Data','Sumber utama','Alternatif / cadangan'],[
-['Block, mempool, mining, Lightning, dan Explorer',mp,alt+' '+mu('(dikueri paralel, respons valid tercepat digunakan)')],
+['Block, mempool, mining, Lightning, dan Explorer',mp,alt],
 ['Estimasi fee',mp,xl('blockstream.info')],
 ['Harga BTC (USD) di halaman Fee',mp,xl('coingecko.com')],
 ['Kurs BTC ke mata uang lain',xl('coinbase.com'),xl('coingecko.com')+', '+xl('indodax.com')+' '+mu('(khusus IDR)')+', '+mp],
 ['Mata uang yang belum tersedia langsung','Harga USD × kurs dari '+xl('open.er-api.com'),'<a class="lk" href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener noreferrer">currency-api (fawazahmed0)</a>'],
-['Candlestick BTC/USD',xl('exchange.coinbase.com')+' '+mu('(diambil langsung oleh browser)'),'Tidak ada. Grafik disembunyikan jika sumber tidak tersedia.'],
-['Logo mining pool',mp,alt+' '+mu('(logo disimpan di database setelah pengambilan pertama)')]]),'Jika sumber utama gagal atau lambat, sistem beralih otomatis ke cadangan sesuai urutan pada kolom kanan.')+
-S('Interval pembaruan',tbl(['Jenis data','Perkiraan interval'],[['Fee, mempool, dan block terbaru','10–60 detik'],['Statistik mining dan difficulty','1–15 menit'],['Statistik Lightning Network','10–30 menit'],['Kurs BTC dan mata uang fiat','1–10 menit']]),'Interval bersifat perkiraan dan dapat berbeda sesuai kondisi sumber data dan jaringan.')+
-S('Infrastruktur dan layanan pendukung',tbl(['Layanan','Fungsi'],[['Cloudflare Workers dan D1','Hosting aplikasi, jaringan edge, dan penyimpanan cache data'],['Cloudflare Turnstile','Verifikasi anti-spam pada formulir kontak']]),'Seluruh sumber merupakan layanan pihak ketiga. Ketersediaan dan akurasi data mengikuti kebijakan masing-masing penyedia.')}};
+['Candlestick BTC/USD',xl('exchange.coinbase.com'),'Tidak ada.'],
+['Logo mining pool',mp,alt]]),'Jika sumber utama gagal atau lambat, sistem beralih otomatis ke cadangan sesuai urutan pada kolom kanan.')+
+S('Interval pembaruan',tbl(['Jenis data','Perkiraan interval'],[['Fee, mempool, dan block terbaru','10–60 detik'],['Statistik mining dan difficulty','1–15 menit'],['Statistik Lightning Network','10–30 menit'],['Kurs BTC dan mata uang fiat','1–10 menit']]),'Interval bersifat perkiraan dan dapat berbeda sesuai kondisi sumber data dan jaringan.')}};
 
 const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0,KM='in',KL=0,JKP=0,JKN=0,JKO=null,JKF=null,CDT='7D',CDL=0;
 const NFS=(()=>{try{const p=new Intl.NumberFormat(undefined).formatToParts(1234567.5);return{g:(p.find(x=>x.type==='group')||{}).value||',',d:(p.find(x=>x.type==='decimal')||{}).value||'.'}}catch(e){return{g:',',d:'.'}}})();
