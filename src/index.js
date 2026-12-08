@@ -1,7 +1,7 @@
 import PAGE from './page.html';
 import LANGS from '../lang/index.js';
 
-const db = (env) => env.stagingconnect;
+const db = (env) => env.stagingconnect || env.connecttodb;
 
 const BASES = ['https://mempool.space', 'https://mempool.emzy.de', 'https://mempool.bitmixlist.org'];
 const UA = 'mempool.my.id/1.0';
