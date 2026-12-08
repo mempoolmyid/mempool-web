@@ -18,13 +18,9 @@ const siteName = (env) => {
   return !v || /blo(c|k)k?lab/i.test(v) ? SITE_DEFAULT : v;
 };
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-};
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
-const JSON_HEADERS = { ...CORS, ...SEC, 'Content-Type': 'application/json; charset=utf-8' };
+const API_SEC = { ...SEC, 'Cross-Origin-Resource-Policy': 'same-origin' };
+const JSON_HEADERS = { ...API_SEC, 'Content-Type': 'application/json; charset=utf-8' };
 
 const json = (data, status, extra) =>
   new Response(JSON.stringify(data), { status: status || 200, headers: { ...JSON_HEADERS, ...(extra || {}) } });
@@ -62,7 +58,7 @@ function raceBases(path, check) {
         if (res.status === 404 || res.status === 400) { finish({ status: res.status }); return; }
         if (res.ok) {
           const body = await res.text();
-          if (!check || check(body)) out = { status: 200, body, source: b.replace('https://', '') };
+          if (body.length <= 4000000 && (!check || check(body))) out = { status: 200, body, source: b.replace('https://', '') };
         }
       } catch (e) {
       } finally {
@@ -107,7 +103,7 @@ const ROUTES = [
   { re: /^\/v1\/mining\/blocks\/rewards\/1m$/, ttl: 600 },
   { re: /^\/v1\/mining\/blocks\/fee-rates\/1m$/, ttl: 900 },
   { re: /^\/v1\/mining\/blocks\/sizes-weights\/1m$/, ttl: 900 },
-  { re: /^\/v1\/mining\/blocks\/predictions\/1m$/, ttl: 900 }, // patch:chart-v1
+  { re: /^\/v1\/mining\/blocks\/predictions\/1m$/, ttl: 900 },
   { re: /^\/v1\/lightning\/statistics\/3m$/, ttl: 900 },
   { re: /^\/v1\/lightning\/statistics\/latest$/, ttl: 600 },
   { re: /^\/v1\/lightning\/nodes\/isp-ranking$/, ttl: 1800 },
@@ -120,16 +116,22 @@ const ROUTES = [
   { re: /^\/block-height\/\d{1,7}$/, lookup: true, text: true },
 ];
 
-const lookupHits = new Map();
-function lookupLimited(ip) {
+function hitLimited(map, key, windowMs, max) {
   const now = Date.now();
-  const arr = (lookupHits.get(ip) || []).filter((t) => now - t < 60000);
-  if (arr.length >= 30) { lookupHits.set(ip, arr); return true; }
+  const arr = (map.get(key) || []).filter((t) => now - t < windowMs);
+  if (arr.length >= max) { map.set(key, arr); return true; }
   arr.push(now);
-  lookupHits.set(ip, arr);
-  if (lookupHits.size > 500) lookupHits.clear();
+  map.delete(key);
+  map.set(key, arr);
+  while (map.size > 2000) map.delete(map.keys().next().value);
   return false;
 }
+const lookupHits = new Map(), apiHits = new Map(), assetHits = new Map(), contactHits = new Map();
+const lookupLimited = (ip) => hitLimited(lookupHits, ip, 60000, 30);
+const apiLimited = (ip) => hitLimited(apiHits, ip, 60000, 300);
+const assetLimited = (ip) => hitLimited(assetHits, ip, 60000, 60);
+const contactLimited = (ip) => hitLimited(contactHits, ip, 600000, 3);
+const RL_HEADERS = { 'Cache-Control': 'no-store', 'Retry-After': '60' };
 
 const inflight = new Set();
 const staleWindow = (ttl) => ttl * 10 + 120;
@@ -178,7 +180,7 @@ async function handleProxy(request, ctx, url) {
 
   if (rule.lookup) {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    if (lookupLimited(ip)) return json({ error: 'rate_limited' }, 429, { 'Cache-Control': 'no-store' });
+    if (lookupLimited(ip)) return json({ error: 'rate_limited' }, 429, RL_HEADERS);
   }
 
   const produce = async () => {
@@ -188,7 +190,7 @@ async function handleProxy(request, ctx, url) {
     return new Response(r.body, {
       status: 200,
       headers: {
-        ...CORS, ...SEC,
+        ...API_SEC,
         'Content-Type': rule.text ? 'text/plain; charset=utf-8' : 'application/json; charset=utf-8',
         'Cache-Control': rule.ttl ? 'public, max-age=' + rule.ttl : 'no-store',
         'X-Data-Source': r.source,
@@ -378,7 +380,6 @@ function b64bytes(s) {
   return out;
 }
 
-// LOGO_V2
 const LOGO_RETRY = 86400;
 const LOGO_MAX = 300000;
 const logoMiss = new Map();
@@ -393,7 +394,7 @@ async function poolKnown(slug) {
   return !!knownPools.set && knownPools.set.has(slug);
 }
 
-const validSvg = (t) => t.length > 40 && t.length <= LOGO_MAX && /<svg[\s>]/i.test(t) && !/<script|<foreignObject|\son[a-z]+\s*=|<!doctype html/i.test(t);
+const validSvg = (t) => t.length > 40 && t.length <= LOGO_MAX && /<svg[\s>]/i.test(t) && !/<script|<foreignObject|<iframe|<embed|<object|<link|<meta|<!ENTITY|<!doctype html|\son[a-z]+\s*=|javascript:|data:text\/html|@import|href\s*=\s*["']?\s*(?:https?:)?\/\//i.test(t);
 
 async function pullLogo(u) {
   try {
@@ -488,6 +489,7 @@ async function handleAsset(request, env, ctx, url) {
   const ckey = new Request(url.origin + url.pathname);
   const hit = await cache.match(ckey);
   if (hit) return hit;
+  if (m[2] && assetLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) return json({ error: 'rate_limited' }, 429, RL_HEADERS);
   const a = await loadAsset(env, m[1] ? 'site' : 'miner', m[1] || m[2]);
   if (a && a.error) return new Response('db error', { status: 500, headers: { ...SEC, 'Cache-Control': 'no-store' } });
   if (!a) return new Response('not found', { status: 404, headers: { ...SEC, 'Cache-Control': 'public, max-age=300' } });
@@ -515,18 +517,7 @@ async function handleMiners(request, env, ctx, url) {
   });
 }
 
-const contactHits = new Map();
-function contactLimited(ip) {
-  const now = Date.now();
-  const arr = (contactHits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
-  if (arr.length >= 3) { contactHits.set(ip, arr); return true; }
-  arr.push(now);
-  contactHits.set(ip, arr);
-  if (contactHits.size > 500) contactHits.clear();
-  return false;
-}
-
-async function verifyTurnstile(token, ip, secret) {
+async function verifyTurnstile(token, ip, secret, host) {
   if (!token) return false;
   try {
     const form = new FormData();
@@ -535,23 +526,29 @@ async function verifyTurnstile(token, ip, secret) {
     if (ip && ip !== 'unknown') form.append('remoteip', ip);
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form, signal: AbortSignal.timeout(8000) });
     const data = await res.json();
-    return !!(data && data.success === true);
+    return !!(data && data.success === true && (!data.hostname || !host || String(data.hostname).toLowerCase() === host));
   } catch (e) { return false; }
 }
 
 async function handleContact(request, env, url) {
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-  const origin = request.headers.get('Origin');
-  if (origin && origin !== url.origin) return json({ error: 'forbidden' }, 403);
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'forbidden' }, 403);
+  if (!/^application\/json\b/i.test(request.headers.get('Content-Type') || '')) return json({ error: 'unsupported_media_type' }, 415);
 
   let body;
-  try { body = await request.json(); } catch (e) { return json({ error: 'bad_request' }, 400); }
-  if (body && body.website) return json({ ok: true });
+  try {
+    const raw = await request.text();
+    if (raw.length > 8192) return json({ error: 'payload_too_large' }, 413);
+    body = JSON.parse(raw);
+  } catch (e) { return json({ error: 'bad_request' }, 400); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'bad_request' }, 400);
+  if (body.website) return json({ ok: true });
 
-  const name = String((body && body.name) || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 100);
-  const email = String((body && body.email) || '').trim().slice(0, 200);
-  const message = String((body && body.message) || '').trim().slice(0, 2000);
-  const token = String((body && body.token) || '');
+  const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u2028\u2029]/g, '').trim().slice(0, n);
+  const name = clean(body.name, 100).replace(/[\r\n]+/g, ' ');
+  const email = clean(body.email, 200);
+  const message = clean(body.message, 2000);
+  const token = clean(body.token, 2048);
   if (!name || message.length < 5 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'invalid_input' }, 400);
 
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -561,7 +558,7 @@ async function handleContact(request, env, url) {
     console.error('Konfigurasi belum lengkap (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID / TURNSTILE_SECRET)');
     return json({ error: 'not_configured' }, 500);
   }
-  if (!(await verifyTurnstile(token, ip, env.TURNSTILE_SECRET))) return json({ error: 'captcha_failed' }, 400);
+  if (!(await verifyTurnstile(token, ip, env.TURNSTILE_SECRET, url.hostname.toLowerCase()))) return json({ error: 'captcha_failed' }, 400);
 
   const site = siteName(env);
   const text = 'Pesan baru dari ' + site + '\n\nNama : ' + name + '\nEmail: ' + email + '\n\n' + message;
@@ -581,7 +578,7 @@ async function handleContact(request, env, url) {
   return json({ ok: true });
 }
 
-const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function hostOf(v) {
   let s = String(v || '').trim().toLowerCase();
@@ -592,7 +589,6 @@ function hostOf(v) {
 
 const LANG_DEFAULT = 'EN';
 
-// Urutan: ?lang=XX  >  cookie lang  >  header Accept-Language  >  bahasa bawaan.
 function pickLang(request, url) {
   const ok = (c) => { c = String(c || '').toUpperCase(); return Object.prototype.hasOwnProperty.call(LANGS, c) ? c : ''; };
   let c = ok(url.searchParams.get('lang'));
@@ -615,7 +611,6 @@ async function bootData(env) {
   return null;
 }
 
-// SEO per halaman. Judul + deskripsi dipasang di HTML oleh server (untuk crawler) dan diperbarui lagi oleh page.html saat pindah halaman.
 const SEO_PAGES = {
   '/': {
     k: 'home',
@@ -652,14 +647,235 @@ const SEO_PAGES = {
     title: 'Bitcoin Converter – BTC to Fiat, Exchange Rates & Calculator',
     desc: 'Convert Bitcoin (BTC) to satoshi and other BTC units, calculate Bitcoin transaction amounts, and check BTC exchange rates against USD, IDR, EUR, GBP, JPY, and 25+ fiat currencies. Calculate fiat-to-fiat exchange rates with ease.',
   },
+  '/about': {
+    k: 'about',
+    title: 'About Mempool.my.id – Bitcoin Explorer & Analytics Platform',
+    desc: 'Learn about Mempool.my.id, a Bitcoin explorer and analytics platform delivering real-time mempool fees, mining statistics, on-chain data, Lightning Network metrics, and BTC conversion tools.',
+  },
+  '/source': {
+    k: 'source',
+    title: 'Data Sources & Reliability – Mempool.my.id',
+    desc: 'Review the public data providers, fallback sources, and update intervals behind Mempool.my.id: mempool, mining, Lightning Network, BTC price, and exchange rate data.',
+  },
+  '/contact': {
+    k: 'contact',
+    title: 'Contact Mempool.my.id – Feedback & Support',
+    desc: 'Send questions, feedback, data corrections, or partnership inquiries to the Mempool.my.id team.',
+  },
 };
 const SITE_DESC = 'Mempool.my.id is a comprehensive Bitcoin explorer and analytics platform alternatives providing real-time mempool fee estimates, mining statistics, on-chain data, Lightning Network statistics, blockchain exploration, BTC unit conversion, fiat exchange rates, and Bitcoin transaction calculators.';
 
 function seoPath(p) { return p.length > 1 ? p.replace(/\/+$/, '') || '/' : p; }
 function seoBase(env, url) { return 'https://' + (hostOf(env.CUSTDOMAIN) || url.hostname.toLowerCase()); }
 
+const JS_RX_KW = new Set(['return', 'typeof', 'case', 'do', 'else', 'in', 'of', 'delete', 'void', 'throw', 'new', 'instanceof', 'yield', 'await']);
+
+function isWordCh(c) {
+  return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95 || c === 36 || c > 127;
+}
+
+function regexAllowed(toks) {
+  const n = toks.length;
+  if (!n) return true;
+  const a = toks[n - 1];
+  if (a.t === 'w') {
+    const c = a.v.charCodeAt(0);
+    return c >= 48 && c <= 57 ? false : JS_RX_KW.has(a.v);
+  }
+  if (a.t !== 'p') return false;
+  if (a.v === ')' || a.v === ']') return false;
+  if ((a.v === '+' || a.v === '-') && n > 1 && toks[n - 2].t === 'p' && toks[n - 2].v === a.v && !a.ws) return false;
+  return true;
+}
+
+function scanJs(s, i, nested, toks) {
+  const n = s.length;
+  let depth = 0, nl = false, ws = false;
+  const push = (t, v) => { toks.push({ t, v, nl, ws }); nl = false; ws = false; };
+  while (i < n) {
+    const c = s.charCodeAt(i);
+    if (c === 32 || c === 9 || c === 10 || c === 13 || c === 11 || c === 12 || c === 160 || c === 65279 || c === 8232 || c === 8233) {
+      ws = true;
+      if (c === 10 || c === 13 || c === 8232 || c === 8233) nl = true;
+      i++;
+      continue;
+    }
+    if (c === 47) {
+      const d = s.charCodeAt(i + 1);
+      if (d === 47) {
+        while (i < n) { const e = s.charCodeAt(i); if (e === 10 || e === 13 || e === 8232 || e === 8233) break; i++; }
+        ws = true;
+        continue;
+      }
+      if (d === 42) {
+        const e = s.indexOf('*/', i + 2);
+        const end = e < 0 ? n : e + 2;
+        if (/[\n\r]/.test(s.slice(i, end))) nl = true;
+        ws = true;
+        i = end;
+        continue;
+      }
+      if (regexAllowed(toks)) {
+        let j = i + 1, cls = false;
+        while (j < n) {
+          const e = s.charCodeAt(j);
+          if (e === 92) { j += 2; continue; }
+          if (e === 10 || e === 13) break;
+          if (cls) { if (e === 93) cls = false; }
+          else if (e === 91) cls = true;
+          else if (e === 47) break;
+          j++;
+        }
+        j++;
+        while (j < n && isWordCh(s.charCodeAt(j))) j++;
+        push('re', s.slice(i, j));
+        i = j;
+        continue;
+      }
+      push('p', '/');
+      i++;
+      continue;
+    }
+    if (c === 39 || c === 34) {
+      let j = i + 1;
+      while (j < n) {
+        const e = s.charCodeAt(j);
+        if (e === 92) { j += 2; continue; }
+        if (e === c) break;
+        j++;
+      }
+      push('s', s.slice(i, j + 1));
+      i = j + 1;
+      continue;
+    }
+    if (c === 96) {
+      let j = i + 1, out = '`';
+      while (j < n) {
+        const e = s.charCodeAt(j);
+        if (e === 92) { out += s.slice(j, j + 2); j += 2; continue; }
+        if (e === 96) { out += '`'; j++; break; }
+        if (e === 36 && s.charCodeAt(j + 1) === 123) {
+          const sub = [];
+          const k = scanJs(s, j + 2, true, sub);
+          out += '${' + joinJs(sub) + '}';
+          j = k + 1;
+          continue;
+        }
+        out += s[j];
+        j++;
+      }
+      push('t', out);
+      i = j;
+      continue;
+    }
+    if (isWordCh(c)) {
+      let j = i + 1;
+      while (j < n && isWordCh(s.charCodeAt(j))) j++;
+      push('w', s.slice(i, j));
+      i = j;
+      continue;
+    }
+    if (nested) {
+      if (c === 123) depth++;
+      else if (c === 125) { if (depth === 0) return i; depth--; }
+    }
+    push('p', s[i]);
+    i++;
+  }
+  return i;
+}
+
+function joinJs(toks) {
+  let out = '';
+  for (let k = 0; k < toks.length; k++) {
+    const t = toks[k];
+    if (k) {
+      const a = toks[k - 1];
+      const ac = a.v.charCodeAt(a.v.length - 1), bc = t.v.charCodeAt(0);
+      const dropNl = (a.t === 'p' && '{([,;:'.indexOf(a.v) >= 0) || (t.t === 'p' && ')]},;.?:'.indexOf(t.v) >= 0);
+      if (t.nl && !dropNl) out += '\n';
+      else if (t.ws) {
+        const wa = isWordCh(ac), wb = isWordCh(bc);
+        if ((wa && wb) ||
+          (ac === 43 && bc === 43) || (ac === 45 && bc === 45) || (ac === 47 && (bc === 47 || bc === 42)) ||
+          (ac === 60 && bc === 33) || (ac === 45 && bc === 62) ||
+          (a.t === 're' && wb) ||
+          (a.t === 'w' && ac >= 48 && ac <= 57 && bc === 46)) out += ' ';
+      }
+    }
+    out += t.v;
+  }
+  return out;
+}
+
+function minJs(src) {
+  const toks = [];
+  scanJs(src, 0, false, toks);
+  return joinJs(toks);
+}
+
+function minCss(src) {
+  const n = src.length;
+  let out = '', i = 0, sp = false;
+  const last = () => out.charCodeAt(out.length - 1);
+  while (i < n) {
+    const c = src[i];
+    if (c === '/' && src[i + 1] === '*') {
+      const e = src.indexOf('*/', i + 2);
+      i = e < 0 ? n : e + 2;
+      sp = true;
+      continue;
+    }
+    if (c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f') { sp = true; i++; continue; }
+    if (sp) {
+      const l = out ? out[out.length - 1] : '';
+      if (l && '{};,>~:('.indexOf(l) < 0 && '{};,>~)!'.indexOf(c) < 0) out += ' ';
+      sp = false;
+    }
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < n && src[j] !== c) { if (src[j] === '\\') j++; j++; }
+      out += src.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    if (c === '(' && /url$/i.test(out) && !/^\s*["']/.test(src.slice(i + 1, i + 8))) {
+      const e = src.indexOf(')', i);
+      const end = e < 0 ? n : e + 1;
+      out += '(' + src.slice(i + 1, end - 1).trim() + ')';
+      i = end;
+      continue;
+    }
+    if (c === '}' && out[out.length - 1] === ';') out = out.slice(0, -1);
+    out += c;
+    i++;
+  }
+  return out.trim();
+}
+
+function minifyPage(html) {
+  return html.replace(
+    /(<script\b[^>]*>)([\s\S]*?)(<\/script>)|(<style\b[^>]*>)([\s\S]*?)(<\/style>)|<!--[\s\S]*?-->/gi,
+    (m, so, sb, sc, to, tb, tc) => {
+      if (so !== undefined) return /type\s*=\s*["']?application\//i.test(so) || !sb.trim() ? m : so + minJs(sb) + sc;
+      if (to !== undefined) return to + minCss(tb) + tc;
+      return '';
+    }
+  );
+}
+const PAGE_MIN = (() => {
+  try {
+    const m = minifyPage(PAGE);
+    return m.length > 1000 && m.indexOf('__NONCE__') >= 0 ? m : PAGE;
+  } catch (e) {
+    return PAGE;
+  }
+})();
+const SUB_RE = /__(?:LANG|SEO_MAP|SEO_LD|SEO_TITLE|SEO_DESC|SEO_URL|SEO_IMG|HTML_LANG|NONCE|BOOT|SITE_NAME|SITEKEY|REPO_LINK)__/g;
+
 function pageResponse(env, boot, lang, pth, base) {
   const nonce = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
+  const subs = {};
   const name = siteName(env);
   const repo = /^https:\/\/[^\s"'<>]+$/.test(String(env.REPO_URL || '')) ? String(env.REPO_URL) : '';
   const key = String(env.TURNSTILE_SITEKEY || '').replace(/[^A-Za-z0-9_-]/g, '');
@@ -678,20 +894,20 @@ function pageResponse(env, boot, lang, pth, base) {
   for (const p of Object.keys(SEO_PAGES)) seoMap[SEO_PAGES[p].k] = { t: SEO_PAGES[p].title, d: SEO_PAGES[p].desc, u: seoUrl(p) };
   const SJ = JSON.stringify(seoMap).replace(/</g, '\\u003c');
   const LDJ = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mempool.my.id', url: SB + '/', description: SITE_DESC }).replace(/</g, '\\u003c');
-  let html = PAGE
-    .split('__LANG__').join(LJ)
-    .split('__SEO_MAP__').join(SJ)
-    .split('__SEO_LD__').join(LDJ)
-    .split('__SEO_TITLE__').join(escAttr(SP.title))
-    .split('__SEO_DESC__').join(escAttr(SP.desc))
-    .split('__SEO_URL__').join(escAttr(seoUrl(seoPath(pth || '/'))))
-    .split('__SEO_IMG__').join(escAttr(SB + '/asset/banner'))
-    .split('__HTML_LANG__').join(escAttr(String(LD.meta.code).toLowerCase()))
-    .split('__NONCE__').join(nonce)
-    .split('__BOOT__').join(JSON.stringify(boot || null).replace(/</g, '\\u003c'))
-    .split('__SITE_NAME__').join(escAttr(name))
-    .split('__SITEKEY__').join(key)
-    .split('__REPO_LINK__').join(repo ? '<a href="' + escAttr(repo) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' : '');
+  subs.__LANG__ = LJ;
+  subs.__SEO_MAP__ = SJ;
+  subs.__SEO_LD__ = LDJ;
+  subs.__SEO_TITLE__ = escAttr(SP.title);
+  subs.__SEO_DESC__ = escAttr(SP.desc);
+  subs.__SEO_URL__ = escAttr(seoUrl(seoPath(pth || '/')));
+  subs.__SEO_IMG__ = escAttr(SB + '/asset/banner');
+  subs.__HTML_LANG__ = escAttr(String(LD.meta.code).toLowerCase());
+  subs.__NONCE__ = nonce;
+  subs.__BOOT__ = JSON.stringify(boot || null).replace(/</g, '\\u003c');
+  subs.__SITE_NAME__ = escAttr(name);
+  subs.__SITEKEY__ = key;
+  subs.__REPO_LINK__ = repo ? '<a href="' + escAttr(repo) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' : '';
+  let html = PAGE_MIN.replace(SUB_RE, (m) => subs[m]);
   for (const K of ['Explorer Bitcoin: fee, mempool, block, mining dan Lightning.', 'Halaman ini membutuhkan JavaScript untuk menampilkan data live.']) {
     if (LD.strings && LD.strings[K]) html = html.split(K).join(escAttr(LD.strings[K]));
   }
@@ -702,6 +918,7 @@ function pageResponse(env, boot, lang, pth, base) {
     "img-src 'self' data:",
     "connect-src 'self' https://api.exchange.coinbase.com",
     'frame-src https://challenges.cloudflare.com',
+    "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",
     "frame-ancestors 'none'",
@@ -714,6 +931,8 @@ function pageResponse(env, boot, lang, pth, base) {
       'Content-Security-Policy': csp,
       'Strict-Transport-Security': 'max-age=31536000',
       'X-Frame-Options': 'DENY',
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
       ...SEC,
     },
   });
@@ -728,7 +947,7 @@ export default {
       return Response.redirect('https://' + cust + url.pathname + url.search, request.method === 'GET' || request.method === 'HEAD' ? 301 : 308);
     }
 
-    if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...SEC, Allow: 'GET, HEAD, POST' } });
 
     if (url.pathname === '/robots.txt') {
       return new Response('User-agent: *\nAllow: /\nDisallow: /api/\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });
@@ -739,6 +958,7 @@ export default {
 
     if (url.pathname.indexOf('/api/') === 0) {
       if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'method_not_allowed' }, 405);
+      if (apiLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) return json({ error: 'rate_limited' }, 429, RL_HEADERS);
       if (url.pathname.indexOf('/api/m/') === 0) return handleProxy(request, ctx, url);
       if (url.pathname === '/api/all') return handleAll(request, env, ctx, url);
       if (url.pathname === '/api/history') return handleHistory(request, env, ctx, url);
@@ -747,11 +967,13 @@ export default {
       return json({ error: 'not_found' }, 404);
     }
 
+    if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname.replace(/\/+$/, '') === '/kontak') return Response.redirect(url.origin + '/contact' + url.search, 301);
+
     if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(SEO_PAGES, seoPath(url.pathname))) {
       if (seoPath(url.pathname) !== url.pathname) return Response.redirect(url.origin + seoPath(url.pathname) + url.search, 301);
       const lg = pickLang(request, url);
       const res = pageResponse(env, await bootData(env), lg, url.pathname, seoBase(env, url));
-      if (url.searchParams.get('lang')) res.headers.append('Set-Cookie', 'lang=' + lg + '; Path=/; Max-Age=31536000; SameSite=Lax');
+      if (url.searchParams.get('lang')) res.headers.append('Set-Cookie', 'lang=' + lg + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
       return res;
     }
     return json({ error: 'not_found' }, 404);

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="__HTML_LANG__"><head><!-- bloklab-skin v1 --><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!DOCTYPE html><html lang="__HTML_LANG__"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>__SEO_TITLE__</title>
 <meta name="description" content="__SEO_DESC__"><link rel="canonical" href="__SEO_URL__">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mempool.my.id"><meta property="og:title" content="__SEO_TITLE__"><meta property="og:description" content="__SEO_DESC__"><meta property="og:url" content="__SEO_URL__">
@@ -7,9 +7,9 @@
 <meta name="site-name" content="__SITE_NAME__"><meta name="ts-sitekey" content="__SITEKEY__">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#299cdb"><meta name="theme-color" content="#192330" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="/asset/favicon"><link rel="apple-touch-icon" href="/asset/favicon">
 <script nonce="__NONCE__">try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')document.documentElement.dataset.theme=s}catch(e){}</script>
+<script nonce="__NONCE__">(()=>{const ed=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]');addEventListener('contextmenu',e=>{if(!ed(e.target))e.preventDefault()});addEventListener('keydown',e=>{const k=String(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,one=k.length===1;if(e.key==='F12'||(c&&one&&k==='u')||(c&&e.shiftKey&&one&&'ijck'.indexOf(k)>=0)||(e.metaKey&&e.altKey&&one&&'iujc'.indexOf(k)>=0)){e.preventDefault();e.stopPropagation()}},true);addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()})})();</script>
 <script nonce="__NONCE__">window.__L=__LANG__;window.__SEO=__SEO_MAP__;</script>
 <style>
-/* design: bloklab-skin v1 */
 :root{--bg:#f3f3f9;--bg2:#ffffff;--sb:#ffffff;--tx:#495057;--hd:#343a40;--mu:#878a99;--ln:#e9ebec;--th:#f3f6f9;--ac:#299cdb;--at:#1f87c0;--a2:#66b9ea;--am:#f7b84b;--ok:#0ab39c;--bad:#f06548;--chip:#dff0fa;--glow:rgba(41,156,219,.28);--gr:#299cdb;--sh:0 1px 2px rgba(56,65,74,.15);--mo:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16191c;--bg2:#212529;--sb:#212529;--tx:#ced4da;--hd:#e9ecef;--mu:#878a99;--ln:#2d3238;--th:#262b30;--ac:#299cdb;--at:#5cb8ea;--a2:#66b9ea;--chip:#1d3a4d;--glow:rgba(41,156,219,.3);--sh:none}}
 :root[data-theme=dark]{--bg:#16191c;--bg2:#212529;--sb:#212529;--tx:#ced4da;--hd:#e9ecef;--mu:#878a99;--ln:#2d3238;--th:#262b30;--ac:#299cdb;--at:#5cb8ea;--a2:#66b9ea;--chip:#1d3a4d;--glow:rgba(41,156,219,.3);--sh:none}
@@ -24,7 +24,6 @@ button{font-family:inherit}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--ac);color:#fff;padding:8px 14px;border-radius:4px;z-index:80}.skip:focus{left:8px}
 svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- header ungu (menu atas) ---------- */
 body{display:flex;flex-direction:column;min-height:100vh}
 header{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(165deg,#56b6ea,#299cdb 62%,#1b76a8);color:#fff;box-shadow:0 2px 10px -4px rgba(16,72,112,.5)}
 .bar{display:flex;align-items:center;gap:12px;min-height:66px;padding:0 24px}
@@ -60,12 +59,10 @@ nav .sub a.on{background:var(--chip);color:var(--ac)}
 #tk u{width:7px;height:7px;border-radius:50%;background:#7ff0d6;display:inline-block;animation:ping 2s ease-out infinite}#tk u.old{background:rgba(255,255,255,.55);animation:none}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(127,240,214,.7)}100%{box-shadow:0 0 0 8px transparent}}
 
-/* ---------- area konten ---------- */
 main{flex:1;padding:0}
 #app{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-content:start;padding:0 24px 30px;outline:0}
 .pg{animation:fi .4s ease both}.in{animation:fi .3s ease both}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
 
-/* ---------- kartu ---------- */
 .s{grid-column:1/-1;position:relative;display:flex;flex-direction:column;min-width:0;background:var(--bg2);border:1px solid var(--ln);border-radius:4px;box-shadow:var(--sh)}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;padding:15px 20px;border-bottom:1px solid var(--ln)}
 .sh h2{margin:0;font-size:15.5px;line-height:1.4;font-weight:600;color:var(--hd)}
@@ -77,7 +74,6 @@ main{flex:1;padding:0}
 .s:has(.blocks),.s:has(.bxrow),.s:has(.tiers){grid-column:1/-1}
 #app[data-p=block] .s,#app[data-p=tx] .s,#app[data-p=about] .s,#app[data-p=source] .s,#app[data-p=explorer] .s{grid-column:1/-1}}
 
-/* ---------- angka ---------- */
 .nums,.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 16px}
 .nums>div{display:flex;flex-direction:column-reverse;gap:4px;padding:2px 0 2px 16px;border-left:1px dashed var(--ln)}
 .nums>div:first-child{padding-left:0;border-left:0}
@@ -93,7 +89,6 @@ main{flex:1;padding:0}
 .tiers>div::after{content:"";position:absolute;right:30px;top:28px;width:20px;height:20px;background:var(--c,var(--ac));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E") center/contain no-repeat}
 .big{margin:22px 0 0;font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:600;color:var(--ac)}
 
-/* ---------- filter & mempool blocks ---------- */
 .seg{display:inline-flex;gap:4px;margin:0 0 20px}
 .seg button{font-size:12px;font-weight:500;text-transform:uppercase;background:var(--th);border:0;border-radius:3px;padding:5px 12px;color:var(--mu);cursor:pointer;transition:background .2s,color .2s}
 .seg button:hover{color:var(--hd)}.seg .on{background:var(--chip);color:var(--ac)}
@@ -124,7 +119,6 @@ main{flex:1;padding:0}
 .lr.tkr em{background:none;height:18px}.tkr i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--c);font-style:normal;font-size:10.5px;line-height:1;padding:9px 0 0 3px;color:var(--c)}
 .cmp{display:flex;height:10px;margin:0 0 9px;border-radius:99px;overflow:hidden;gap:2px}.cmp i{display:block;flex:var(--n) 1 0;background:var(--tc)}
 
-/* ---------- tabel & bar ---------- */
 .tw{overflow-x:auto}.tw+.tw,.hb+.tw{margin-top:22px}
 table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
 th{background:var(--th);color:var(--hd);font-weight:600;font-size:13.5px;text-align:left;padding:11px 16px;border-bottom:1px solid var(--ln)}
@@ -139,7 +133,6 @@ tr:hover td{background:color-mix(in srgb,var(--ac) 5%,transparent)}
 @keyframes grow{from{width:0}}
 .hb u,.prog u,.lr u{animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
 
-/* ---------- grafik ---------- */
 .ch{max-width:none}.cc{width:100%;height:auto;display:block;overflow:visible;color:var(--tx)}
 .ax line{stroke:currentColor;opacity:.16;stroke-dasharray:3 4}.ax text{fill:var(--mu);font-size:10px;font-family:inherit;stroke:none}
 .xh{stroke:currentColor;opacity:0}.dots{opacity:0}.cc.h .xh{opacity:.28}.cc.h .dots{opacity:1}
@@ -147,7 +140,6 @@ tr:hover td{background:color-mix(in srgb,var(--ac) 5%,transparent)}
 #tp{position:fixed;z-index:70;pointer-events:none;background:var(--bg2);border:1px solid var(--ln);border-radius:4px;padding:8px 12px;font-size:12px;line-height:1.55;color:var(--tx);box-shadow:0 8px 24px -8px rgba(15,18,22,.35);opacity:0;transition:opacity .15s}
 .dn{fill:none}
 
-/* ---------- formulir ---------- */
 label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);margin:0 0 8px}
 input,select,textarea{font:inherit;width:100%;background:var(--bg2);color:var(--hd);border:1px solid color-mix(in srgb,var(--mu) 45%,var(--ln));border-radius:4px;padding:9px 13px;outline:0;transition:border-color .2s,box-shadow .2s}
 textarea{resize:vertical}
@@ -163,14 +155,12 @@ select option{color:#111;background:#fff}
 .sk i{display:block;height:12px;border-radius:99px;margin:14px 0;background:linear-gradient(90deg,var(--th),var(--ln),var(--th));background-size:200% 100%;animation:shim 1.4s linear infinite}.sk i:first-child{margin-top:0}
 @keyframes shim{to{background-position:-200% 0}}
 
-/* ---------- footer, tombol ke atas ---------- */
 footer{margin-top:auto;padding:20px 24px calc(20px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
 .fw{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap}
 .fw .fl{display:flex;gap:20px}.fw a:hover{color:var(--ac)}
 #up{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:35;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:var(--bad);color:#fff;cursor:pointer;box-shadow:0 8px 18px -8px rgba(240,101,72,.7);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
 #up.vis{opacity:1;visibility:visible;transform:none}
 
-/* ---------- animasi muncul ---------- */
 .rv .s{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .rv .s.v{opacity:1;transform:none}
 svg.cc rect{rx:2px;transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -182,7 +172,6 @@ svg.cc rect{rx:2px;transform-box:fill-box;transform-origin:50% 100%;transition:t
 .rv .s.a1 .nums>div:nth-child(4),.rv .s.a1 .tiers>div:nth-child(4),.rv .s.a1 .bxc:nth-child(4),.rv .s.a1 .hb>div:nth-child(4),.rv .s.a1 .bk:nth-child(4){animation-delay:.24s}
 .rv .s.a1 .bxc:nth-child(n+5),.rv .s.a1 .hb>div:nth-child(n+5),.rv .s.a1 .bk:nth-child(n+5){animation-delay:.32s}
 
-/* ---------- logo pool, mining, detail block ---------- */
 .ml{display:inline-block;flex:none;border-radius:50%;object-fit:contain;vertical-align:middle}
 img.ml{background:#161a33;padding:3px}
 .mf{display:inline-flex;align-items:center;justify-content:center;background:var(--chip);color:var(--ac);font-weight:700}
@@ -209,7 +198,6 @@ img.ml{background:#161a33;padding:3px}
 .bxpg{display:flex;align-items:center;gap:16px;justify-content:center;margin:22px 0 0;font-size:13px}
 @media(max-width:620px){.bxio{grid-template-columns:1fr}.bxio i{display:none}}
 
-/* ---------- layar kecil ---------- */
 @media(max-width:860px){
 .bar{padding:0 12px;min-height:60px;gap:8px}
 .gs,#fs{display:none}
@@ -231,7 +219,6 @@ footer{padding-left:14px;padding-right:14px}
 #up{right:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* fee-patch v3 */
 :root{--hb:#fff3e2;--hl:#fde3bf;--ht:#7a4a0c;--hc:#a1672a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb:rgba(247,184,75,.12);--hl:rgba(247,184,75,.24);--ht:#f7d79b;--hc:#d9b27a}}
 :root[data-theme=dark]{--hb:rgba(247,184,75,.12);--hl:rgba(247,184,75,.24);--ht:#f7d79b;--hc:#d9b27a}
@@ -245,7 +232,6 @@ footer{padding-left:14px;padding-right:14px}
 .nums>div:nth-child(odd){padding-left:0;border-left:0}
 .nums>div:nth-child(even){padding-left:16px;border-left:1px dashed var(--ln)}}
 
-/* susunan halaman Fee (desktop) */
 @media(min-width:1100px){
 #app[data-p=fee] .s:nth-child(2){grid-column:1/-1}
 #app[data-p=fee] .s:nth-child(n+3):nth-child(-n+6){grid-column:span 6}
@@ -258,7 +244,6 @@ footer{padding-left:14px;padding-right:14px}
 .fgr{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:12px;color:var(--mu)}
 .fgr i{flex:1;height:8px;border-radius:99px}
 
-/* tile fee + pilihan mata uang */
 .tiers b small{display:inline;margin-left:3px;font-size:13px;font-weight:500;color:var(--mu)}
 .tiers .d{margin-bottom:14px}
 .fx{order:4;margin:auto 0 0;padding:12px 0 0;border-top:1px dashed var(--ln)}
@@ -275,7 +260,6 @@ select.cs{height:34px;margin-right:2px;padding:0 20px 0 8px;font-size:12px;backg
 .logo{width:176px;height:23px}
 .logo img{left:-13.8px;top:-22.3px;width:207px;height:69px}}
 
-/* kubus pending transaction */
 .blocks{position:relative;gap:14px;align-items:flex-start}
 .bk.pb{flex:1 0 128px;min-width:128px;max-width:240px}
 .pb .col{position:relative;display:block;height:auto;aspect-ratio:1/1;margin-bottom:0;border-radius:6px}
@@ -299,14 +283,12 @@ select.cs{height:34px;margin-right:2px;padding:0 20px 0 8px;font-size:12px;backg
 @keyframes pbGone{from{flex-grow:1;flex-basis:128px;min-width:128px;margin-right:0;opacity:1}to{flex-grow:0;flex-basis:0;min-width:0;margin-right:-14px;opacity:0}}
 @keyframes pbNew{from{flex-grow:0;flex-basis:0;min-width:0;margin-left:-14px;opacity:0}to{flex-grow:1;flex-basis:128px;min-width:128px;margin-left:0;opacity:1}}
 
-/* fee-ui-patch v6 */
 :root{--tH:#0ea860;--tM:#cf8e1d;--tL:#a98bf5;--tN:#7d6bd1;--fc:#e0457b;--hb:#fff1dd;--hl:#fbddb0;--ht:#8a4f0a;--hc:#a8692a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb:rgba(247,184,75,.12);--hl:rgba(247,184,75,.24);--ht:#f7d79b;--hc:#d9b27a}}
 :root[data-theme=dark]{--hb:rgba(247,184,75,.12);--hl:rgba(247,184,75,.24);--ht:#f7d79b;--hc:#d9b27a}
 .t0{--tc:var(--tN)}.t1{--tc:var(--tL)}.t2{--tc:var(--tM)}.t3{--tc:var(--tH)}
 .pb .t0{--tc:var(--tN)}
 
-/* tile Transaction fee */
 .tiers{gap:14px}
 .tiers>div.tl{container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;gap:0;padding:16px 18px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--ln));background:color-mix(in srgb,var(--c) 13%,var(--bg2))}
 .tiers>div.tl::before,.tiers>div.tl::after{display:none}
@@ -322,13 +304,11 @@ select.cs{height:34px;margin-right:2px;padding:0 20px 0 8px;font-size:12px;backg
 .tl .tf em.u{text-transform:uppercase}
 @media(max-width:600px){.tiers{grid-template-columns:minmax(0,1fr)}}
 
-/* kartu Unconfirmed Transaction Data mengisi tinggi kartu di sebelahnya */
 .s:has(.mpc) .sb{display:flex;flex-direction:column}
 .s:has(.mpc) .mpc{flex:1;display:flex;flex-direction:column}
 .s:has(.mpc) .mpc .ch{flex:1;display:flex;align-items:center}
 .s:has(.mpc) .mpc .ch .cc{width:100%}
 
-/* detail block (Pending Transaction) */
 .obg{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
 .kv .szd{flex:1;min-width:0;margin-left:18px;text-align:center}
 .szb{display:grid;place-items:center;height:22px;border-radius:4px;background:linear-gradient(90deg,#56b6ea,#1b76a8);color:#fff;font-size:12.5px;font-weight:600}
@@ -340,7 +320,6 @@ select.cs{height:34px;margin-right:2px;padding:0 20px 0 8px;font-size:12px;backg
 .fc .ar{fill:var(--fc);opacity:.95}
 .fc .dt{fill:#e8394d;stroke:#fff;stroke-width:1}
 
-/* v6: last block, caret, detail mining, tx card, mining layout */
 .ob{position:relative}
 .ob::before{content:"";position:absolute;left:var(--px,50%);top:6px;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--bg2);border-top:1px solid var(--ac);border-left:1px solid var(--ac);transform:rotate(45deg);opacity:0;z-index:2;transition:opacity .2s}
 .ob.o::before{opacity:1}
@@ -368,7 +347,6 @@ select.cs{height:34px;margin-right:2px;padding:0 20px 0 8px;font-size:12px;backg
 .obe>.kv{display:flex;flex-direction:column}.obe>.kv>div{flex:1;align-items:center}.obe>.kv>div:first-child{padding-top:0}}
 @media(min-width:900px){.bxkv{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}.bxkv>div:has(.wb){grid-column:1/-1}}
 
-/* kartu transaksi */
 .bxio{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}
 .ad{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
 .tb{display:inline-block;font-size:10.5px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:3px;background:var(--th);color:var(--mu);letter-spacing:.02em;white-space:nowrap}
@@ -382,7 +360,6 @@ select.cs{height:34px;margin-right:2px;padding:0 20px 0 8px;font-size:12px;backg
 .inf:hover::after,.inf:focus::after{content:attr(data-tip);position:absolute;z-index:60;bottom:calc(100% + 8px);right:-8px;width:230px;padding:8px 11px;border-radius:4px;background:var(--hd);color:var(--bg2);font:400 12px/1.5 inherit;font-style:normal;text-align:left;box-shadow:0 8px 20px -8px rgba(15,18,22,.45)}
 @media(max-width:620px){.ar2{justify-self:center;transform:rotate(90deg)}.bxtf{gap:8px}}
 
-/* mining: kartu seimbang */
 .dnw{display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap;width:100%}
 .dns{flex:none;width:min(100%,250px);height:auto}
 .dnl{list-style:none;margin:0;padding:0;flex:1 1 210px;min-width:200px;display:grid;gap:7px;font-size:13.5px}
@@ -400,7 +377,6 @@ select.cs{height:34px;margin-right:2px;padding:0 20px 0 8px;font-size:12px;backg
 .nums:has(>div:nth-child(3):last-child)>div:first-child{padding-left:0!important;border-left:0!important}
 .nums:has(>div:nth-child(3):last-child) b{font-size:15px}
 .nums:has(>div:nth-child(3):last-child) span{font-size:9.5px;letter-spacing:.02em}}
-/* patch:chart-v1 */
 .lg{display:flex;flex-wrap:wrap;gap:2px 6px;margin-left:-8px}
 .lgb{font:inherit;color:inherit;background:none;border:0;padding:3px 8px;border-radius:4px;display:inline-flex;align-items:center;cursor:default}
 .sb:has(svg.cc:not([data-n="1"])) .lgb{cursor:pointer}
@@ -414,8 +390,6 @@ svg.cc.o0 [data-k="0"],svg.cc.o1 [data-k="1"],svg.cc.o2 [data-k="2"],svg.cc.o3 [
 .pie .ll{fill:none;stroke-width:1.2}
 .pie text{fill:var(--tx);font-size:12.5px;font-family:inherit}
 .s:has(.pie){grid-column:1/-1}
-/* u99-patch-1 */
-/* u99-patch-2 */
 :root{--tM:#f28a1b;--tL:#fa7b7b;--tN:#dc3b45}
 .tl .tp,.tl .ts{text-shadow:0 1px 1px rgba(0,0,0,.28)}
 #app[data-p=fee] .bk.pb[aria-expanded=true] .col{box-shadow:inset 0 0 0 2px var(--tM)}
@@ -450,7 +424,6 @@ svg.cc.o0 [data-k="0"],svg.cc.o1 [data-k="1"],svg.cc.o2 [data-k="2"],svg.cc.o3 [
 #app[data-p=mining] .s:has(.prk){grid-column:span 6}
 #app[data-p=mining] .s:last-child{grid-column:span 6}
 #app[data-p=fee] .s:nth-child(n+10){grid-column:span 6}}
-/* u99-patch-3 */
 .txs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
 .txs .txl{font-size:12px;color:var(--mu)}
 .txs .obt.on{color:#fff;background:var(--ac);border-color:var(--ac)}
@@ -490,18 +463,15 @@ svg.cc.o0 [data-k="0"],svg.cc.o1 [data-k="1"],svg.cc.o2 [data-k="2"],svg.cc.o3 [
 .atm2{margin:6px 0 0;font-size:12px}
 @media(max-width:700px){.afl,.atb{grid-template-columns:1fr}.atx summary{grid-template-columns:1fr}}
 
-/* enkul-patch-7 */
 :root{--hdg:linear-gradient(165deg,#56b6ea,#299cdb 62%,#1b76a8);--tkb:rgba(8,52,88,.26);--kb:rgba(214,138,24,.2);--kh:rgba(214,138,24,.3);--ki:rgba(255,255,255,.55);--kl:rgba(214,138,24,.2)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hdg:linear-gradient(165deg,#2d3f52,#233140 62%,#192330);--tkb:rgba(0,0,0,.28);--kb:rgba(247,184,75,.2);--kh:rgba(247,184,75,.3);--ki:rgba(255,255,255,.07);--kl:rgba(247,184,75,.16)}}
 :root[data-theme=dark]{--hdg:linear-gradient(165deg,#2d3f52,#233140 62%,#192330);--tkb:rgba(0,0,0,.28);--kb:rgba(247,184,75,.2);--kh:rgba(247,184,75,.3);--ki:rgba(255,255,255,.07);--kl:rgba(247,184,75,.16)}
 header{background:var(--hdg)}
 .tk{background:var(--tkb)}
 
-/* tombol Detail / Tutup di collapsible = warna header */
 .obh .obx,.obh .obt{background:var(--hdg);color:#fff;border:1px solid transparent;text-shadow:0 1px 1px rgba(0,0,0,.22);font-weight:500}
 .obh .obx:hover,.obh .obt:hover{color:#fff;border-color:transparent;filter:brightness(1.12)}
 
-/* kontrol ukuran transaksi (header Transaction fee) */
 .txs{gap:6px}
 .txs .obt{min-width:46px;text-align:center;font-weight:600;color:var(--ht);background:var(--kb);border:1px solid transparent}
 .txs .obt:hover{color:var(--ht);background:var(--kh);border-color:transparent}
@@ -512,17 +482,14 @@ header{background:var(--hdg)}
 .txs .inf{margin-left:2px;color:var(--hc);border-color:var(--hc)}
 .txs .inf:hover::after,.txs .inf:focus::after{bottom:auto;top:calc(100% + 8px);right:-6px}
 
-/* teks "sat untuk ... vB" di atas label economy / next block */
 .tl .tnr{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-width:0}
 .tl .tnr .tn{min-width:0;font-size:min(60px,calc(62cqi / (var(--l) * .62)))}
 .tl .tq{flex:none;margin:0;padding:0 0 3px;border:0;text-align:right;font-size:11.5px;line-height:1.25;color:var(--hd)}
 .tl .tq b,.tl .tq small{display:block}
 .tl .tq small{font-size:10.5px;font-weight:400;color:var(--mu)}
 
-/* explorer / block / tx: tanpa efek fade supaya tidak terlihat pudar */
 #app[data-p=block] .s,#app[data-p=tx] .s,#app[data-p=explorer] .s{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
 
-/* kartu transaksi gaya mempool.space (+ improvisasi) */
 .xt{border:1px solid var(--ln);border-radius:8px;margin:0 0 14px;background:var(--bg2)}
 .xth{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--th);border-bottom:1px solid var(--ln);border-radius:7px 7px 0 0;font-size:13px}
 .xth .xa{flex:1}
@@ -556,12 +523,10 @@ a.xic:hover{filter:brightness(1.15)}
 .xb.btc{background:var(--ac);font-family:var(--mo)}
 @media(max-width:700px){.xio{grid-template-columns:minmax(0,1fr);padding:4px 14px 8px}.xmid{transform:rotate(90deg);margin:6px 0}.xth{padding:10px 14px}.xf{padding:10px 14px}}
 
-/* enkul-patch-8 */
 :root{--hds:#299cdb}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hds:#233140}}
 :root[data-theme=dark]{--hds:#233140}
 
-/* tanpa efek embos / gradasi pada tombol */
 .obh .obx,.obh .obt{background:var(--hds);text-shadow:none;box-shadow:none}
 .xmid{background:var(--hds);box-shadow:none}
 .ar2{background:var(--ac);box-shadow:none}
@@ -571,7 +536,6 @@ a.xic:hover{filter:brightness(1.15)}
 .bxc:hover:not([aria-expanded=true]){box-shadow:none}
 .mk .col{box-shadow:none}
 
-/* +N lainnya bisa diklik */
 .xmore{padding:0}
 .xmore summary,.atx .xmore summary{display:block;padding:8px 0;border:0!important;list-style:none;cursor:pointer;color:var(--at);font-size:12.5px;font-weight:500}
 .xmore summary::-webkit-details-marker{display:none}
@@ -581,7 +545,6 @@ a.xic:hover{filter:brightness(1.15)}
 .xmore ul{list-style:none;margin:0;padding:0}
 .xmore.mu{padding:8px 0;color:var(--mu)}
 
-/* tombol explorer lain */
 .xl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:22px 0 0}
 .xlb{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 10px;border:1px solid var(--ln);border-radius:4px;background:var(--th);color:var(--hd);font-size:13px;font-weight:500;line-height:1.25;text-align:center;transition:color .2s,border-color .2s}
 .xlb:hover{color:var(--ac);border-color:var(--ac)}
@@ -590,8 +553,6 @@ a.xic:hover{filter:brightness(1.15)}
 @media(max-width:900px){.xl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.xl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* enkul-patch-9 */
-/* alamat lengkap + ikon salin */
 .xa{display:block;min-width:0;word-break:break-all;overflow-wrap:anywhere;line-height:1.45}
 .xad{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
 .xad .xa{min-width:0}
@@ -605,28 +566,22 @@ a.xic:hover{filter:brightness(1.15)}
 .xb.xn{font-family:var(--mo)}
 .atf{display:block}
 
-/* dropdown konverter terbaca */
 select option:checked,select option:hover{background:#299cdb linear-gradient(#299cdb,#299cdb);color:#fff}
 #cf{min-width:84px}
 
-/* kartu Harga Bitcoin: 3 kurs tetap + kurs pilihan + konversi */
 @media(max-width:600px){.pxn .pxf2{display:none}}
 
-/* enkul-patch-11 */
 .fxr{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px minmax(0,1fr);align-items:end}
 .xsw{display:grid;place-items:center;width:40px;height:40px;margin:0 auto;padding:0;border:1px solid var(--ln);border-radius:4px;background:var(--th);color:var(--ac);cursor:pointer;transition:border-color .2s}
 .xsw:hover{border-color:var(--ac)}
 .xsw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:600px){.fxr{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)}.fxr>div:first-child{grid-column:1/-1}}
 
-/* enkul-patch-12 */
-/* dropdown Fiat ke fiat: highlight hover bawaan browser (terbaca) + ikut tema */
 #ff,#ft{color-scheme:light dark}
 :root[data-theme=light] #ff,:root[data-theme=light] #ft{color-scheme:light}
 :root[data-theme=dark] #ff,:root[data-theme=dark] #ft{color-scheme:dark}
 #ff option,#ft option,#ff option:checked,#ft option:checked,#ff option:hover,#ft option:hover{background:revert;color:revert}
 
-/* kalkulator kirim BTC */
 .row .seg{display:inline-flex;border:1px solid var(--ln);border-radius:4px;overflow:hidden}
 .row .seg label{position:relative;margin:0;padding:9px 16px;border-right:1px solid var(--ln);color:var(--mu);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s,color .2s}
 .row .seg label:last-child{border-right:0}
@@ -645,8 +600,6 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .kmh{margin:10px 0 0;color:var(--mu);font-size:12.5px;line-height:1.5}
 .dsc{margin:14px 0 0;padding:12px 16px 12px 30px;border-radius:6px;background:var(--th);color:var(--mu);font-size:12.5px;line-height:1.65}
 
-/* enkul-patch-13 */
-/* Explorer: form pencarian (class lama "sr" bentrok dengan .sr sembunyi) + Statistics */
 .xsf{display:flex;gap:12px;align-items:stretch}
 .xsi{position:relative;flex:1;min-width:0}
 .xsi svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;pointer-events:none}
@@ -666,8 +619,6 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .xsp i{display:block;height:100%;border-radius:99px;background:var(--ac)}
 @media(max-width:600px){.xsf{flex-wrap:wrap}.xsf .btn{width:100%}}
 
-/* enkul-patch-14 */
-/* chart candlestick di kartu Harga Bitcoin */
 .cdw{margin-top:22px;padding-top:18px;border-top:1px dashed var(--ln)}
 .cdh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px}
 .cdh>b{font-size:13px;color:var(--hd)}
@@ -686,26 +637,18 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .cdl{fill:var(--mu);font-size:11px}
 #cdv{stroke:var(--mu);stroke-width:1;stroke-dasharray:2 3}
 
-/* modal jokes konversi */
 .jkm{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(10,14,20,.55)}
 .jkb{width:100%;max-width:420px;padding:28px 24px 22px;border:1px solid var(--ln);border-radius:10px;background:var(--bg2);text-align:center}
 .jke{font-size:44px;line-height:1}
 .jkb h3{margin:14px 0 8px;font-size:18px;color:var(--hd)}
 .jkb p{margin:0 0 20px;color:var(--mu);font-size:14px;line-height:1.6}
 
-/* enkul-patch-15 */
-/* kalkulator: mode biaya di kanan Ukuran transaksi */
 .kc2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;margin-top:20px}
 @media(max-width:600px){.kc2{grid-template-columns:repeat(2,minmax(0,1fr))}.kmd{grid-column:1/-1}}
 
-
-/* enkul-patch-16 */
-/* kalkulator: tombol mode biaya sejajar dengan input */
 .kmd .seg{display:flex;width:max-content;max-width:100%;height:51px}
 .kmd .seg label{display:flex;align-items:center;padding:0 16px}
 
-/* enkul-patch-17 */
-/* kalkulator: label sebaris, kontrol sebaris, tinggi tombol = tinggi input (grid 2 baris) */
 .kc2{align-items:stretch;gap:0 20px}
 .kc2>div{display:contents}
 .kc2>div:nth-child(1)>*{grid-column:1}
@@ -720,24 +663,17 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .kmd>.seg{grid-row:4;width:100%}
 .kmd .seg label{flex:1;justify-content:center}}
 
-/* enkul-patch-18 */
-/* .seg lama punya margin-bottom:20px dan gap:4px yang memendekkan tombol mode biaya */
 .kmd .seg{margin:0;gap:0}
 
-/* enkul-patch-19 */
-/* kartu Difficulty adjustment / Next halving: 4 kolom rata, nilai satu baris, ukuran font menyesuaikan lebar kartu (ID & EN) */
 .s:has(.cd) .nums{container-type:inline-size;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
 .s:has(.cd) .nums>div{min-width:0}
 .s:has(.cd) .nums b{white-space:nowrap;font-size:clamp(12px,2.9cqi,24px)}
 .s:has(.cd) .nums span{overflow-wrap:anywhere}
 @media(max-width:600px){.s:has(.cd) .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.s:has(.cd) .nums b{font-size:clamp(14px,6cqi,22px)}}
-/* countdown */
 .cd>div{background:#D4FCFC;border-color:rgba(0,150,150,.25)}
 .cd b{color:#0b3b3b}
 .cd span{color:#2f6b6b}
 
-/* enkul-patch-20 */
-/* Explorer v2: navigasi kembali, header hasil, tile ringkasan, chips, loading/error */
 .xnv{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .xbk{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 14px;border:1px solid var(--ln);border-radius:6px;background:var(--bg2);color:var(--hd);font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;transition:border-color .2s,color .2s}
 .xbk svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -770,31 +706,22 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 @media(prefers-reduced-motion:reduce){.xspn{animation:none}}
 .xer{margin:22px 0 0;padding:14px 16px;border:1px solid var(--ln);border-left:3px solid var(--bad);border-radius:6px;background:var(--bg2);color:var(--hd);font-size:13.5px;line-height:1.6}
 
-/* enkul-patch-21 */
-/* logo header: tampil utuh sesuai rasio 500x70 */
 .logo{overflow:visible;width:auto;height:34px;aspect-ratio:500/70}
 .logo img{position:static;display:block;width:100%;height:100%;max-width:none;object-fit:contain}
 @media(max-width:480px){.logo{width:auto;height:26px}.logo img{width:100%;height:100%}}
 
-/* enkul: explorer-colors */
-/* alamat yang dicari: sedikit tebal */
 .xhd .xq{font-weight:600}
 .xr.me .xa{font-weight:600}
-/* tombol "Coba:" */
 .xcp{background:#EBEFF0;border-color:#d9dfe1;color:#25343a}
 .xcp:hover{background:#EBEFF0;border-color:var(--ac);color:var(--ac)}
-/* tombol kembali: DFF3F7, hover tosca seperti countdown */
 .xbk{background:#DFF3F7;border-color:#c5e4ea;color:#12343b}
 .xbk:hover,.xbk:focus-visible{background:#D4FCFC;border-color:var(--ac);color:var(--ac)}
 .xbk code{background:rgba(0,0,0,.06);color:#3d5560}
 
-/* enkul: about-sources-footer */
-/* footer: link di kiri, copyright di tengah, kanan dikosongkan untuk tombol back-to-top */
 .fw{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px}
 .fw .fl{grid-column:1;grid-row:1;justify-self:start}
 .fw .cp{grid-column:2;grid-row:1;text-align:center}
 @media(max-width:700px){.fw{grid-template-columns:1fr;justify-items:center;text-align:center}.fw .fl{grid-column:1;grid-row:1;justify-self:center}.fw .cp{grid-column:1;grid-row:2}}
-/* halaman About */
 .abi{margin:0 0 12px;color:var(--hd);font-size:15px;line-height:1.75}
 .abi:last-child{margin-bottom:0}
 .abg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -803,11 +730,37 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .abc p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.65}
 .abl{margin:0;padding-left:20px;color:var(--mu);font-size:14px;line-height:1.85}
 .abl li+li{margin-top:4px}
+#app[data-p=about] .s,#app[data-p=source] .s{grid-column:1/-1}
+.abr{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.xpv{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:10px 14px;border:1px solid var(--ln);border-left:3px solid var(--ok);border-radius:4px;background:var(--th);color:var(--tx);font-size:12.5px;line-height:1.65}
+.xpv svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--ok);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tgx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.tgt{color:var(--mu);font-size:12.5px}
+.tgb{display:inline-block;max-width:200px;margin-left:6px;padding:1px 10px;border-radius:99px;background:var(--chip);color:var(--at);font-size:11.5px;font-weight:600;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.tgx .tgb{margin-left:0}
+.tgf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+.tgf input{flex:1;min-width:180px;max-width:320px;width:auto}
+.tgh{width:100%;margin:0;color:var(--mu);font-size:12px}
+.tgls{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--ln)}
+.tgh2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;color:var(--hd);font-size:13px}
+.tgc{display:flex;flex-wrap:wrap;gap:8px}
+.tgi2{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:99px;overflow:hidden}
+.tgi2 .xcp{border:0;border-radius:0}
+.tgi2 code{font-family:var(--mo);font-size:11.5px;color:var(--mu)}
+.tgx2{padding:4px 11px;border:0;background:none;color:var(--mu);font-size:15px;line-height:1;cursor:pointer}
+.tgx2:hover{color:var(--bad)}
+#ck{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:300;display:flex;justify-content:center;pointer-events:none}
+.ckb{width:100%;max-width:640px;padding:18px 20px;border:1px solid var(--ln);border-radius:8px;background:var(--bg2);box-shadow:0 12px 36px -12px rgba(16,24,40,.4);color:var(--tx);pointer-events:auto}
+.ckb h2{margin:0 0 6px;color:var(--hd);font-size:15px}
+.ckb p{margin:0 0 14px;color:var(--mu);font-size:13px;line-height:1.65}
+.ckf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ckc{display:flex;align-items:center;gap:8px;color:var(--hd);font-size:13px;cursor:pointer}
+.ckc input{width:16px;height:16px;margin:0;padding:0;accent-color:var(--ac)}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
-<header><div class="bar"><a class="logo" href="/" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="/fee" data-r="fee">Fee</a><a href="/mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="/stats/onchain" data-r="stats-non">On-chain</a><a href="/stats/lightning" data-r="stats-ln">Lightning</a></div></div><a href="/explorer" data-r="explorer">Explorer</a><a href="/converter" data-r="konverter">Konverter</a><a href="#kontak" data-r="kontak">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
+<header><div class="bar"><a class="logo" href="/" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="/fee" data-r="fee">Fee</a><a href="/mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="/stats/onchain" data-r="stats-non">On-chain</a><a href="/stats/lightning" data-r="stats-ln">Lightning</a></div></div><a href="/explorer" data-r="explorer">Explorer</a><a href="/converter" data-r="konverter">Konverter</a><a href="/contact" data-r="contact">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
 <main><div class="w" id="app" tabindex="-1"><noscript><p class="na" style="padding:40px 0">Halaman ini membutuhkan JavaScript untuk menampilkan data live.</p></noscript></div></main>
-<footer><div class="fw"><span class="cp">© <span id="yr"></span> __SITE_NAME__</span><span class="fl"><a href="#about">About</a><a href="#source">Sumber data</a></span></div></footer>
+<footer><div class="fw"><span class="cp">© <span id="yr"></span> __SITE_NAME__</span><span class="fl"><a href="/about">About</a><a href="/source">Sumber data</a></span></div></footer>
 <button id="up" type="button" aria-label="Kembali ke atas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div id="tp"></div>
 <script id="boot" type="application/json">__BOOT__</script>
@@ -865,7 +818,7 @@ const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join(''
 const hb=(r,u='')=>{if(!r||!r.length)return NA;const m=Math.max(...r.map(x=>x[1]))||1;return `<div class="hb">${r.map(([n,v,sg])=>`<div><span class="pc">${sg!=null?mlogo(sg,n):''}${esc(n)}</span><em><u style="--w:${(v/m*100).toFixed(1)}%"></u></em><b>${f(v)}${u}</b></div>`).join('')}</div>`};
 const head=t=>`<h1 class="sr">${t}</h1>`;
 const tl=id=>`<a class="mono lk" href="#tx/${esc(id)}">${esc(sh(id))}</a>`;
-const al=a=>`<a class="mono lk" href="#explorer" data-s="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>`;
+const al=a=>`<a class="mono lk" href="#explorer" data-s="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>${tgBadge(a)}`;
 
 let gid=0;
 const nf=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e4?(v/1e3).toFixed(0)+'k':Math.abs(v)<10?(+v.toFixed(2))+'':Math.round(v)+'';
@@ -1027,7 +980,7 @@ const bdg=(ty,asm)=>{const m=msig(asm);return (STY[ty]?`<span class="tb">${STY[t
 const txCard=(x,full,me)=>{const vi=x.vin||[],vo=x.vout||[],vb=Math.ceil((x.weight||0)/4)||x.size||0,cb=!!(vi[0]&&vi[0].is_coinbase),lim=10,tot=vo.reduce((s,v)=>s+(v.value||0),0),st=x.status||{},os=Array.isArray(x.__os)?x.__os:null,
 tip=x.__tip||((Array.isArray(L('bl'))&&L('bl')[0])||{}).height,q=FE();
 const am=v=>{const s=bt(v),m=/^(0\.0*)(\d+)$/.exec(s);return (m?'<span class="z">'+m[1]+'</span>'+m[2]:s)+'<small>BTC</small>'};
-const ad=a=>{a=String(a);return '<span class="xad"><a class="xa" href="#explorer" data-x="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+'</span>'};
+const ad=a=>{a=String(a);return '<span class="xad"><a class="xa" href="#explorer" data-x="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+tgBadge(a)+'</span>'};
 const ic=(c,t,id)=>{const sv='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';return id?'<a class="xic '+c+'" href="#tx/'+esc(id)+'" title="'+t+'">'+sv+'</a>':'<span class="xic '+c+'" title="'+t+'">'+sv+'</span>'};
 const mk=(arr,fn,nm)=>arr.slice(0,lim).map(fn).join('')+(arr.length>lim?'<li class="xmore"><details><summary>+'+f(arr.length-lim)+' '+nm+' lainnya</summary><ul>'+arr.slice(lim,500).map((v,j)=>fn(v,j+lim)).join('')+'</ul>'+(arr.length>500?'<p class="mu" style="margin:0;padding:6px 0">…dan '+f(arr.length-500)+' lagi tidak ditampilkan</p>':'')+'</details></li>':'');
 const inl=mk(vi,v=>{const p=v.prevout,c=cb||v.is_coinbase,hit=me&&p&&p.scriptpubkey_address===me;
@@ -1057,7 +1010,7 @@ const HIST=[],HVT={t:null,at:0};let XQ='';
 function currentView(){return {h:HH()||'#fee',x:cur==='explorer'?XQ:''}}
 function pushHistory(){const v=currentView(),t=HIST[HIST.length-1];if(v.h==='#explorer'&&!v.x)return;if(t&&t.h===v.h&&t.x===v.x)return;HIST.push(Object.assign({o:org},v));if(HIST.length>60)HIST.shift()}
 function trimHistoryTo(q){const k=String(q||'').toLowerCase();for(let i=HIST.length-1;i>=0;i--)if(HIST[i].h==='#explorer'&&String(HIST[i].x).toLowerCase()===k){HIST.length=i;return}}
-function viewLabel(e){const k=String(e.h||'').slice(1).split('/')[0]||'fee';if(k==='explorer')return e.x?'Hasil pencarian':'Explorer';return ({fee:'Fee',mining:'Mining',block:'Block',tx:'Transaksi','stats-non':'Stats','stats-ln':'Stats',konverter:'Konverter',kontak:'Kontak',about:'About',source:'Sumber data'})[k]||'halaman sebelumnya'}
+function viewLabel(e){const k=String(e.h||'').slice(1).split('/')[0]||'fee';if(k==='explorer')return e.x?'Hasil pencarian':'Explorer';return ({fee:'Fee',mining:'Mining',block:'Block',tx:'Transaksi','stats-non':'Stats','stats-ln':'Stats',konverter:'Konverter',contact:'Kontak',about:'About',source:'Sumber data'})[k]||'halaman sebelumnya'}
 function backButtonHtml(){const e=HIST[HIST.length-1];return e?`<button type="button" class="obt bkb" data-nback>← Kembali ke ${esc(viewLabel(e))}</button>`:''}
 function navigateBack(){const c=currentView();let e=HIST.pop();while(e&&e.h===c.h&&e.x===c.x)e=HIST.pop();if(!e)return;if(e.h==='#explorer'&&e.x){pend=e.x;pendO=e.o||e.x}if(HH()===e.h||(!HH()&&e.h==='#fee'))route();else location.replace(e.h)}
 function fitFeeChart(){const w=document.querySelector('#obi .fcw[data-fr]');if(!w)return;
@@ -1127,7 +1080,7 @@ return (h?'<div class="tf">'+h+'</div>':'')}
 function copyText(text,btn){const done=()=>{if(btn.classList.contains('cpi')){btn.classList.add('ok');clearTimeout(btn._t);btn._t=setTimeout(()=>btn.classList.remove('ok'),1400);return}if(!btn.dataset.l)btn.dataset.l=btn.textContent;btn.textContent='Tersalin';btn.classList.add('ok');clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=btn.dataset.l;btn.classList.remove('ok')},1400)};
 const fallback=()=>{const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,fallback);else fallback()}
-function alFull(a){return '<span class="adr"><a class="mono lk" href="#explorer" data-s="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+'</span>'}
+function alFull(a){return '<span class="adr"><a class="mono lk" href="#explorer" data-s="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+tgBadge(a)+'</span>'}
 function addressFlowData(q,txs){const inb=new Map(),out=new Map(),add=(m,a,v)=>{const e=m.get(a)||{v:0,n:0};e.v+=v;e.n+=1;m.set(a,e)};
 txs.forEach(y=>{const ins=y.vin.filter(v=>v.prevout&&v.prevout.scriptpubkey_address),outs=y.vout.filter(v=>v.scriptpubkey_address),
 got=outs.filter(v=>v.scriptpubkey_address===q).reduce((s,v)=>s+v.value,0),mine=ins.some(v=>v.prevout.scriptpubkey_address===q);
@@ -1149,7 +1102,7 @@ const poolCell=b=>{const p=poolOf(b);return `<span class="pc">${mlogo(p.slug,p.n
 const bt=v=>(v/1e8).toFixed(8);
 const dtm=t=>new Date(t*1e3).toLocaleString(LOC);
 const kvr=(k,v)=>v!=null&&v!==''?`<div><dt>${k}</dt><dd>${v}</dd></div>`:'';
-const adl=a=>`<a class="mono lk" href="#explorer" data-x="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>`;
+const adl=a=>`<a class="mono lk" href="#explorer" data-x="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>${tgBadge(a)}`;
 const cube=(b,i)=>{const e=b.extras||{},p=poolOf(b),fr=Array.isArray(e.feeRange)&&e.feeRange.length>1?e.feeRange:null,fl=Math.max(8,Math.min(100,Math.round((b.weight||b.size*4)/4e4)));
 return `<a class="bxc" href="#block/${esc(b.id)}" data-mb="${esc(b.id)}" aria-expanded="false" style="--i:${Math.min(i,14)};--f:${fl}%" aria-label="Block ${b.height}"><b class="bxh">${f(b.height)}</b><span class="bxm">~${f2(e.medianFee,0)} <small>sat/vB</small></span><span class="bxr">${fr?f2(fr[0],0)+' – '+f2(fr[fr.length-1],0):''}</span><span class="bxl">${mlogo(p.slug,p.name,38)}</span><span class="bxp">${esc(p.name||'-')}</span><span class="bxt">${f(b.tx_count)} tx · ${ago(b.timestamp)}</span></a>`};
 const BPS=25;
@@ -1271,7 +1224,7 @@ S('Network statistics',x?nums([['Nodes',f(x.node_count)],['Tor nodes',f(x.tor_no
 S('Channels statistics',x?nums([['Channels',f(x.channel_count)],['Avg capacity',(x.avg_capacity/1e8).toFixed(3)+' BTC'],['Median capacity',(x.med_capacity/1e8).toFixed(3)+' BTC'],['Median base fee',(x.med_base_fee_mtokens/1000).toFixed(0)+' sat']]):'','',['ll'])},
 
 explorer:()=>head('Explorer','Cari address, TXID, block hash, atau block height di Bitcoin mainnet (live).')+
-`<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="xsf" id="xf" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-label="Address, TXID, block hash, atau block height" placeholder="Cari address, TXID, block hash, atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="btn">Cari</button></form><p class="xsh">Contoh: <code>bc1q…</code> (address), 64 karakter hex (TXID atau block hash), atau <code>912340</code> (block height).</p>${xchips()}<div id="rs" aria-live="polite"></div></div></section>`+
+`<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="xsf" id="xf" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-label="Address, TXID, block hash, atau block height" placeholder="Cari address, TXID, block hash, atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="btn">Cari</button></form><p class="xsh">Contoh: <code>bc1q…</code> (address), 64 karakter hex (TXID atau block hash), atau <code>912340</code> (block height).</p>${xchips()}<p class="xpv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>${esc(SITE)} sama sekali tidak menyimpan alamat (address) maupun transaction hash ke database. Pencarian hanya diteruskan ke penyedia data publik untuk menampilkan hasil.</span></p><div id="tgl"></div><div id="rs" aria-live="polite"></div></div></section>`+
 S('Statistics',xstats(),xcap(),['bl']),
 
 konverter:()=>{const d=L('rates'),r=d&&d.rates;
@@ -1284,22 +1237,30 @@ S('Harga Bitcoin',px.length?nums(px)+cdHtml():'',kap,['rates'])+
 S('BTC ke satuan',`<div class="row">${['BTC','Milli (mBTC)','Bits (µBTC)','Sats','mSat (Lightning)','Nilai ('+CUR.toUpperCase()+')'].map((n,i)=>`<div><label for="u${i}">${n}</label><input id="u${i}" data-cv="${i}" inputmode="decimal" value="${i===0?'1':''}"></div>`).join('')}</div>`,'',['rates'])+
 S('Fiat ke fiat',r?`<div class="row fxr"><div><label for="fa">Jumlah</label><input id="fa" data-fx value="1" inputmode="decimal"></div><div><label for="ff">Dari</label><select id="ff" data-fx>${opt('usd')}</select></div><div><button type="button" class="xsw" data-swap aria-label="Tukar mata uang" title="Tukar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button></div><div><label for="ft">Ke</label><select id="ft" data-fx>${opt('idr')}</select></div></div><p class="big" id="fr"></p>`:'',kap.replace('diperbarui','snapshot'),['rates'])+S('Kalkulator kirim BTC',`<div class="row"><div><label for="k0">Jumlah (BTC)</label><input id="k0" data-kc="0" inputmode="decimal" value="${fl(0.01,8)}"></div><div><label for="k1">Nilai (${CUR.toUpperCase()})</label><input id="k1" data-kc="1" inputmode="decimal"></div></div><div class="row kc2"><div><label for="kr">Ongkos (sat/vB)</label><input id="kr" data-kc="2" inputmode="decimal" value="${FE()&&FE().halfHourFee>0?fl(FE().halfHourFee,2):'10'}"></div><div><label for="ks">Ukuran transaksi (vB)</label><input id="ks" data-kc="3" inputmode="decimal" value="${TXS||250}"></div><div class="kmd"><label>Biaya jaringan</label><div class="seg" role="radiogroup" aria-label="Biaya jaringan"><label><input type="radio" name="km" value="in" data-kc="m" checked>Include fee</label><label><input type="radio" name="km" value="ex" data-kc="m">Exclude fee</label></div></div></div><div class="kout" id="kout"></div><p class="kmh" id="kmh"></p><ul class="dsc"><li>Harga bisa berubah sewaktu-waktu.</li><li>Harga estimasi sesuai snapshot terakhir${d?' ('+hm(d.updatedAt)+')':''}.</li><li>Kalkulator hanya estimasi, tidak termasuk biaya atau potongan yang dipungut penerima.</li></ul>`,'',['rates'])},
 
-kontak:()=>head('Kontak','Kirim pesan kepada kami.')+`<section class="s"><div class="sh"><h2>Formulir</h2></div><div class="sb"><form id="cf" style="max-width:520px"><div class="row"><div><label for="cn">Nama</label><input id="cn" name="name" maxlength="100" autocomplete="name" required></div><div><label for="ce">Email</label><input id="ce" name="email" type="email" maxlength="200" autocomplete="email" required></div></div><div style="margin:20px 0"><label for="cm">Pesan</label><textarea id="cm" name="message" rows="5" maxlength="2000" required></textarea></div><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div id="tsb"></div><button class="btn">Kirim pesan</button><p id="cs" role="status"></p></form></div></section>`,
+contact:()=>head('Kontak','Kirim pesan kepada kami.')+`<section class="s"><div class="sh"><h2>Formulir</h2></div><div class="sb"><form id="cf" style="max-width:520px"><div class="row"><div><label for="cn">Nama</label><input id="cn" name="name" maxlength="100" autocomplete="name" required></div><div><label for="ce">Email</label><input id="ce" name="email" type="email" maxlength="200" autocomplete="email" required></div></div><div style="margin:20px 0"><label for="cm">Pesan</label><textarea id="cm" name="message" rows="5" maxlength="2000" required></textarea></div><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div id="tsb"></div><button class="btn">Kirim pesan</button><p id="cs" role="status"></p></form></div></section>`,
 
-about:()=>head('About')+S('Tentang '+esc(SITE),`<p class="abi">${esc(SITE)} adalah platform explorer dan analitik Bitcoin yang menampilkan estimasi fee mempool secara real-time, statistik mining, data on-chain, statistik Lightning Network, penelusuran blockchain, konversi satuan BTC, kurs fiat, dan kalkulator transaksi Bitcoin.</p><p class="abi">Tujuannya sederhana: membuat data jaringan Bitcoin mudah dibaca, cepat dimuat, dan nyaman dipakai di ponsel, dalam bahasa Indonesia maupun Inggris.</p>`)+
-S('Fitur utama',`<div class="abg">${[['Fee dan mempool','Estimasi fee per tingkat prioritas, antrean transaksi, dan kondisi mempool yang diperbarui otomatis.'],['Mining','Block terbaru, pool pemenang, reward, hashrate, dan difficulty.'],['Statistik on-chain','Transaksi harian, ukuran dan weight block, serta metrik jaringan lainnya.'],['Lightning Network','Capacity, node, channel, ISP, dan sebaran per negara.'],['Explorer','Cari address, TXID, block hash, atau block height lengkap dengan saldo, konfirmasi, dan rincian input dan output.'],['Konverter dan kalkulator','Satuan BTC hingga mSat, kurs ke 25+ mata uang, kurs fiat ke fiat, dan kalkulator ongkos kirim BTC.']].map(a=>`<div class="abc"><b>${a[0]}</b><p>${a[1]}</p></div>`).join('')}</div>`)+
-S('Catatan penting',`<ul class="abl"><li>Data berasal dari API publik pihak ketiga dan disimpan sementara (cache) agar situs tetap cepat. Lihat <a class="lk" href="#source">Sumber data</a> untuk rinciannya.</li><li>Angka bersifat informatif dan bisa terlambat beberapa detik hingga menit. Ini bukan nasihat keuangan atau investasi.</li><li>Estimasi fee dan hasil kalkulator tidak menjamin sebuah transaksi terkonfirmasi pada waktu tertentu.</li><li>Kurs fiat dihitung dari harga BTC di beberapa sumber, bukan kurs resmi bank.</li></ul>`)+
-S('Kontak dan masukan',`<p class="abi">Punya saran atau menemukan data yang keliru? Silakan kirim pesan kepada kami.</p><p style="margin:0"><a class="obt" href="#kontak">Kirim pesan</a></p>`),
-source:()=>{const xl=d=>'<a class="lk" href="https://'+d+'" target="_blank" rel="noopener noreferrer">'+d+'</a>',mu=t=>'<span class="mu">'+t+'</span>',mp=xl('mempool.space'),alt=xl('mempool.emzy.de')+', '+xl('mempool.bitmixlist.org');
-return head('Sumber data')+S('Sumber data dan cadangannya',tbl(['Data','Sumber utama','Alternatif / cadangan'],[
-['Block, mempool, mining, Lightning, dan Explorer',mp,alt+' '+mu('(dipanggil bersamaan, hasil valid tercepat dipakai)')],
+about:()=>{const card=a=>`<div class="abc"><b>${a[0]}</b><p>${a[1]}</p></div>`,grid=l=>`<div class="abg">${l.map(card).join('')}</div>`,li=l=>`<ul class="abl">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+return head('About')+
+S('Tentang '+esc(SITE),`<p class="abi">${esc(SITE)} adalah platform eksplorasi dan analitik jaringan Bitcoin yang menyajikan data mempool, biaya transaksi, aktivitas mining, metrik on-chain, dan statistik Lightning Network dalam satu antarmuka yang ringkas dan responsif.</p><p class="abi">Platform ini dirancang bagi pengguna, pengembang, dan pelaku usaha yang membutuhkan data jaringan yang akurat dan mudah diakses, tersedia dalam bahasa Indonesia dan Inggris serta dioptimalkan untuk perangkat seluler.</p>`)+
+S('Cakupan layanan',grid([['Fee dan mempool','Estimasi biaya per tingkat prioritas, kepadatan antrean, dan komposisi mempool yang diperbarui secara berkala.'],['Mining','Block terbaru, distribusi pool, reward, hashrate, dan penyesuaian difficulty beserta tren historisnya.'],['Statistik on-chain','Volume transaksi harian, ukuran dan weight block, serta indikator kesehatan jaringan.'],['Lightning Network','Capacity, jumlah node dan channel, distribusi ISP, serta sebaran node per negara.'],['Explorer','Penelusuran address, TXID, block hash, dan block height lengkap dengan saldo, status konfirmasi, serta rincian input dan output.'],['Konverter dan kalkulator','Konversi satuan BTC hingga mSat, kurs terhadap lebih dari 25 mata uang fiat, dan kalkulator biaya pengiriman.']]))+
+S('Prinsip kami',grid([['Akurasi dan transparansi','Setiap data bersumber dari penyedia publik yang terdokumentasi dan dapat ditelusuri melalui halaman Sumber data.'],['Performa dan keandalan','Arsitektur multi-sumber dengan failover otomatis dan caching di jaringan edge menjaga situs tetap cepat dan tersedia.'],['Privasi sejak awal','Tanpa akun dan tanpa pendaftaran. Pencarian address maupun transaction hash tidak disimpan ke database.']]))+
+S('Privasi dan penyimpanan data',li(['Pencarian address dan transaction hash tidak disimpan ke database. Permintaan hanya diteruskan ke penyedia data publik untuk menampilkan hasil.','Tag wallet, tema, bahasa, mata uang, dan cache data disimpan hanya di browser Anda dan dapat dihapus kapan saja melalui pengaturan browser.','Isi formulir kontak hanya digunakan untuk menindaklanjuti pesan Anda, dan formulir dilindungi Cloudflare Turnstile untuk mencegah spam.']))+
+S('Batasan dan penafian',li(['Seluruh data disajikan untuk tujuan informasi dan dapat tertunda beberapa detik hingga menit dari kondisi jaringan yang sebenarnya.','Konten di situs ini bukan merupakan nasihat keuangan, investasi, pajak, maupun hukum.','Estimasi fee dan hasil kalkulator bersifat perkiraan dan tidak menjamin waktu konfirmasi sebuah transaksi.','Kurs fiat diturunkan dari harga BTC pada beberapa sumber dan bukan merupakan kurs resmi bank maupun penyedia jasa keuangan.']))+
+S('Hubungi kami',`<p class="abi">Untuk pertanyaan, masukan, koreksi data, maupun peluang kerja sama, silakan hubungi kami melalui formulir kontak.</p><p class="abr"><a class="obt" href="/contact">Kirim pesan</a><a class="obt" href="/source">Lihat sumber data</a></p>`)},
+
+source:()=>{const xl=d=>'<a class="lk" href="https://'+d+'" target="_blank" rel="noopener noreferrer">'+d+'</a>',mu=t=>'<span class="mu">'+t+'</span>',mp=xl('mempool.space'),alt=xl('mempool.emzy.de')+', '+xl('mempool.bitmixlist.org'),card=a=>`<div class="abc"><b>${a[0]}</b><p>${a[1]}</p></div>`;
+return head('Sumber data')+
+S('Sumber data dan keandalan',`<p class="abi">${esc(SITE)} menggabungkan beberapa penyedia data publik terkemuka dengan mekanisme failover otomatis untuk menjaga ketersediaan dan akurasi informasi. Setiap kategori data memiliki sumber utama dan cadangan yang diprioritaskan secara berurutan.</p><div class="abg">${[['Redundansi multi-sumber','Permintaan dikirim ke beberapa node secara paralel dan respons valid tercepat yang digunakan.'],['Validasi respons','Setiap respons divalidasi sebelum ditampilkan. Sumber yang gagal atau lambat dilewati secara otomatis.'],['Caching terkontrol','Data disimpan sementara di jaringan edge dengan masa berlaku yang disesuaikan per jenis data agar tetap segar dan responsif.']].map(card).join('')}</div>`)+
+S('Matriks sumber data',tbl(['Data','Sumber utama','Alternatif / cadangan'],[
+['Block, mempool, mining, Lightning, dan Explorer',mp,alt+' '+mu('(dikueri paralel, respons valid tercepat digunakan)')],
 ['Estimasi fee',mp,xl('blockstream.info')],
 ['Harga BTC (USD) di halaman Fee',mp,xl('coingecko.com')],
 ['Kurs BTC ke mata uang lain',xl('coinbase.com'),xl('coingecko.com')+', '+xl('indodax.com')+' '+mu('(khusus IDR)')+', '+mp],
 ['Mata uang yang belum tersedia langsung','Harga USD × kurs dari '+xl('open.er-api.com'),'<a class="lk" href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener noreferrer">currency-api (fawazahmed0)</a>'],
-['Candlestick BTC/USD',xl('exchange.coinbase.com')+' '+mu('(diambil langsung oleh browser)'),'Tidak ada. Chart disembunyikan jika gagal.'],
-['Logo mining pool',mp,alt+' '+mu('(logo disimpan di database setelah pertama kali diambil)')]]),'Jika sumber utama gagal atau terlambat, situs memakai alternatif sesuai urutan di kolom kanan.')+
-S('Layanan pendukung',tbl(['Layanan','Fungsi'],[['Cloudflare Workers dan D1','Hosting situs dan database cache'],['Cloudflare Turnstile','Perlindungan anti-spam pada formulir Kontak']]),'Setiap sumber adalah layanan pihak ketiga; ketersediaan dan akurasi data mengikuti masing-masing penyedia.')}};
+['Candlestick BTC/USD',xl('exchange.coinbase.com')+' '+mu('(diambil langsung oleh browser)'),'Tidak ada. Grafik disembunyikan jika sumber tidak tersedia.'],
+['Logo mining pool',mp,alt+' '+mu('(logo disimpan di database setelah pengambilan pertama)')]]),'Jika sumber utama gagal atau lambat, sistem beralih otomatis ke cadangan sesuai urutan pada kolom kanan.')+
+S('Interval pembaruan',tbl(['Jenis data','Perkiraan interval'],[['Fee, mempool, dan block terbaru','10–60 detik'],['Statistik mining dan difficulty','1–15 menit'],['Statistik Lightning Network','10–30 menit'],['Kurs BTC dan mata uang fiat','1–10 menit']]),'Interval bersifat perkiraan dan dapat berbeda sesuai kondisi sumber data dan jaringan.')+
+S('Infrastruktur dan layanan pendukung',tbl(['Layanan','Fungsi'],[['Cloudflare Workers dan D1','Hosting aplikasi, jaringan edge, dan penyimpanan cache data'],['Cloudflare Turnstile','Verifikasi anti-spam pada formulir kontak']]),'Seluruh sumber merupakan layanan pihak ketiga. Ketersediaan dan akurasi data mengikuti kebijakan masing-masing penyedia.')}};
 
 const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0,KM='in',KL=0,JKP=0,JKN=0,JKO=null,JKF=null,CDT='7D',CDL=0;
 const NFS=(()=>{try{const p=new Intl.NumberFormat(undefined).formatToParts(1234567.5);return{g:(p.find(x=>x.type==='group')||{}).value||',',d:(p.find(x=>x.type==='decimal')||{}).value||'.'}}catch(e){return{g:',',d:'.'}}})();
@@ -1375,7 +1336,7 @@ function trNode(n){if(n.nodeType===3){const v=n.nodeValue,r=T(v);if(r!==v)n.node
 for(const a of TRA)if(n.hasAttribute(a))trAttr(n,a);for(let c=n.firstChild;c;c=c.nextSibling)trNode(c)}
 function trInit(){const s=$('lg');
 if(s&&LG&&LG.list&&LG.list.length>1){s.innerHTML=LG.list.map(x=>'<option value="'+esc(x.code)+'" title="'+esc(x.name)+'"'+(x.code===LG.code?' selected':'')+'>'+esc(x.code)+'</option>').join('');
-s.onchange=()=>{try{document.cookie='lang='+s.value+';path=/;max-age=31536000;samesite=lax'}catch(e){}location.reload()}}else if(s)s.hidden=true;
+s.onchange=()=>{try{document.cookie='lang='+s.value+';path=/;max-age=31536000;samesite=lax;secure'}catch(e){}location.reload()}}else if(s)s.hidden=true;
 if(!LG||!((LG.p&&Object.keys(LG.p).length)||(LG.d&&Object.keys(LG.d).length)))return;trBuild();trNode(document.body);
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trAttr(m.target,m.attributeName)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TRA})}
 const SVGBK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',SVGOR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
@@ -1391,9 +1352,10 @@ return tl+kv+'<p class="xsub">Input dan output</p>'+txCard(x,true)}
 function xchips(){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?bl[0].height:0,c=[];
 if(h)c.push(['Block terbaru #'+f(h),String(h)]);c.push(['Block genesis','0'],['Halving 2024','840000'],['Transaksi pizza','a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d'],['Address genesis','1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa']);
 return '<div class="xch2"><span>Coba:</span>'+c.map(a=>'<button type="button" class="xcp" data-q="'+esc(a[1])+'">'+esc(a[0])+'</button>').join('')+'</div>'}
-const PATHS={'/fee':'fee','/mining':'mining','/stats/onchain':'stats-non','/stats/lightning':'stats-ln','/explorer':'explorer','/converter':'konverter'},RPATH={fee:'/fee',mining:'/mining','stats-non':'/stats/onchain','stats-ln':'/stats/lightning',explorer:'/explorer',konverter:'/converter'},SEO=window.__SEO||{};
+const PATHS={'/fee':'fee','/mining':'mining','/stats/onchain':'stats-non','/stats/lightning':'stats-ln','/explorer':'explorer','/converter':'konverter','/about':'about','/source':'source','/contact':'contact'},RPATH={fee:'/fee',mining:'/mining','stats-non':'/stats/onchain','stats-ln':'/stats/lightning',explorer:'/explorer',konverter:'/converter',about:'/about',source:'/source',contact:'/contact'},SEO=window.__SEO||{};
 let LVH='';
-function HH(){if(location.hash.length>1)return location.hash;const p=location.pathname.replace(/\/+$/,'')||'/';return PATHS[p]?'#'+PATHS[p]:''}
+const LEGH={'#kontak':'#contact'};
+function HH(){if(location.hash.length>1)return LEGH[location.hash]||location.hash;const p=location.pathname.replace(/\/+$/,'')||'/';return PATHS[p]?'#'+PATHS[p]:''}
 function urlSync(hh){try{const k=hh.split('/')[0],pp=RPATH[k];let u=null;
 if(pp&&hh===k){if(!(k==='fee'&&location.pathname==='/'&&!location.hash)&&(location.pathname!==pp||location.hash))u=pp+location.search}
 else if(pp&&k==='mining'){if(location.pathname!==pp)u=pp+location.search+location.hash}
@@ -1421,7 +1383,7 @@ function fx(){const r=(L('rates')||{}).rates;if(!r||!$('fa')||!$('fr'))return;co
 let org=null,pend=null,pendO;
 const ADDR_RE=/^(bc1[ac-hj-np-z02-9]{8,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,39})$/,HEX_RE=/^[0-9a-fA-F]{64}$/;
 const blkx=k=>xtl([['Transactions',f(k.tx_count),''],['Size',(k.size/1e6).toFixed(2)+'<small>MB</small>',''],['Weight',(k.weight/1e6).toFixed(2)+'<small>MWU</small>',''],['Timestamp',dtm(k.timestamp),'']])+'<dl class="kv bxkv">'+kvr('Hash','<span class="mono wb">'+esc(k.id)+'</span>')+(k.previousblockhash?kvr('Block sebelumnya','<a class="mono lk wb" href="#explorer" data-x="'+esc(k.previousblockhash)+'">'+esc(k.previousblockhash)+'</a>'):'')+kvr('Merkle root','<span class="mono wb">'+esc(k.merkle_root||'')+'</span>')+kvr('Difficulty',k.difficulty?fl(k.difficulty,0):'')+kvr('Nonce',k.nonce!=null?f(k.nonce):'')+'</dl><p class="xlk"><a class="obt" href="#block/'+esc(k.id)+'">Detail lengkap ›</a></p>';
-async function show(q){const el=$('rs');el.innerHTML='<div class="xld"><span class="xspn"></span>Mencari…</div>';let t,b;
+async function show(q){TGE='';const el=$('rs');el.innerHTML='<div class="xld"><span class="xspn"></span>Mencari…</div>';let t,b;
 if(/^bc1/i.test(q))q=q.toLowerCase();
 try{if(ADDR_RE.test(q)){const[a,x]=await Promise.all([gj('/address/'+q),gj('/address/'+q+'/txs')]),c=a.chain_stats,m=a.mempool_stats;
 t='Address';const bl=await gj('/v1/blocks').catch(()=>null);if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.forEach(y=>{y.__tip=bl[0].height});b=addressResultHtml(q,a,x)}
@@ -1432,9 +1394,32 @@ else if(/^\d{1,7}$/.test(q)){const k=await gj('/block/'+(await gtx('/block-heigh
 else throw {status:400}}
 catch(e){el.innerHTML='<div class="xer">'+(e&&e.status===429?'Terlalu banyak pencarian. Tunggu semenit lalu coba lagi.':'Tidak ditemukan atau API tidak dapat diakses. Coba address, TXID, block hash, atau block height.')+'</div>';return}
 XQ=q;const ty=ADDR_RE.test(q)?'address':HEX_RE.test(q)?(t==='Transaction'?'tx':'block'):'';
-el.innerHTML='<div class="xr0 pg">'+xNav(q)+'<div class="xhd"><span class="xbg '+(ty||'block')+'">'+esc(t)+'</span><div class="xqw"><span class="mono xq">'+esc(q)+'</span>'+cpBtn(q)+'</div></div>'+b+extLinks(ty,q)+'</div>'}
+el.innerHTML='<div class="xr0 pg">'+xNav(q)+'<div class="xhd"><span class="xbg '+(ty||'block')+'">'+esc(t)+'</span><div class="xqw"><span class="mono xq">'+esc(q)+'</span>'+cpBtn(q)+'</div></div>'+(ty==='address'?'<div class="tgx" id="tgx" data-tgq="'+esc(q)+'">'+tgBar(q)+'</div>':'')+b+extLinks(ty,q)+'</div>'}
 function go(){const v=$('q').value.trim().replace(/[<>&"'\s]/g,'');if(!v)return;if(/^\d{1,7}$/.test(v)){pushHistory();location.hash='#block/'+v;return}if(XQ)pushHistory();org=v;show(v)}
 function gx(q){const keep=HH()==='#explorer'&&org;pushHistory();pend=q;pendO=keep?org:undefined;if(HH()==='#explorer')route();else location.hash='#explorer'}
+const TGK='bl1:tags',TGMAX=32,TGLIM=100;let TGM=null,TGE='';
+function tgMap(){if(TGM)return TGM;TGM={};try{const o=JSON.parse(localStorage.getItem(TGK)||'null');if(o&&typeof o==='object'&&!Array.isArray(o))Object.keys(o).forEach(a=>{if(ADDR_RE.test(a)&&typeof o[a]==='string'&&o[a])TGM[a]=o[a].slice(0,TGMAX)})}catch(e){}return TGM}
+function tgSave(){try{localStorage.setItem(TGK,JSON.stringify(TGM||{}))}catch(e){}}
+function tgNorm(a){a=String(a||'');return /^bc1/i.test(a)?a.toLowerCase():a}
+function tgGet(a){return tgMap()[tgNorm(a)]||''}
+function tgBadge(a){const t=tgGet(a);return t?'<span class="tgb" title="Tag Anda">'+esc(t)+'</span>':''}
+function tgBar(q){const t=tgGet(q);
+if(TGE===q)return '<form class="tgf" data-tgf="'+esc(q)+'"><input name="tag" maxlength="'+TGMAX+'" value="'+esc(t)+'" placeholder="Nama tag, mis. Dompet pribadi" aria-label="Nama tag wallet" autocomplete="off" required><button class="btn">Simpan</button><button type="button" class="obt" data-tg="cancel">Batal</button></form><p class="tgh">Tag disimpan hanya di browser Anda dan tidak dikirim ke server.</p>';
+return '<span class="tgt">Tag wallet</span>'+(t?'<span class="tgb">'+esc(t)+'</span><button type="button" class="obt" data-tg="edit">Ubah</button><button type="button" class="obt" data-tg="del">Hapus</button>':'<button type="button" class="obt" data-tg="edit">+ Beri tag</button>')}
+function tgPaint(){const x=$('tgx');if(x)x.innerHTML=tgBar(x.dataset.tgq)}
+function tgRender(){const el=$('tgl');if(!el)return;const m=tgMap(),ks=Object.keys(m);
+el.innerHTML=ks.length?'<div class="tgls"><div class="tgh2"><b>Tag wallet saya</b><button type="button" class="obt" data-tg="clear">Hapus semua</button></div><div class="tgc">'+ks.map(a=>'<span class="tgi2"><button type="button" class="xcp" data-q="'+esc(a)+'" title="'+esc(a)+'"><b>'+esc(m[a])+'</b> <code>'+esc(a.slice(0,6)+'…'+a.slice(-4))+'</code></button><button type="button" class="tgx2" data-tg="del1" data-a="'+esc(a)+'" aria-label="Hapus tag">×</button></span>').join('')+'</div></div>':''}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tg]');if(!b)return;e.preventDefault();const x=$('tgx'),q=x?x.dataset.tgq:'',a=b.dataset.tg;
+if(a==='edit'&&q){TGE=q;tgPaint();const i=x.querySelector('input');if(i){i.focus();i.select()}}
+else if(a==='cancel'){TGE='';tgPaint()}
+else if(a==='del'&&q){delete tgMap()[tgNorm(q)];tgSave();tgPaint();tgRender()}
+else if(a==='del1'){const k=b.dataset.a;if(k)delete tgMap()[k];tgSave();tgRender();tgPaint()}
+else if(a==='clear'){if(confirm(T('Hapus semua tag wallet dari browser ini?'))){TGM={};tgSave();tgRender();tgPaint()}}});
+document.addEventListener('submit',e=>{const f=e.target;if(!f||!f.classList||!f.classList.contains('tgf'))return;e.preventDefault();
+const q=f.dataset.tgf,k=tgNorm(q),v=String(f.elements.tag.value||'').replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,TGMAX),m=tgMap();
+if(!ADDR_RE.test(k))return;
+if(!v)delete m[k];else if(!m[k]&&Object.keys(m).length>=TGLIM){const h=f.parentNode.querySelector('.tgh');if(h){h.className='tgh dw';h.textContent=T('Batas 100 tag tercapai. Hapus salah satu tag terlebih dahulu.')}return}else m[k]=v;
+tgSave();TGE='';tgPaint();tgRender()});
 
 let tsId=null,tsTok='';
 function initTs(){const key=(document.querySelector('meta[name=ts-sitekey]')||{}).content,st=$('cs');tsTok='';tsId=null;if(!st)return;
@@ -1492,7 +1477,8 @@ a.className='w';paint(true);a.classList.remove('pg');void a.offsetWidth;a.classL
 if(!first)scrollTo(0,0);first=false;
 need.forEach(([k,u])=>ld(k,u));
 if(!need.some(x=>x[0]=='all'))ld('all','/api/all');
-if(r=='kontak')initTs();
+if(r=='contact')initTs();
+if(r==='explorer')tgRender();
 if(r=='explorer'&&pend){const v=pend,o=pendO;pend=null;pendO=undefined;$('q').value=v;org=o||v;show(v)}}
 
 document.addEventListener('click',e=>{const ob=e.target.closest&&e.target.closest('.bk,.obx');if(ob){const bi=ob.classList.contains('obx')?-1:[...ob.parentNode.querySelectorAll('.bk:not(.gone)')].indexOf(ob);OB=bi===OB?-1:bi;applyOB(true);return}const g=e.target.closest&&e.target.closest('#gg [data-f]');if(g){GF=+g.dataset.f;applyG();return}
@@ -1531,7 +1517,7 @@ $('th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dat
 trInit();
 $('cu').onchange=()=>{CUR=$('cu').value;try{localStorage.setItem('cur',CUR)}catch(e){}if(CUR!=='usd')ld('rates','/api/rates');sched()};
 $('yr').textContent=new Date().getFullYear();
-/*PX2*/(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const A=$('app'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));let q=0,hd=null,L=[];
 const T=(y,z)=>'translate3d(0,'+y.toFixed(1)+'px,0)'+(z?' scale('+z.toFixed(3)+')':'');
 const run=()=>{q=0;const vh=innerHeight||1,y=Math.max(0,scrollY),wide=innerWidth>820;let mv=0;
@@ -1554,7 +1540,7 @@ new MutationObserver(sc).observe(A,{childList:true});sc()}})();
 const tick=()=>{if(document.hidden)return;ld('all','/api/all',true);if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('st','/v1/statistics/2h',true);ld('bl','/v1/blocks',true);ld('rates','/api/rates')}};
 setInterval(tick,60000);setInterval(tkUi,15000);setInterval(tickCountdowns,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const c=Cc.all;if(!c||Date.now()-c.t>60000)tick()}});
-/*UI*/(()=>{
+(()=>{
 const gsf=$('gsf'),gs=$('gs'),fsb=$('fs'),upb=$('up');
 gsf.onsubmit=e=>{e.preventDefault();const v=gs.value.trim().replace(/[<>&"'\s]/g,'');if(!v)return;gs.value='';gs.blur();
 if(/^\d{1,7}$/.test(v)){pushHistory();location.hash='#block/'+v;return}gx(v)};
@@ -1563,6 +1549,14 @@ addEventListener('scroll',()=>upb.classList.toggle('vis',scrollY>300),{passive:t
 upb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 })();
 
+const CKK='bl1:ck',CKMS=864e5;let CKE=null;
+function ckRead(){try{const o=JSON.parse(localStorage.getItem(CKK)||'null');return o&&typeof o==='object'?o:null}catch(e){return null}}
+function ckDue(){const o=ckRead();if(!o)return true;if(o.r===1)return false;return !(o.t>0&&Date.now()-o.t<CKMS)}
+function ckShow(){if(CKE||!ckDue())return;const el=document.createElement('div');el.id='ck';el.setAttribute('role','region');el.setAttribute('aria-labelledby','ckt');
+el.innerHTML='<div class="ckb"><h2 id="ckt">Cache dan penyimpanan lokal</h2><p>Situs ini menyimpan cache data, preferensi tampilan, dan tag wallet Anda di browser ini agar halaman termuat lebih cepat. Data tersebut tidak berisi informasi pribadi dan tidak dikirim ke server.</p><div class="ckf"><label class="ckc"><input type="checkbox" id="ckr">Ingat pilihan saya dan jangan tampilkan lagi</label><button type="button" class="btn" id="cka">Terima</button></div></div>';
+document.body.appendChild(el);CKE=el;
+$('cka').onclick=()=>{try{localStorage.setItem(CKK,JSON.stringify({r:$('ckr').checked?1:0,t:Date.now()}))}catch(e){}el.remove();CKE=null}}
 route();
+ckShow();
 })();
 </script></body></html>
