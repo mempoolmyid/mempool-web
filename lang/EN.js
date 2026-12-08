@@ -310,5 +310,6 @@ export default {
     'Sampaikan kendala tampilan atau fungsi beserta perangkat dan browser yang Anda gunakan.': 'Describe the display or functionality issue along with your device and browser.',
     'Tertarik memasang iklan atau menjalin kerja sama? Ceritakan kebutuhan Anda.': 'Interested in advertising or partnering with us? Tell us what you need.',
     'Kami berusaha membalas dalam 1–2 hari kerja.': 'We aim to reply within 1–2 business days.',
+    'Ubah tag': 'Edit tag',
   },
 };

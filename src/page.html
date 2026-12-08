@@ -736,8 +736,12 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .xpv svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:#a3341c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tgx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
 .tgt{color:var(--mu);font-size:12.5px}
-.tgb{display:inline-block;max-width:200px;margin-left:6px;padding:1px 10px;border-radius:99px;background:var(--chip);color:var(--at);font-size:11.5px;font-weight:600;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
-.tgx .tgb{margin-left:0}
+.tgb{display:inline-block;max-width:200px;margin:0 8px 0 0;padding:1px 10px;border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:99px;background:var(--chip);color:var(--at);font-size:11.5px;font-weight:600;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.tgx .tgb{margin:0}
+#tgh{display:contents}
+.tgh1{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 12px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:99px;background:var(--chip);color:var(--at);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .2s}
+.tgh1:hover{border-color:var(--ac)}
+.tgh1 svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tgf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
 .tgf input{flex:1;min-width:180px;max-width:320px;width:auto}
 .tgh{width:100%;margin:0;color:var(--mu);font-size:12px}
@@ -835,7 +839,7 @@ const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join(''
 const hb=(r,u='')=>{if(!r||!r.length)return NA;const m=Math.max(...r.map(x=>x[1]))||1;return `<div class="hb">${r.map(([n,v,sg])=>`<div><span class="pc">${sg!=null?mlogo(sg,n):''}${esc(n)}</span><em><u style="--w:${(v/m*100).toFixed(1)}%"></u></em><b>${f(v)}${u}</b></div>`).join('')}</div>`};
 const head=t=>`<h1 class="sr">${t}</h1>`;
 const tl=id=>`<a class="mono lk" href="#tx/${esc(id)}">${esc(sh(id))}</a>`;
-const al=a=>`<a class="mono lk" href="#explorer" data-s="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>${tgBadge(a)}`;
+const al=a=>`${tgBadge(a)}<a class="mono lk" href="#explorer" data-s="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>`;
 
 let gid=0;
 const nf=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e4?(v/1e3).toFixed(0)+'k':Math.abs(v)<10?(+v.toFixed(2))+'':Math.round(v)+'';
@@ -997,7 +1001,7 @@ const bdg=(ty,asm)=>{const m=msig(asm);return (STY[ty]?`<span class="tb">${STY[t
 const txCard=(x,full,me)=>{const vi=x.vin||[],vo=x.vout||[],vb=Math.ceil((x.weight||0)/4)||x.size||0,cb=!!(vi[0]&&vi[0].is_coinbase),lim=10,tot=vo.reduce((s,v)=>s+(v.value||0),0),st=x.status||{},os=Array.isArray(x.__os)?x.__os:null,
 tip=x.__tip||((Array.isArray(L('bl'))&&L('bl')[0])||{}).height,q=FE();
 const am=v=>{const s=bt(v),m=/^(0\.0*)(\d+)$/.exec(s);return (m?'<span class="z">'+m[1]+'</span>'+m[2]:s)+'<small>BTC</small>'};
-const ad=a=>{a=String(a);return '<span class="xad"><a class="xa" href="#explorer" data-x="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+tgBadge(a)+'</span>'};
+const ad=a=>{a=String(a);return '<span class="xad">'+tgBadge(a)+'<a class="xa" href="#explorer" data-x="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+'</span>'};
 const ic=(c,t,id)=>{const sv='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';return id?'<a class="xic '+c+'" href="#tx/'+esc(id)+'" title="'+t+'">'+sv+'</a>':'<span class="xic '+c+'" title="'+t+'">'+sv+'</span>'};
 const mk=(arr,fn,nm)=>arr.slice(0,lim).map(fn).join('')+(arr.length>lim?'<li class="xmore"><details><summary>+'+f(arr.length-lim)+' '+nm+' lainnya</summary><ul>'+arr.slice(lim,500).map((v,j)=>fn(v,j+lim)).join('')+'</ul>'+(arr.length>500?'<p class="mu" style="margin:0;padding:6px 0">…dan '+f(arr.length-500)+' lagi tidak ditampilkan</p>':'')+'</details></li>':'');
 const inl=mk(vi,v=>{const p=v.prevout,c=cb||v.is_coinbase,hit=me&&p&&p.scriptpubkey_address===me;
@@ -1097,7 +1101,7 @@ return (h?'<div class="tf">'+h+'</div>':'')}
 function copyText(text,btn){const done=()=>{if(btn.classList.contains('cpi')){btn.classList.add('ok');clearTimeout(btn._t);btn._t=setTimeout(()=>btn.classList.remove('ok'),1400);return}if(!btn.dataset.l)btn.dataset.l=btn.textContent;btn.textContent='Tersalin';btn.classList.add('ok');clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=btn.dataset.l;btn.classList.remove('ok')},1400)};
 const fallback=()=>{const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,fallback);else fallback()}
-function alFull(a){return '<span class="adr"><a class="mono lk" href="#explorer" data-s="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+tgBadge(a)+'</span>'}
+function alFull(a){return '<span class="adr">'+tgBadge(a)+'<a class="mono lk" href="#explorer" data-s="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+'</span>'}
 function addressFlowData(q,txs){const inb=new Map(),out=new Map(),add=(m,a,v)=>{const e=m.get(a)||{v:0,n:0};e.v+=v;e.n+=1;m.set(a,e)};
 txs.forEach(y=>{const ins=y.vin.filter(v=>v.prevout&&v.prevout.scriptpubkey_address),outs=y.vout.filter(v=>v.scriptpubkey_address),
 got=outs.filter(v=>v.scriptpubkey_address===q).reduce((s,v)=>s+v.value,0),mine=ins.some(v=>v.prevout.scriptpubkey_address===q);
@@ -1119,7 +1123,7 @@ const poolCell=b=>{const p=poolOf(b);return `<span class="pc">${mlogo(p.slug,p.n
 const bt=v=>(v/1e8).toFixed(8);
 const dtm=t=>new Date(t*1e3).toLocaleString(LOC);
 const kvr=(k,v)=>v!=null&&v!==''?`<div><dt>${k}</dt><dd>${v}</dd></div>`:'';
-const adl=a=>`<a class="mono lk" href="#explorer" data-x="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>${tgBadge(a)}`;
+const adl=a=>`${tgBadge(a)}<a class="mono lk" href="#explorer" data-x="${esc(a)}">${esc(a.length>26?a.slice(0,12)+'…'+a.slice(-8):a)}</a>`;
 const cube=(b,i)=>{const e=b.extras||{},p=poolOf(b),fr=Array.isArray(e.feeRange)&&e.feeRange.length>1?e.feeRange:null,fl=Math.max(8,Math.min(100,Math.round((b.weight||b.size*4)/4e4)));
 return `<a class="bxc" href="#block/${esc(b.id)}" data-mb="${esc(b.id)}" aria-expanded="false" style="--i:${Math.min(i,14)};--f:${fl}%" aria-label="Block ${b.height}"><b class="bxh">${f(b.height)}</b><span class="bxm">~${f2(e.medianFee,0)} <small>sat/vB</small></span><span class="bxr">${fr?f2(fr[0],0)+' – '+f2(fr[fr.length-1],0):''}</span><span class="bxl">${mlogo(p.slug,p.name,38)}</span><span class="bxp">${esc(p.name||'-')}</span><span class="bxt">${f(b.tx_count)} tx · ${ago(b.timestamp)}</span></a>`};
 const BPS=25;
@@ -1411,7 +1415,7 @@ else if(/^\d{1,7}$/.test(q)){const k=await gj('/block/'+(await gtx('/block-heigh
 else throw {status:400}}
 catch(e){el.innerHTML='<div class="xer">'+(e&&e.status===429?'Terlalu banyak pencarian. Tunggu semenit lalu coba lagi.':'Tidak ditemukan atau API tidak dapat diakses. Coba address, TXID, block hash, atau block height.')+'</div>';return}
 XQ=q;const ty=ADDR_RE.test(q)?'address':HEX_RE.test(q)?(t==='Transaction'?'tx':'block'):'';
-el.innerHTML='<div class="xr0 pg">'+xNav(q)+'<div class="xhd"><span class="xbg '+(ty||'block')+'">'+esc(t)+'</span><div class="xqw"><span class="mono xq">'+esc(q)+'</span>'+cpBtn(q)+'</div></div>'+(ty==='address'?'<div class="tgx" id="tgx" data-tgq="'+esc(q)+'">'+tgBar(q)+'</div>':'')+b+extLinks(ty,q)+'</div>'}
+el.innerHTML='<div class="xr0 pg">'+xNav(q)+'<div class="xhd"><span class="xbg '+(ty||'block')+'">'+esc(t)+'</span><span id="tgh">'+(ty==='address'?tgHead(q):'')+'</span><div class="xqw"><span class="mono xq">'+esc(q)+'</span>'+cpBtn(q)+'</div></div>'+(ty==='address'?'<div class="tgx" id="tgx" data-tgq="'+esc(q)+'">'+tgBar(q)+'</div>':'')+b+extLinks(ty,q)+'</div>'}
 function go(){const v=$('q').value.trim().replace(/[<>&"'\s]/g,'');if(!v)return;if(/^\d{1,7}$/.test(v)){pushHistory();location.hash='#block/'+v;return}if(XQ)pushHistory();org=v;show(v)}
 function gx(q){const keep=HH()==='#explorer'&&org;pushHistory();pend=q;pendO=keep?org:undefined;if(HH()==='#explorer')route();else location.hash='#explorer'}
 const TGK='bl1:tags',TGMAX=32,TGLIM=100;let TGM=null,TGE='';
@@ -1422,8 +1426,12 @@ function tgGet(a){return tgMap()[tgNorm(a)]||''}
 function tgBadge(a){const t=tgGet(a);return t?'<span class="tgb" title="Tag Anda">'+esc(t)+'</span>':''}
 function tgBar(q){const t=tgGet(q);
 if(TGE===q)return '<form class="tgf" data-tgf="'+esc(q)+'"><input name="tag" maxlength="'+TGMAX+'" value="'+esc(t)+'" placeholder="Nama tag, mis. Dompet pribadi" aria-label="Nama tag wallet" autocomplete="off" required><button class="btn">Simpan</button><button type="button" class="obt" data-tg="cancel">Batal</button></form><p class="tgh">Tag disimpan hanya di browser Anda dan tidak dikirim ke server.</p>';
-return '<span class="tgt">Tag wallet</span>'+(t?'<span class="tgb">'+esc(t)+'</span><button type="button" class="obt" data-tg="edit">Ubah</button><button type="button" class="obt" data-tg="del">Hapus</button>':'<button type="button" class="obt" data-tg="edit">+ Beri tag</button>')}
-function tgPaint(){const x=$('tgx');if(x)x.innerHTML=tgBar(x.dataset.tgq)}
+return '<span class="tgt">Tag wallet</span>'+(t?'<button type="button" class="obt" data-tg="edit">Ubah</button><button type="button" class="obt" data-tg="del">Hapus</button>':'<button type="button" class="obt" data-tg="edit">+ Beri tag</button>')}
+function tgHead(q){const t=tgGet(q);return t?'<button type="button" class="tgh1" data-tg="edit" title="Ubah tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>'+esc(t)+'</button>':''}
+function tgSync(){document.querySelectorAll('#rs a[data-x],#rs a[data-s]').forEach(a=>{const ad=a.dataset.x||a.dataset.s||'';if(!ADDR_RE.test(tgNorm(ad)))return;const p=a.parentNode,box=p&&p.classList&&(p.classList.contains('xad')||p.classList.contains('adr'))?p:null;
+if(box)box.querySelectorAll(':scope>.tgb').forEach(n=>n.remove());else{const pv=a.previousElementSibling;if(pv&&pv.classList.contains('tgb'))pv.remove()}
+const h=tgBadge(ad);if(!h)return;if(box)box.insertAdjacentHTML('afterbegin',h);else a.insertAdjacentHTML('beforebegin',h)})}
+function tgPaint(){const x=$('tgx');if(x){x.innerHTML=tgBar(x.dataset.tgq);const h=$('tgh');if(h)h.innerHTML=tgHead(x.dataset.tgq)}tgSync()}
 function tgRender(){const el=$('tgl');if(!el)return;const m=tgMap(),ks=Object.keys(m);
 el.innerHTML=ks.length?'<div class="tgls"><div class="tgh2"><b>Tag wallet saya</b><button type="button" class="obt" data-tg="clear">Hapus semua</button></div><div class="tgc">'+ks.map(a=>'<span class="tgi2"><button type="button" class="xcp" data-q="'+esc(a)+'" title="'+esc(a)+'"><b>'+esc(m[a])+'</b> <code>'+esc(a.slice(0,6)+'…'+a.slice(-4))+'</code></button><button type="button" class="tgx2" data-tg="del1" data-a="'+esc(a)+'" aria-label="Hapus tag">×</button></span>').join('')+'</div></div>':''}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tg]');if(!b)return;e.preventDefault();const x=$('tgx'),q=x?x.dataset.tgq:'',a=b.dataset.tg;
