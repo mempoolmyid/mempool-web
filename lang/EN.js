@@ -308,7 +308,7 @@ export default {
     'Menemukan angka yang tidak sesuai? Sertakan halaman dan nilai yang dimaksud agar dapat segera kami periksa.': 'Found a figure that looks wrong? Include the page and the value so we can check it quickly.',
     'Ide untuk metrik, grafik, atau alat baru sangat kami hargai.': 'Ideas for new metrics, charts, or tools are always welcome.',
     'Sampaikan kendala tampilan atau fungsi beserta perangkat dan browser yang Anda gunakan.': 'Describe the display or functionality issue along with your device and browser.',
-    'Tertarik berkolaborasi atau memanfaatkan data kami? Ceritakan kebutuhan Anda.': 'Interested in collaborating or using our data? Tell us what you need.',
-    'Pesan hanya digunakan untuk menindaklanjuti permintaan Anda. Formulir dilindungi Cloudflare Turnstile.': 'Your message is used only to follow up on your request. The form is protected by Cloudflare Turnstile.',
+    'Tertarik memasang iklan atau menjalin kerja sama? Ceritakan kebutuhan Anda.': 'Interested in advertising or partnering with us? Tell us what you need.',
+    'Kami berusaha membalas dalam 1–2 hari kerja.': 'We aim to reply within 1–2 business days.',
   },
 };
