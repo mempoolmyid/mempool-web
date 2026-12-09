@@ -311,5 +311,6 @@ export default {
     'Tertarik memasang iklan atau menjalin kerja sama? Ceritakan kebutuhan Anda.': 'Interested in advertising or partnering with us? Tell us what you need.',
     'Kami berusaha membalas dalam 1–2 hari kerja.': 'We aim to reply within 1–2 business days.',
     'Ubah tag': 'Edit tag',
+    'Rp: JT = Juta, M = Miliar, T = Triliun': 'Rp: JT = Juta (million), M = Miliar (billion), T = Triliun (trillion)',
   },
 };

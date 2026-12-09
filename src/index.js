@@ -871,9 +871,9 @@ const PAGE_MIN = (() => {
     return PAGE;
   }
 })();
-const SUB_RE = /__(?:LANG|SEO_MAP|SEO_LD|SEO_TITLE|SEO_DESC|SEO_URL|SEO_IMG|HTML_LANG|NONCE|BOOT|SITE_NAME|SITEKEY|REPO_LINK)__/g;
+const SUB_RE = /__(?:LANG|SEO_MAP|SEO_LD|SEO_TITLE|SEO_DESC|SEO_URL|SEO_IMG|HTML_LANG|NONCE|BOOT|SITE_NAME|SITEKEY|REPO_LINK|GEO)__/g;
 
-function pageResponse(env, boot, lang, pth, base) {
+function pageResponse(env, boot, lang, pth, base, cc) {
   const nonce = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
   const subs = {};
   const name = siteName(env);
@@ -906,6 +906,7 @@ function pageResponse(env, boot, lang, pth, base) {
   subs.__BOOT__ = JSON.stringify(boot || null).replace(/</g, '\\u003c');
   subs.__SITE_NAME__ = escAttr(name);
   subs.__SITEKEY__ = key;
+  subs.__GEO__ = String(cc || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
   subs.__REPO_LINK__ = repo ? '<a href="' + escAttr(repo) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' : '';
   let html = PAGE_MIN.replace(SUB_RE, (m) => subs[m]);
   for (const K of ['Explorer Bitcoin: fee, mempool, block, mining dan Lightning.', 'Halaman ini membutuhkan JavaScript untuk menampilkan data live.']) {
@@ -972,7 +973,7 @@ export default {
     if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(SEO_PAGES, seoPath(url.pathname))) {
       if (seoPath(url.pathname) !== url.pathname) return Response.redirect(url.origin + seoPath(url.pathname) + url.search, 301);
       const lg = pickLang(request, url);
-      const res = pageResponse(env, await bootData(env), lg, url.pathname, seoBase(env, url));
+      const res = pageResponse(env, await bootData(env), lg, url.pathname, seoBase(env, url), request.cf && request.cf.country);
       if (url.searchParams.get('lang')) res.headers.append('Set-Cookie', 'lang=' + lg + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
       return res;
     }
