@@ -317,5 +317,6 @@ export default {
     'Data lama': 'Stale data',
     'Notifikasi block baru': 'New block notifications',
     'Pembaruan berkala': 'Periodic refresh',
+    'Baru saja': 'Just now',
   },
 };

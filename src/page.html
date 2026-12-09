@@ -805,7 +805,7 @@ const f2=(n,d=2)=>{n=num(n);return n==null?'-':n.toLocaleString(LOC,{maximumFrac
 const sh=h=>{h=String(h||'');return h.length>16?h.slice(0,8)+'…'+h.slice(-6):h};
 const dt=t=>new Date(t>1e12?t:t*1e3).toLocaleDateString(LOC,{day:'numeric',month:'short'});
 const hm=t=>new Date(t*1e3).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
-const ago=t=>T(Math.max(1,Math.round((Date.now()/1e3-t)/60))+' mnt lalu');
+const ago=t=>{const m=Math.floor((Date.now()/1e3-t)/60);return m<1?T('Baru saja'):T(m+' mnt lalu')};
 const agoS=t=>{const s=Math.max(0,Math.round(Date.now()/1e3-t));return s<90?s+' dtk':Math.round(s/60)+' mnt'};
 const SITE=(document.querySelector('meta[name=site-name]')||{}).content||'mempool.my.id';
 const C=['#299cdb','#0ab39c','#66b9ea','#f7b84b','#f06548'];
@@ -1578,15 +1578,15 @@ new MutationObserver(sc).observe(A,{childList:true});sc()}})();
 
 const tick=f=>{if(document.hidden)return;if(!f&&WSOK&&(TKN++%4))return;ld('all','/api/all',true);if(cur==='mining')ld('bl','/v1/blocks',true);if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('st','/v1/statistics/2h',true);ld('bl','/v1/blocks',true);ld('rates','/api/rates')}};
 var WSOK=false,TKN=0,WS=null,WSR=0,WSH=0,WST=null;
-function bkRefresh(h,n){ld('bl','/v1/blocks',true).then(()=>{const b=L('bl'),t=b&&b[0]?b[0].height:0;if(t<h&&n<4)setTimeout(()=>bkRefresh(h,n+1),6000)});if(n===0){if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('all','/api/all',true)}if(cur==='mining'){ld('da','/v1/difficulty-adjustment',true);ld('rs','/v1/mining/reward-stats/144',true)}}}
+function bkRefresh(h,n){ld('bl','/v1/blocks',true).then(()=>{const b=L('bl'),t=b&&b[0]?b[0].height:0;if(t<h&&n<4)setTimeout(()=>bkRefresh(h,n+1),3000)});if(n===0){if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('all','/api/all',true)}if(cur==='mining'){ld('da','/v1/difficulty-adjustment',true);ld('rs','/v1/mining/reward-stats/144',true)}}}
 function wsOpen(){if(WS||document.hidden||!window.WebSocket)return;let w;try{w=new WebSocket('wss://mempool.space/api/v1/ws')}catch(e){return}WS=w;
 w.onopen=()=>{WSOK=true;WSR=0;try{w.send(JSON.stringify({action:'want',data:['blocks']}))}catch(e){}};
-w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}const b=m&&m.block;if(b&&b.height>0&&(cur==='fee'||cur==='mining'))setTimeout(()=>bkRefresh(b.height,0),1200)};
+w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}const b=m&&m.block;if(b&&b.height>0){const o=Cc.bl,l=(o&&o.v)||[];if(!l.length||b.height>l[0].height){Cc.bl={t:Date.now(),v:[b].concat(l).slice(0,15)};sched()}if(cur==='fee'||cur==='mining')setTimeout(()=>bkRefresh(b.height,0),400)}};
 w.onclose=()=>{if(WS===w){WS=null;WSOK=false;if(!document.hidden&&WSR<6){clearTimeout(WST);WST=setTimeout(wsOpen,Math.min(60000,2000*Math.pow(2,WSR++)))}}};
 w.onerror=()=>{try{w.close()}catch(x){}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(WSH);WSH=setTimeout(()=>{if(WS){try{WS.close()}catch(e){}}},60000)}else{clearTimeout(WSH);WSR=0;wsOpen()}});
 wsOpen();
-setInterval(tick,30000);setInterval(tkUi,15000);setInterval(()=>{if(!document.hidden&&(cur==='fee'||cur==='mining'))sched()},15000);setInterval(tickCountdowns,1000);
+setInterval(tick,30000);setInterval(tkUi,15000);let AGS='';setInterval(()=>{if(document.hidden||(cur!=='fee'&&cur!=='mining'))return;const b=L('bl');if(!b||!b.length)return;const n=Date.now()/1e3,g=b.slice(0,12).map(x=>Math.floor((n-x.timestamp)/60)).join();if(g!==AGS){AGS=g;sched()}},1000);setInterval(tickCountdowns,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const c=Cc.all;if(!c||Date.now()-c.t>30000)tick(1)}});
 (()=>{
 const gsf=$('gsf'),gs=$('gs'),fsb=$('fs'),upb=$('up');
