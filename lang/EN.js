@@ -315,5 +315,7 @@ export default {
     'Hapus pencarian': 'Clear search',
     '{0#} dtk lalu': '{0#} s ago',
     'Data lama': 'Stale data',
+    'Notifikasi block baru': 'New block notifications',
+    'Pembaruan berkala': 'Periodic refresh',
   },
 };

@@ -927,7 +927,7 @@ function pageResponse(env, boot, lang, pth, base, cc) {
     "script-src 'self' 'nonce-" + nonce + "' https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
-    "connect-src 'self' https://api.exchange.coinbase.com",
+    "connect-src 'self' https://api.exchange.coinbase.com wss://mempool.space",
     'frame-src https://challenges.cloudflare.com',
     "object-src 'none'",
     "base-uri 'none'",

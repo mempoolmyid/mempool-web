@@ -1289,7 +1289,7 @@ S('Matriks sumber data',tbl(['Data','Sumber utama','Alternatif / cadangan'],[
 ['Kurs BTC ke mata uang lain',xl('coinbase.com'),xl('coingecko.com')+', '+xl('indodax.com')+' '+mu('(khusus IDR)')+', '+mp],
 ['Mata uang yang belum tersedia langsung','Harga USD × kurs dari '+xl('open.er-api.com'),'<a class="lk" href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener noreferrer">currency-api (fawazahmed0)</a>'],
 ['Candlestick BTC/USD',xl('exchange.coinbase.com'),'Tidak ada.'],
-['Logo mining pool',mp,alt]]),'Jika sumber utama gagal atau lambat, sistem beralih otomatis ke cadangan sesuai urutan pada kolom kanan.')+
+['Logo mining pool',mp,alt],['Notifikasi block baru',mp,'Pembaruan berkala']]),'Jika sumber utama gagal atau lambat, sistem beralih otomatis ke cadangan sesuai urutan pada kolom kanan.')+
 S('Interval pembaruan',tbl(['Jenis data','Perkiraan interval'],[['Fee, mempool, dan block terbaru','10–60 detik'],['Statistik mining dan difficulty','1–15 menit'],['Statistik Lightning Network','10–30 menit'],['Kurs BTC dan mata uang fiat','1–10 menit']]),'Interval bersifat perkiraan dan dapat berbeda sesuai kondisi sumber data dan jaringan.')}};
 
 const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0,KM='in',KL=0,JKP=0,JKN=0,JKO=null,JKF=null,CDT='7D',CDL=0;
@@ -1576,9 +1576,18 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){cons
 const sc=()=>document.querySelectorAll('#app .s:not(.v)').forEach(n=>io.observe(n));
 new MutationObserver(sc).observe(A,{childList:true});sc()}})();
 
-const tick=()=>{if(document.hidden)return;ld('all','/api/all',true);if(cur==='mining')ld('bl','/v1/blocks',true);if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('st','/v1/statistics/2h',true);ld('bl','/v1/blocks',true);ld('rates','/api/rates')}};
+const tick=f=>{if(document.hidden)return;if(!f&&WSOK&&(TKN++%4))return;ld('all','/api/all',true);if(cur==='mining')ld('bl','/v1/blocks',true);if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('st','/v1/statistics/2h',true);ld('bl','/v1/blocks',true);ld('rates','/api/rates')}};
+var WSOK=false,TKN=0,WS=null,WSR=0,WSH=0,WST=null;
+function bkRefresh(h,n){ld('bl','/v1/blocks',true).then(()=>{const b=L('bl'),t=b&&b[0]?b[0].height:0;if(t<h&&n<4)setTimeout(()=>bkRefresh(h,n+1),6000)});if(n===0){if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('all','/api/all',true)}if(cur==='mining'){ld('da','/v1/difficulty-adjustment',true);ld('rs','/v1/mining/reward-stats/144',true)}}}
+function wsOpen(){if(WS||document.hidden||!window.WebSocket)return;let w;try{w=new WebSocket('wss://mempool.space/api/v1/ws')}catch(e){return}WS=w;
+w.onopen=()=>{WSOK=true;WSR=0;try{w.send(JSON.stringify({action:'want',data:['blocks']}))}catch(e){}};
+w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}const b=m&&m.block;if(b&&b.height>0&&(cur==='fee'||cur==='mining'))setTimeout(()=>bkRefresh(b.height,0),1200)};
+w.onclose=()=>{if(WS===w){WS=null;WSOK=false;if(!document.hidden&&WSR<6){clearTimeout(WST);WST=setTimeout(wsOpen,Math.min(60000,2000*Math.pow(2,WSR++)))}}};
+w.onerror=()=>{try{w.close()}catch(x){}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(WSH);WSH=setTimeout(()=>{if(WS){try{WS.close()}catch(e){}}},60000)}else{clearTimeout(WSH);WSR=0;wsOpen()}});
+wsOpen();
 setInterval(tick,30000);setInterval(tkUi,15000);setInterval(tickCountdowns,1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){const c=Cc.all;if(!c||Date.now()-c.t>30000)tick()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const c=Cc.all;if(!c||Date.now()-c.t>30000)tick(1)}});
 (()=>{
 const gsf=$('gsf'),gs=$('gs'),fsb=$('fs'),upb=$('up');
 gsf.onsubmit=e=>{e.preventDefault();const v=gs.value.trim().replace(/[<>&"'\s]/g,'');if(!v)return;gs.value='';gs.blur();
