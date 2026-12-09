@@ -36,13 +36,22 @@ async function getJson(url) {
 
 const MIRROR_STAGGER_MS = 900;
 
-function raceBases(path, check) {
+function raceBases(path, check, rank) {
   return new Promise((resolve) => {
-    let left = BASES.length, done = false;
+    let left = BASES.length, done = false, best = null, grace = null;
     const ctrls = [];
+    const offer = (o, i) => {
+      if (!rank) { finish(o); return; }
+      let rk = 0;
+      try { rk = Number(rank(o.body)) || 0; } catch (e) {}
+      if (!best || rk > best.rk) best = { o, rk };
+      if (i === 0) { finish(best.o); return; }
+      if (!grace) grace = setTimeout(() => finish(best.o), 1500);
+    };
     const finish = (v) => {
       if (done) return;
       done = true;
+      clearTimeout(grace);
       ctrls.forEach((c) => { try { c.abort(); } catch (e) {} });
       resolve(v);
     };
@@ -65,8 +74,8 @@ function raceBases(path, check) {
         clearTimeout(timer);
       }
       if (done) return;
-      if (out) { finish(out); return; }
-      if (--left === 0) finish(null);
+      if (out) offer(out, i);
+      if (--left === 0) finish(best ? best.o : null);
     });
   });
 }
@@ -83,13 +92,14 @@ async function upJson(path, check) {
 
 const ADDR = '(?:bc1[ac-hj-np-z02-9]{8,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,39})';
 const HEX64 = '[a-fA-F0-9]{64}';
+const blocksTip = (b) => { const a = JSON.parse(b); return Array.isArray(a) && a[0] ? a[0].height : 0; };
 const ROUTES = [
   { re: /^\/mempool$/, ttl: 15 },
   { re: /^\/mempool\/recent$/, ttl: 10 },
   { re: /^\/v1\/fees\/mempool-blocks$/, ttl: 15 },
   { re: /^\/v1\/replacements$/, ttl: 15 },
   { re: /^\/v1\/statistics\/2h$/, ttl: 20 },
-  { re: /^\/v1\/blocks$/, ttl: 15 },
+  { re: /^\/v1\/blocks$/, ttl: 10, rank: blocksTip, maxStale: 45 },
   { re: /^\/v1\/blocks\/\d{1,7}$/, ttl: 600 },
   { re: new RegExp('^/v1/block/' + HEX64 + '$'), ttl: 3600 },
   { re: new RegExp('^/block/' + HEX64 + '/txs(?:/\\d{1,5})?$'), ttl: 3600 },
@@ -143,9 +153,9 @@ function served(hit, maxAge, tag) {
   return new Response(hit.body, { status: hit.status, headers: h });
 }
 
-async function swr(ctx, key, ttl, produce) {
+async function swr(ctx, key, ttl, produce, maxKeep) {
   const cache = caches.default;
-  const keep = staleWindow(ttl);
+  const keep = maxKeep || staleWindow(ttl);
   const store = (res) => {
     const h = new Headers(res.headers);
     h.set('Cache-Control', 'public, max-age=' + keep);
@@ -184,7 +194,7 @@ async function handleProxy(request, ctx, url) {
   }
 
   const produce = async () => {
-    const r = await raceBases('/api' + path, rule.text ? null : isJson);
+    const r = await raceBases('/api' + path, rule.text ? null : isJson, rule.rank);
     if (r && r.status === 404) return json({ error: 'not_found' }, 404, { 'Cache-Control': 'no-store' });
     if (!r || r.status !== 200) return json({ error: 'upstream_unavailable' }, 502, { 'Cache-Control': 'no-store' });
     return new Response(r.body, {
@@ -199,7 +209,7 @@ async function handleProxy(request, ctx, url) {
   };
 
   if (!rule.ttl) return produce();
-  return swr(ctx, new Request(url.origin + '/api/m' + path), rule.ttl, produce);
+  return swr(ctx, new Request(url.origin + '/api/m' + path), rule.ttl, produce, rule.maxStale);
 }
 
 async function fetchFees() {

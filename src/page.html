@@ -1576,9 +1576,9 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){cons
 const sc=()=>document.querySelectorAll('#app .s:not(.v)').forEach(n=>io.observe(n));
 new MutationObserver(sc).observe(A,{childList:true});sc()}})();
 
-const tick=()=>{if(document.hidden)return;ld('all','/api/all',true);if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('st','/v1/statistics/2h',true);ld('bl','/v1/blocks',true);ld('rates','/api/rates')}};
-setInterval(tick,60000);setInterval(tkUi,15000);setInterval(tickCountdowns,1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){const c=Cc.all;if(!c||Date.now()-c.t>60000)tick()}});
+const tick=()=>{if(document.hidden)return;ld('all','/api/all',true);if(cur==='mining')ld('bl','/v1/blocks',true);if(cur==='fee'){ld('mb','/v1/fees/mempool-blocks',true);ld('mp','/mempool',true);ld('st','/v1/statistics/2h',true);ld('bl','/v1/blocks',true);ld('rates','/api/rates')}};
+setInterval(tick,30000);setInterval(tkUi,15000);setInterval(tickCountdowns,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const c=Cc.all;if(!c||Date.now()-c.t>30000)tick()}});
 (()=>{
 const gsf=$('gsf'),gs=$('gs'),fsb=$('fs'),upb=$('up');
 gsf.onsubmit=e=>{e.preventDefault();const v=gs.value.trim().replace(/[<>&"'\s]/g,'');if(!v)return;gs.value='';gs.blur();
