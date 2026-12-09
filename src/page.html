@@ -781,10 +781,9 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .afb{display:flex;flex-direction:column;gap:3px;min-width:0}
 .afr>.tgb{flex:none;margin:0;padding:3px 12px;font-size:12px}
 .un{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;color:var(--mu);font-size:12px;line-height:1.6}
-.xsi input{padding-right:44px}
-.xsi .xclr{position:absolute;right:8px;top:50%;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mu);cursor:pointer;transform:translateY(-50%);transition:background .2s,color .2s}
-.xsi .xclr:hover{background:var(--th);color:var(--hd)}
-.xsi .xclr svg{position:static;width:15px;height:15px;transform:none;stroke:currentColor;pointer-events:none}
+.xsi input{padding-right:150px}
+.xsi .xclr{position:absolute;right:8px;top:50%;display:inline-flex;align-items:center;height:30px;padding:0 14px;border:1px solid #e8a999;border-radius:99px;background:#F5C0B5;color:#7a2616;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;transform:translateY(-50%);transition:background .2s,border-color .2s}
+.xsi .xclr:hover{background:#efa896;border-color:#d9644a}
 .xsi input:placeholder-shown~.xclr{display:none}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
@@ -1255,7 +1254,7 @@ S('Network statistics',x?nums([['Nodes',f(x.node_count)],['Tor nodes',f(x.tor_no
 S('Channels statistics',x?nums([['Channels',f(x.channel_count)],['Avg capacity',(x.avg_capacity/1e8).toFixed(3)+' BTC'],['Median capacity',(x.med_capacity/1e8).toFixed(3)+' BTC'],['Median base fee',(x.med_base_fee_mtokens/1000).toFixed(0)+' sat']]):'','',['ll'])},
 
 explorer:()=>head('Explorer','Cari address, TXID, block hash, atau block height di Bitcoin mainnet (live).')+
-`<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="xsf" id="xf" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-label="Address, TXID, block hash, atau block height" placeholder="Cari address, TXID, block hash, atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="xclr" id="xclr" aria-label="Hapus pencarian" title="Hapus pencarian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><button class="btn">Cari</button></form><p class="xsh">Contoh: <code>bc1q…</code> (address), 64 karakter hex (TXID atau block hash), atau <code>912340</code> (block height).</p>${xchips()}<p class="xpv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>${esc(SITE)} sama sekali tidak menyimpan alamat (address) maupun transaction hash ke database. Pencarian hanya diteruskan ke penyedia data publik untuk menampilkan hasil.</span></p><div id="tgl"></div><div id="rs" aria-live="polite"></div></div></section>`+
+`<section class="s"><div class="sh"><h2>Pencarian</h2></div><div class="sb"><form class="xsf" id="xf" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-label="Address, TXID, block hash, atau block height" placeholder="Cari address, TXID, block hash, atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="xclr" id="xclr" aria-label="Hapus pencarian" title="Hapus pencarian">Hapus pencarian</button></div><button class="btn">Cari</button></form><p class="xsh">Contoh: <code>bc1q…</code> (address), 64 karakter hex (TXID atau block hash), atau <code>912340</code> (block height).</p>${xchips()}<p class="xpv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>${esc(SITE)} sama sekali tidak menyimpan alamat (address) maupun transaction hash ke database. Pencarian hanya diteruskan ke penyedia data publik untuk menampilkan hasil.</span></p><div id="tgl"></div><div id="rs" aria-live="polite"></div></div></section>`+
 S('Statistics',xstats(),xcap(),['bl']),
 
 konverter:()=>{const d=L('rates'),r=d&&d.rates;
