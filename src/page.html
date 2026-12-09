@@ -1586,7 +1586,7 @@ w.onclose=()=>{if(WS===w){WS=null;WSOK=false;if(!document.hidden&&WSR<6){clearTi
 w.onerror=()=>{try{w.close()}catch(x){}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(WSH);WSH=setTimeout(()=>{if(WS){try{WS.close()}catch(e){}}},60000)}else{clearTimeout(WSH);WSR=0;wsOpen()}});
 wsOpen();
-setInterval(tick,30000);setInterval(tkUi,15000);setInterval(tickCountdowns,1000);
+setInterval(tick,30000);setInterval(tkUi,15000);setInterval(()=>{if(!document.hidden&&(cur==='fee'||cur==='mining'))sched()},15000);setInterval(tickCountdowns,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const c=Cc.all;if(!c||Date.now()-c.t>30000)tick(1)}});
 (()=>{
 const gsf=$('gsf'),gs=$('gs'),fsb=$('fs'),upb=$('up');
