@@ -951,6 +951,126 @@ function pageResponse(env, boot, lang, pth, base, cc) {
   });
 }
 
+const QUOTA_LEVELS = [50, 75, 90, 95, 99];
+const WIB = 7 * 3600 * 1000;
+
+async function cfGql(env, query, variables) {
+  const r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + env.CF_API_TOKEN, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables }),
+    signal: AbortSignal.timeout(8000),
+  });
+  const j = await r.json();
+  if (j.errors && j.errors.length) throw new Error(String(j.errors[0].message || 'graphql error'));
+  const acc = j.data && j.data.viewer && j.data.viewer.accounts && j.data.viewer.accounts[0];
+  if (!acc) throw new Error('akun tidak ditemukan (periksa CF_ACCOUNT_ID)');
+  return acc;
+}
+
+const Q_REQ = 'query ($acc: String!, $d0: Time!, $h0: Time!, $now: Time!) { viewer { accounts(filter: { accountTag: $acc }) { today: workersInvocationsAdaptive(limit: 1, filter: { datetime_geq: $d0, datetime_leq: $now }) { sum { requests errors } } hour: workersInvocationsAdaptive(limit: 1, filter: { datetime_geq: $h0, datetime_leq: $now }) { sum { requests } } } } }';
+const Q_D1 = 'query ($acc: String!, $d0: Date!, $d1: Date!) { viewer { accounts(filter: { accountTag: $acc }) { d1AnalyticsAdaptiveGroups(limit: 1, filter: { date_geq: $d0, date_leq: $d1 }) { sum { rowsRead rowsWritten } } } } }';
+
+const nfmt = (n) => Number(n || 0).toLocaleString('id-ID');
+const wibTime = (ms) => new Date(ms + WIB).toISOString().slice(11, 16) + ' WIB';
+
+async function adminSend(env, text) {
+  const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.ADMINGRAM, text, disable_web_page_preview: true }),
+    signal: AbortSignal.timeout(8000),
+  });
+  return r.ok;
+}
+
+async function adminGet(env, k) {
+  try {
+    const r = await db(env).prepare('SELECT v FROM admin_state WHERE k = ?').bind(k).first();
+    return r ? r.v : null;
+  } catch (e) { return null; }
+}
+
+async function adminSet(env, k, v) {
+  try {
+    await db(env).prepare('INSERT INTO admin_state (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(k, v).run();
+  } catch (e) {}
+}
+
+async function monitorQuota(env, now) {
+  if (!env.ADMINGRAM || !env.CF_API_TOKEN || !env.CF_ACCOUNT_ID || !env.TELEGRAM_BOT_TOKEN) return;
+  const limit = Number(env.CF_REQ_LIMIT) || 100000;
+  const d1Write = Number(env.CF_D1_WRITE_LIMIT) || 100000;
+  const d1Read = Number(env.CF_D1_READ_LIMIT) || 5000000;
+  const site = env.SITE_NAME || 'mempool.my.id';
+  const dt = new Date(now);
+  const day = dt.toISOString().slice(0, 10);
+  try {
+    await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run();
+  } catch (e) { return; }
+
+  try {
+    if (dt.getUTCHours() === 0 && dt.getUTCMinutes() === 10 && !(await adminGet(env, 'sum_' + day))) {
+      const y0 = new Date(Date.parse(day + 'T00:00:00Z') - 86400000);
+      const yd = y0.toISOString().slice(0, 10);
+      const a = await cfGql(env, Q_REQ, { acc: env.CF_ACCOUNT_ID, d0: yd + 'T00:00:00Z', h0: yd + 'T00:00:00Z', now: yd + 'T23:59:59Z' });
+      const req = (a.today[0] && a.today[0].sum.requests) || 0;
+      let extra = '';
+      try {
+        const b = await cfGql(env, Q_D1, { acc: env.CF_ACCOUNT_ID, d0: yd, d1: yd });
+        const s = (b.d1AnalyticsAdaptiveGroups[0] && b.d1AnalyticsAdaptiveGroups[0].sum) || {};
+        extra = '\nDatabase: ' + nfmt(s.rowsRead) + ' baca, ' + nfmt(s.rowsWritten) + ' tulis.';
+      } catch (e) {}
+      await adminSend(env, '📊 Ringkasan kemarin (' + yd + ') - ' + site + '\nPermintaan: ' + nfmt(req) + ' dari ' + nfmt(limit) + ' (' + Math.round(req / limit * 100) + '% kuota harian).' + extra);
+      await adminSet(env, 'sum_' + day, '1');
+    }
+
+    const a = await cfGql(env, Q_REQ, { acc: env.CF_ACCOUNT_ID, d0: day + 'T00:00:00Z', h0: new Date(now - 3600000).toISOString(), now: dt.toISOString() });
+    const used = (a.today[0] && a.today[0].sum.requests) || 0;
+    const hourReq = (a.hour[0] && a.hour[0].sum.requests) || 0;
+    const pct = used / limit * 100;
+    const resetMs = Date.parse(day + 'T00:00:00Z') + 86400000;
+
+    let forecast;
+    if (hourReq > 0 && used < limit) {
+      const endMs = now + (limit - used) / (hourReq / 3600) * 1000;
+      forecast = endMs >= resetMs ? 'Dengan kecepatan saat ini, kuota masih aman sampai reset pukul ' + wibTime(resetMs) + '.' : 'Perkiraan kuota habis sekitar pukul ' + wibTime(endMs) + ' (' + Math.max(1, Math.round((endMs - now) / 60000)) + ' menit lagi) jika kecepatan tidak berubah.';
+    } else if (used >= limit) {
+      forecast = 'Kuota sudah habis. Situs bisa menampilkan error sampai reset pukul ' + wibTime(resetMs) + '.';
+    } else {
+      forecast = 'Tidak ada lalu lintas dalam 1 jam terakhir.';
+    }
+
+    const body = 'Permintaan hari ini: ' + nfmt(used) + ' dari ' + nfmt(limit) + ' (' + Math.round(pct) + '%).\nKecepatan 1 jam terakhir: sekitar ' + nfmt(hourReq) + ' permintaan per jam.\n' + forecast + '\nKuota direset setiap pukul ' + wibTime(resetMs) + '.';
+
+    if (!(await adminGet(env, 'hello'))) {
+      if (await adminSend(env, '✅ Pemantauan kuota Cloudflare aktif untuk ' + site + '.\n' + body + '\nAnda akan mendapat pesan saat pemakaian mencapai 50%, 75%, 90%, 95%, dan 99%.')) await adminSet(env, 'hello', '1');
+    }
+
+    const key = 'lvl_' + day;
+    const last = Number(await adminGet(env, key)) || 0;
+    const hit = QUOTA_LEVELS.filter((l) => pct >= l).pop() || 0;
+    if (hit > last) {
+      const icon = hit >= 95 ? '🚨' : hit >= 75 ? '⚠️' : 'ℹ️';
+      if (await adminSend(env, icon + ' Kuota Cloudflare ' + site + ' sudah terpakai ' + hit + '%\n' + body)) await adminSet(env, key, String(hit));
+    }
+
+    try {
+      const b = await cfGql(env, Q_D1, { acc: env.CF_ACCOUNT_ID, d0: day, d1: day });
+      const s = (b.d1AnalyticsAdaptiveGroups[0] && b.d1AnalyticsAdaptiveGroups[0].sum) || {};
+      const wp = (s.rowsWritten || 0) / d1Write * 100, rp = (s.rowsRead || 0) / d1Read * 100;
+      if ((wp >= 80 || rp >= 80) && !(await adminGet(env, 'd1_' + day))) {
+        if (await adminSend(env, '⚠️ Kuota database ' + site + ' hampir habis hari ini.\nTulis: ' + nfmt(s.rowsWritten) + ' dari ' + nfmt(d1Write) + ' (' + Math.round(wp) + '%).\nBaca: ' + nfmt(s.rowsRead) + ' dari ' + nfmt(d1Read) + ' (' + Math.round(rp) + '%).')) await adminSet(env, 'd1_' + day, '1');
+      }
+    } catch (e) {}
+  } catch (e) {
+    if (!(await adminGet(env, 'err_' + day))) {
+      await adminSet(env, 'err_' + day, '1');
+      try { await adminSend(env, '❗ Pemantauan kuota ' + site + ' gagal dijalankan: ' + String(e && e.message || e).slice(0, 180) + '\nPeriksa secret CF_API_TOKEN (izin: Account Analytics Read) dan CF_ACCOUNT_ID.'); } catch (x) {}
+    }
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -973,6 +1093,7 @@ export default {
       if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'method_not_allowed' }, 405);
       if (apiLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) return json({ error: 'rate_limited' }, 429, RL_HEADERS);
       if (url.pathname.indexOf('/api/m/') === 0) return handleProxy(request, ctx, url);
+      if (url.pathname === '/api/time') return json({ t: Date.now() }, 200, { 'Cache-Control': 'no-store' });
       if (url.pathname === '/api/all') return handleAll(request, env, ctx, url);
       if (url.pathname === '/api/history') return handleHistory(request, env, ctx, url);
       if (url.pathname === '/api/rates') return handleRates(request, env, ctx, url);
@@ -999,5 +1120,6 @@ export default {
       if (min % 5 === 0) await refreshRates(env);
       if (min === 0) await pruneHistory(env, Math.floor(Date.now() / 1000));
     })());
+    if (new Date(event.scheduledTime).getUTCMinutes() % 10 === 0) ctx.waitUntil(monitorQuota(env, event.scheduledTime).catch(() => {}));
   },
 };

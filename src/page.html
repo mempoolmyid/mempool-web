@@ -806,7 +806,8 @@ const f2=(n,d=2)=>{n=num(n);return n==null?'-':n.toLocaleString(LOC,{maximumFrac
 const sh=h=>{h=String(h||'');return h.length>16?h.slice(0,8)+'…'+h.slice(-6):h};
 const dt=t=>new Date(t>1e12?t:t*1e3).toLocaleDateString(LOC,{day:'numeric',month:'short'});
 const hm=t=>new Date(t*1e3).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
-const ago=t=>{const m=Math.floor((Date.now()/1e3-t)/60);return m<1?T('Baru saja'):T(m+' mnt lalu')};
+const nowS=()=>(Date.now()+(typeof TOFF==='number'?TOFF:0))/1e3;
+const ago=t=>{const m=Math.floor((nowS()-t)/60);return m<1?T('Baru saja'):T(m+' mnt lalu')};
 const agoS=t=>{const s=Math.max(0,Math.round(Date.now()/1e3-t));return s<90?s+' dtk':Math.round(s/60)+' mnt'};
 const SITE=(document.querySelector('meta[name=site-name]')||{}).content||'mempool.my.id';
 const C=['#299cdb','#0ab39c','#66b9ea','#f7b84b','#f06548'];
@@ -1590,7 +1591,10 @@ w.onclose=()=>{if(WS===w){WS=null;WSOK=false;document.documentElement.dataset.ws
 w.onerror=()=>{try{w.close()}catch(x){}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(WSH);WSH=setTimeout(()=>{if(WS){try{WS.close()}catch(e){}}},60000)}else{clearTimeout(WSH);WSR=0;wsOpen()}});
 wsOpen();
-setInterval(tick,30000);setInterval(tkUi,15000);let AGS='';setInterval(()=>{if(document.hidden||(cur!=='fee'&&cur!=='mining'))return;const b=L('bl');if(!b||!b.length)return;const n=Date.now()/1e3,g=b.slice(0,12).map(x=>Math.floor((n-x.timestamp)/60)).join();if(g!==AGS){AGS=g;sched()}},1000);setInterval(tickCountdowns,1000);
+var TOFF=0;
+function tsync(){const t0=Date.now();fetch('/api/time',{cache:'no-store'}).then(r=>r.json()).then(j=>{const t1=Date.now();if(j&&j.t>0){TOFF=j.t+(t1-t0)/2-t1;sched()}}).catch(()=>{})}
+tsync();setInterval(tsync,600000);
+setInterval(tick,30000);setInterval(tkUi,15000);let AGS='';setInterval(()=>{if(document.hidden||(cur!=='fee'&&cur!=='mining'))return;const b=L('bl');if(!b||!b.length)return;const n=nowS(),g=b.slice(0,12).map(x=>Math.floor((n-x.timestamp)/60)).join();if(g!==AGS){AGS=g;sched()}},1000);setInterval(tickCountdowns,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const c=Cc.all;if(!c||Date.now()-c.t>30000)tick(1)}});
 (()=>{
 const gsf=$('gsf'),gs=$('gs'),fsb=$('fs'),upb=$('up');
