@@ -94,5 +94,7 @@ export default {
     '~30 min': '~30 menit',
     '~60 min': '~60 menit',
     '~{0#} min': '~{0#} menit',
+    'USD: M = Million, B = Billion, T = Trillion': 'USD: M = Juta, B = Miliar, T = Triliun',
+    '{0}: M = Million, B = Billion, T = Trillion': '{0}: M = Juta, B = Miliar, T = Triliun',
   },
 };
