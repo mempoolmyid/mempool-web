@@ -805,7 +805,7 @@ const f2=(n,d=2)=>{n=num(n);return n==null?'-':n.toLocaleString(LOC,{maximumFrac
 const sh=h=>{h=String(h||'');return h.length>16?h.slice(0,8)+'…'+h.slice(-6):h};
 const dt=t=>new Date(t>1e12?t:t*1e3).toLocaleDateString(LOC,{day:'numeric',month:'short'});
 const hm=t=>new Date(t*1e3).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
-const ago=t=>Math.max(1,Math.round((Date.now()/1e3-t)/60))+' mnt lalu';
+const ago=t=>T(Math.max(1,Math.round((Date.now()/1e3-t)/60))+' mnt lalu');
 const agoS=t=>{const s=Math.max(0,Math.round(Date.now()/1e3-t));return s<90?s+' dtk':Math.round(s/60)+' mnt'};
 const SITE=(document.querySelector('meta[name=site-name]')||{}).content||'mempool.my.id';
 const C=['#299cdb','#0ab39c','#66b9ea','#f7b84b','#f06548'];
@@ -1479,7 +1479,7 @@ finally{btn.disabled=false;tsTok='';if(tsId!==null&&window.turnstile)window.turn
 function tkUi(){curSync();const e=$('tk');if(!e)return;const c=Cc.all,d=c&&c.v;
 if(!d||!d.fees){e.innerHTML='<span>Memuat harga dan fee…</span>';return}
 const old=d.updatedAt&&Date.now()/1e3-d.updatedAt>300;
-e.innerHTML=`<span>BTC/USD <b>${d.price!=null?'$'+f(d.price):'-'}</b></span><span>High <b>${f2(d.fees.fastestFee)}</b> <i>sat/vB</i></span><span>Medium <b>${f2(d.fees.halfHourFee)}</b></span><span>Low <b>${f2(d.fees.hourFee)}</b></span><span class="age"><u class="${old?'old':''}"></u>${d.updatedAt?(old?'Data lama · ':'')+agoS(d.updatedAt)+' lalu':'Live'}</span>`}
+e.innerHTML=`<span>BTC/USD <b>${d.price!=null?'$'+f(d.price):'-'}</b></span><span>High <b>${f2(d.fees.fastestFee)}</b> <i>sat/vB</i></span><span>Medium <b>${f2(d.fees.halfHourFee)}</b></span><span>Low <b>${f2(d.fees.hourFee)}</b></span><span class="age"><u class="${old?'old':''}"></u>${d.updatedAt?(old?T('Data lama')+' · ':'')+T(agoS(d.updatedAt)+' lalu'):'Live'}</span>`}
 
 let cur='fee',rid=0,first=true;
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33)^s.charCodeAt(i);return (h>>>0).toString(36)+s.length};

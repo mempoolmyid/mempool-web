@@ -313,5 +313,7 @@ export default {
     'Ubah tag': 'Edit tag',
     'Rp: JT = Juta, M = Miliar, T = Triliun': 'Rp: JT = Juta (million), M = Miliar (billion), T = Triliun (trillion)',
     'Hapus pencarian': 'Clear search',
+    '{0#} dtk lalu': '{0#} s ago',
+    'Data lama': 'Stale data',
   },
 };
