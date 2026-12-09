@@ -159,7 +159,9 @@ async function swr(ctx, key, ttl, produce, maxKeep) {
   const store = (res) => {
     const h = new Headers(res.headers);
     h.set('Cache-Control', 'public, max-age=' + keep);
-    h.set('X-Cached-At', String(Date.now()));
+    const src = h.get('X-Data-Source') || '';
+    const back = maxKeep && src && src.indexOf('mempool.space') !== 0 ? Math.max(0, ttl - 3) * 1000 : 0;
+    h.set('X-Cached-At', String(Date.now() - back));
     return cache.put(key, new Response(res.body, { status: 200, headers: h }));
   };
   const hit = await cache.match(key);
