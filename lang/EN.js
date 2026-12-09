@@ -312,5 +312,6 @@ export default {
     'Kami berusaha membalas dalam 1–2 hari kerja.': 'We aim to reply within 1–2 business days.',
     'Ubah tag': 'Edit tag',
     'Rp: JT = Juta, M = Miliar, T = Triliun': 'Rp: JT = Juta (million), M = Miliar (billion), T = Triliun (trillion)',
+    'Hapus pencarian': 'Clear search',
   },
 };
