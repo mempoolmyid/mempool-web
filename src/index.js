@@ -671,10 +671,10 @@ const SEO_PAGES = {
     title: 'Data Sources & Reliability – Mempool.my.id',
     desc: 'Review the public data providers, fallback sources, and update intervals behind Mempool.my.id: mempool, mining, Lightning Network, BTC price, and exchange rate data.',
   },
-  '/learn': {
+  '/knowledge': {
     k: 'learn',
-    title: 'Learn Bitcoin: Glossary & FAQ – Mempool.my.id',
-    desc: 'A plain-language Bitcoin glossary: mempool, fees, sat/vB, blocks, mining, halving, Lightning Network, and how to read the data on Mempool.my.id.',
+    title: 'Knowledge Base – Mempool.my.id',
+    desc: 'Reference for Bitcoin terminology, including mempool, fee rate, blocks, mining, halving and the Lightning Network.',
   },
   '/contact': {
     k: 'contact',
@@ -1248,6 +1248,7 @@ export default {
       return json({ error: 'not_found' }, 404);
     }
 
+    if (url.pathname.replace(/\/+$/, '') === '/learn') return Response.redirect(url.origin + '/knowledge' + url.search, 301);
     if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname.replace(/\/+$/, '') === '/kontak') return Response.redirect(url.origin + '/contact' + url.search, 301);
 
     if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(SEO_PAGES, seoPath(url.pathname))) {

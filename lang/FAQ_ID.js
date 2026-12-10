@@ -1,51 +1,165 @@
-// Glosarium halaman /learn: [istilah, penjelasan]
+// Konten halaman /knowledge
 export default {
-  title: "Belajar Bitcoin",
-  intro: "Penjelasan sederhana untuk semua istilah di web ini.",
-  search: "Cari istilah, misalnya mempool",
-  empty: "Istilah tidak ditemukan.",
-  cats: [
-    ["Dasar", [
-      ["Apa itu Bitcoin?", "Uang digital yang berjalan di jaringan publik tanpa perantara bank. Jumlahnya dibatasi 21 juta."],
-      ["Satoshi (sat)", "Satuan terkecil. 1 BTC = 100.000.000 sat."],
-      ["Address", "Tujuan untuk menerima bitcoin, mirip nomor rekening. Aman untuk dibagikan."],
-      ["Private key dan seed phrase", "Rahasia yang menguasai dana Anda. Jangan berikan ke siapa pun, termasuk web ini."],
-      ["Wallet", "Aplikasi atau perangkat yang menyimpan kunci dan menandatangani transaksi."],
-      ["UTXO", "Potongan bitcoin yang belum dipakai. Saldo Anda adalah jumlah semua UTXO."]
-    ]],
-    ["Transaksi dan fee", [
-      ["Transaksi dan TXID", "Pengiriman bitcoin. TXID adalah nomor uniknya."],
-      ["Input dan output", "Input adalah koin yang dipakai; output adalah tujuannya, termasuk kembalian."],
-      ["Mempool", "Ruang tunggu transaksi yang belum masuk block."],
-      ["Konfirmasi", "Transaksi yang masuk block punya 1 konfirmasi. Tiap block baru menambah satu."],
-      ["Fee dan sat/vB", "Biaya untuk miner, dihitung satoshi per virtual byte. Makin tinggi biasanya makin cepat."],
-      ["vByte dan weight", "Ukuran transaksi. Satu block memuat maksimal 4.000.000 weight unit."],
-      ["High, Medium, Low", "Perkiraan fee rate untuk konfirmasi cepat atau lambat. Bukan jaminan."],
-      ["RBF (replacement)", "Mengirim ulang transaksi yang belum terkonfirmasi dengan fee lebih tinggi."]
-    ]],
-    ["Block dan mining", [
-      ["Block dan block height", "Kumpulan transaksi. Height adalah urutannya di blockchain."],
-      ["Block hash", "Sidik jari sebuah block."],
-      ["Mining dan mining pool", "Komputer bersaing menambah block. Pool menggabungkan tenaga dan membagi hasilnya."],
-      ["Hashrate", "Total daya komputasi yang mengamankan jaringan."],
-      ["Penyesuaian difficulty", "Tiap 2.016 block kesulitan diubah agar jarak block tetap sekitar 10 menit."],
-      ["Reward block", "Koin baru (subsidi) ditambah fee transaksi, diterima miner."],
-      ["Halving", "Tiap 210.000 block subsidi dipotong setengah. Saat ini 3,125 BTC."],
-      ["Keberuntungan pool", "Block yang didapat dibanding perkiraan dari hashrate pool. 100% berarti sesuai."],
-      ["Kesehatan block", "Seberapa mirip isi block dengan prediksi dari mempool."],
-      ["Nonce dan Merkle root", "Nonce adalah angka yang diubah-ubah miner; Merkle root merangkum semua transaksi block."]
-    ]],
-    ["Lightning Network", [
-      ["Lightning Network", "Lapisan di atas Bitcoin untuk pembayaran cepat dan murah."],
-      ["Node dan channel", "Node adalah komputer di jaringan; channel adalah jalur pembayaran antara dua node."],
-      ["Capacity", "Jumlah BTC yang dikunci di channel publik."],
-      ["Base fee dan fee rate", "Biaya tetap ditambah biaya sebanding jumlah yang diteruskan."],
-      ["Clearnet dan Tor", "Koneksi internet biasa, atau jaringan penyamar identitas."]
-    ]],
-    ["Menggunakan web ini", [
-      ["Explorer", "Cari address, TXID, block hash atau block height."],
-      ["Konverter", "Mengubah BTC, sat dan mata uang lokal. Kursnya perkiraan."],
-      ["“2 menit lalu” dan real-time", "Waktu menunjukkan kapan data harga dan fee terakhir diperbarui. Real-time berarti block dan transaksi baru masuk otomatis."]
-    ]],
+ "title": "Basis Pengetahuan",
+ "intro": "Rujukan istilah Bitcoin dan data yang ditampilkan di situs ini.",
+ "search": "Cari istilah",
+ "empty": "Istilah tidak ditemukan.",
+ "toc": "Kategori",
+ "open": "Buka semua",
+ "close": "Tutup semua",
+ "cats": [
+  [
+   "Dasar",
+   [
+    [
+     "Bitcoin",
+     "Bitcoin adalah mata uang digital yang berjalan di jaringan terbuka tanpa bank maupun pengelola pusat. Jumlahnya dibatasi sebanyak 21 juta koin."
+    ],
+    [
+     "Satoshi",
+     "Satoshi adalah satuan terkecil bitcoin. Satu bitcoin setara dengan 100.000.000 satoshi."
+    ],
+    [
+     "Address",
+     "Address adalah tujuan untuk menerima bitcoin. Anda dapat memberikannya kepada pengirim, seperti halnya nomor rekening."
+    ],
+    [
+     "Private key dan seed phrase",
+     "Keduanya merupakan kunci rahasia atas dana Anda. Jangan berikan kepada siapa pun. Situs ini tidak pernah memintanya."
+    ],
+    [
+     "Wallet",
+     "Wallet adalah aplikasi atau perangkat yang menyimpan kunci dan menandatangani transaksi Anda."
+    ],
+    [
+     "UTXO",
+     "UTXO adalah bitcoin dari suatu transaksi yang belum dibelanjakan. Saldo sebuah address merupakan jumlah seluruh UTXO miliknya."
+    ]
+   ]
   ],
+  [
+   "Transaksi dan Fee",
+   [
+    [
+     "Transaksi dan TXID",
+     "Transaksi memindahkan bitcoin dari satu pihak ke pihak lain. Setiap transaksi memiliki nomor identitas unik yang disebut TXID."
+    ],
+    [
+     "Input dan output",
+     "Input adalah dana yang dibelanjakan. Output adalah tujuan pengiriman, termasuk kembalian untuk pengirim."
+    ],
+    [
+     "Mempool",
+     "Mempool menampung transaksi yang sudah disiarkan tetapi belum masuk ke dalam block."
+    ],
+    [
+     "Konfirmasi",
+     "Transaksi memperoleh konfirmasi pertama saat masuk ke dalam block. Setiap block berikutnya menambah satu konfirmasi."
+    ],
+    [
+     "Fee rate",
+     "Fee rate dihitung dalam satoshi per virtual byte dan ditulis sat/vB. Fee rate yang lebih tinggi umumnya lebih cepat dikonfirmasi."
+    ],
+    [
+     "Virtual size dan weight",
+     "Keduanya menunjukkan besarnya ruang block yang dipakai sebuah transaksi. Satu block dibatasi 4.000.000 weight unit."
+    ],
+    [
+     "High, Medium dan Low",
+     "Ketiganya adalah perkiraan fee rate untuk kecepatan konfirmasi yang berbeda. Angka tersebut bukan jaminan."
+    ],
+    [
+     "Replace-By-Fee",
+     "Replace-By-Fee memungkinkan transaksi yang belum dikonfirmasi dikirim ulang dengan fee lebih tinggi."
+    ]
+   ]
+  ],
+  [
+   "Block dan Mining",
+   [
+    [
+     "Block dan block height",
+     "Block adalah kumpulan transaksi yang telah dikonfirmasi. Block height menunjukkan urutannya di blockchain."
+    ],
+    [
+     "Block hash",
+     "Block hash adalah sidik digital yang unik bagi setiap block."
+    ],
+    [
+     "Mining dan mining pool",
+     "Para miner bersaing menambahkan block baru. Mining pool menggabungkan daya komputasi banyak miner dan membagi hasilnya."
+    ],
+    [
+     "Hashrate",
+     "Hashrate adalah total daya komputasi yang mengamankan jaringan."
+    ],
+    [
+     "Penyesuaian difficulty",
+     "Setiap 2.016 block, jaringan menyesuaikan difficulty agar block tetap hadir kira-kira setiap sepuluh menit."
+    ],
+    [
+     "Reward block",
+     "Miner sebuah block menerima koin baru, yang disebut subsidi, beserta fee transaksi."
+    ],
+    [
+     "Halving",
+     "Subsidi dipotong setengah setiap 210.000 block. Saat ini nilainya 3,125 BTC."
+    ],
+    [
+     "Keberuntungan pool",
+     "Nilai ini membandingkan block yang ditemukan sebuah pool dengan perkiraan berdasarkan hashrate. Angka 100% berarti sesuai perkiraan."
+    ],
+    [
+     "Kesehatan block",
+     "Nilai ini menunjukkan kemiripan isi block dengan block yang diperkirakan dari mempool."
+    ],
+    [
+     "Nonce dan Merkle root",
+     "Nonce adalah angka yang diubah miner saat mencari hash yang sah. Merkle root merangkum seluruh transaksi dalam block."
+    ]
+   ]
+  ],
+  [
+   "Lightning Network",
+   [
+    [
+     "Lightning Network",
+     "Lightning Network adalah lapisan kedua di atas Bitcoin untuk pembayaran yang cepat dan murah."
+    ],
+    [
+     "Node dan channel",
+     "Node adalah komputer yang ikut dalam jaringan. Channel adalah jalur pembayaran antara dua node."
+    ],
+    [
+     "Capacity",
+     "Capacity adalah jumlah bitcoin yang ditempatkan pada channel publik."
+    ],
+    [
+     "Base fee dan fee proporsional",
+     "Node perantara dapat mengenakan biaya tetap, ditambah biaya sesuai besarnya pembayaran."
+    ],
+    [
+     "Clearnet dan Tor",
+     "Clearnet adalah koneksi internet biasa. Tor adalah jaringan yang menyamarkan lokasi penggunanya."
+    ]
+   ]
+  ],
+  [
+   "Menggunakan Situs Ini",
+   [
+    [
+     "Explorer",
+     "Gunakan Explorer untuk mencari address, TXID, block hash atau block height."
+    ],
+    [
+     "Konverter",
+     "Konverter menghitung nilai antara bitcoin, satoshi dan mata uang lokal. Kurs yang ditampilkan berupa perkiraan."
+    ],
+    [
+     "Waktu pembaruan dan real-time",
+     "Waktu menunjukkan kapan data harga dan fee terakhir diperbarui. Real-time berarti block dan transaksi baru muncul secara otomatis."
+    ]
+   ]
+  ]
+ ]
 };
