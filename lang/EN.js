@@ -1,6 +1,9 @@
 export default {
   meta: { code: 'EN', name: 'English', locale: 'en-US' },
   strings: {
+    '🟢 Waktu (mis. 2 menit lalu): kapan data harga dan fee terakhir diperbarui.': '🟢 Time (e.g. 2 min ago): when price and fee data were last updated.',
+    '⚡ real-time: block dan transaksi baru masuk otomatis.': '⚡ real-time: new blocks and transactions arrive automatically.',
+    'Info status data': 'Data status info',
     'Antrean transaksi yang belum masuk block.': 'Queue of transactions not yet in a block.',
     'Isi mempool dikelompokkan menurut fee rate.': 'Mempool contents grouped by fee rate.',
     'Total ukuran antrean dalam juta virtual byte.': 'Total queue size in million virtual bytes.',

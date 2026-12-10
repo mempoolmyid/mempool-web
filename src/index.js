@@ -1178,7 +1178,7 @@ const ADM_HTML = String.raw`<!doctype html><html lang="id"><head><meta charset="
 <dialog id="dg"><form id="vf"><b>Kode verifikasi Telegram</b><input id="code" inputmode="numeric" maxlength="6" required><button>Verifikasi</button><small id="dm"></small></form></dialog>
 <div id="adm" hidden><div id="list"></div><button id="out">Keluar</button></div>
 <script nonce="N">
-const S={top:'Header 728x90',hp:'Header HP 320x100',mid:'Bawah konten 970x250',bot:'Footer 468x60'};
+const S={top:'Header 728x90 (di HP otomatis mengecil)'};
 const $=i=>document.getElementById(i);let cid='';
 const api=async(a,b)=>{const r=await fetch('/api/adm/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});const j=await r.json();if(!r.ok)throw new Error(j.error);return j;};
 const say=t=>{$('msg').textContent=t;};
