@@ -1071,6 +1071,31 @@ async function monitorQuota(env, now) {
   }
 }
 
+const SITEMAP_STATIC_LASTMOD = '2026-12-10';
+const SITEMAP_META = {
+  home: ['hourly', '1.0', 1],
+  fee: ['hourly', '0.9', 1],
+  mining: ['hourly', '0.9', 1],
+  'stats-non': ['daily', '0.8', 1],
+  'stats-ln': ['daily', '0.8', 1],
+  explorer: ['weekly', '0.8', 0],
+  konverter: ['weekly', '0.7', 0],
+  about: ['monthly', '0.5', 0],
+  source: ['monthly', '0.5', 0],
+  contact: ['monthly', '0.4', 0],
+};
+
+function sitemapXml(base) {
+  const today = new Date().toISOString().slice(0, 10);
+  const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  const rows = Object.keys(SEO_PAGES).map((p) => {
+    const s = SEO_PAGES[p];
+    const m = SITEMAP_META[s.k] || ['weekly', '0.5', 0];
+    return '  <url>\n    <loc>' + x(base + (p === '/' ? '/' : p)) + '</loc>\n    <lastmod>' + (m[2] ? today : SITEMAP_STATIC_LASTMOD) + '</lastmod>\n    <changefreq>' + m[0] + '</changefreq>\n    <priority>' + m[1] + '</priority>\n    <image:image>\n      <image:loc>' + x(base + '/asset/banner') + '</image:loc>\n      <image:title>' + x(s.title) + '</image:title>\n      <image:caption>' + x(s.desc) + '</image:caption>\n    </image:image>\n  </url>';
+  });
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows.join('\n') + '\n</urlset>\n';
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -1083,7 +1108,11 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...SEC, Allow: 'GET, HEAD, POST' } });
 
     if (url.pathname === '/robots.txt') {
-      return new Response('User-agent: *\nAllow: /\nDisallow: /api/\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });
+      return new Response('User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ' + seoBase(env, url) + '/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });
+    }
+
+    if (url.pathname === '/sitemap.xml' && (request.method === 'GET' || request.method === 'HEAD')) {
+      return new Response(request.method === 'HEAD' ? null : sitemapXml(seoBase(env, url)), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...SEC } });
     }
 
     if (url.pathname.indexOf('/asset/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleAsset(request, env, ctx, url);
