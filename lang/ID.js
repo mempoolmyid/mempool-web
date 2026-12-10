@@ -1,7 +1,7 @@
 export default {
   meta: { code: 'ID', name: 'Bahasa Indonesia', locale: 'id-ID' },
   strings: {
-    'Knowledge Base': 'Basis Pengetahuan',
+    'Knowledge Base': 'Pengetahuan Dasar',
     'About': 'Tentang',
     'Amount': 'Jumlah',
     'Average fees': 'Rata-rata fee',

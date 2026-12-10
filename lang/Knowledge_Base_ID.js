@@ -1,7 +1,7 @@
 // Konten halaman /knowledge
 export default {
- "title": "Basis Pengetahuan",
- "intro": "Rujukan istilah Bitcoin dan data yang ditampilkan di situs ini, dengan bahasa yang sederhana. Latar belakang teknis tidak diperlukan.",
+ "title": "Pengetahuan Dasar",
+ "intro": "Rujukan istilah Bitcoin yang umum digunakan",
  "search": "Cari istilah",
  "empty": "Istilah tidak ditemukan.",
  "toc": "Kategori",

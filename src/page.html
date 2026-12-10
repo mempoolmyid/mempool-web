@@ -817,6 +817,14 @@ html[data-ws="1"] #tk::after{content:"\26A1  real-time";display:inline-block;mar
 .lsrc li:last-child{border-bottom:0}
 .lsrc li a{flex:none;min-width:220px;font-weight:600}
 .lsrc li span{flex:1 1 280px;color:var(--mu);font-size:14px;line-height:1.65}
+.lsr{flex-wrap:nowrap;align-items:center;gap:10px}
+.lsr input{flex:0 1 300px;min-width:0;height:40px;box-sizing:border-box;padding:0 14px}
+.lsr .ltool{flex:none;margin:0;gap:10px}
+.lsr .ltool button{height:40px;box-sizing:border-box;padding:0 16px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
+@media(max-width:700px){.lsr{flex-wrap:wrap;width:100%}.lsr input{flex:1 1 100%}.lsr .ltool{width:100%}.lsr .ltool button{flex:1}}
+.lcat h2,.lsrc h2{padding:15px 20px;background:var(--hb);border-bottom:1px solid var(--hl);border-radius:3px 3px 0 0;color:var(--ht);font-size:15.5px;font-weight:600;line-height:1.4}
+.lnav{padding:0 0 8px;overflow:hidden}
+.lnav b{margin:0 0 8px;padding:15px 16px;background:var(--hb);border-bottom:1px solid var(--hl);color:var(--ht);font-size:15.5px;font-weight:600;line-height:1.4}
 .lhd{align-items:center}
 .lsr{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .lsr input{width:min(300px,100%)}
