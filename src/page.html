@@ -7,7 +7,6 @@
 <meta name="site-name" content="__SITE_NAME__"><meta name="ts-sitekey" content="__SITEKEY__">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#299cdb"><meta name="theme-color" content="#192330" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="/asset/favicon"><link rel="apple-touch-icon" href="/asset/favicon">
 <script nonce="__NONCE__">try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')document.documentElement.dataset.theme=s}catch(e){}</script>
-<script nonce="__NONCE__">(()=>{const ed=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]');addEventListener('contextmenu',e=>{if(!ed(e.target))e.preventDefault()});addEventListener('keydown',e=>{const k=String(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,one=k.length===1;if(e.key==='F12'||(c&&one&&k==='u')||(c&&e.shiftKey&&one&&'ijck'.indexOf(k)>=0)||(e.metaKey&&e.altKey&&one&&'iujc'.indexOf(k)>=0)){e.preventDefault();e.stopPropagation()}},true);addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()})})();</script>
 <script nonce="__NONCE__">window.__L=__LANG__;window.__SEO=__SEO_MAP__;window.__GEO='__GEO__';</script>
 <style>
 :root{--bg:#f3f3f9;--bg2:#ffffff;--sb:#ffffff;--tx:#495057;--hd:#343a40;--mu:#878a99;--ln:#e9ebec;--th:#f3f6f9;--ac:#299cdb;--at:#1f87c0;--a2:#66b9ea;--am:#f7b84b;--ok:#0ab39c;--bad:#f06548;--chip:#dff0fa;--glow:rgba(41,156,219,.28);--gr:#299cdb;--sh:0 1px 2px rgba(56,65,74,.15);--mo:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -134,7 +133,7 @@ tr:hover td{background:color-mix(in srgb,var(--ac) 5%,transparent)}
 .hb u,.prog u,.lr u{animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
 
 .ch{max-width:none}.cc{width:100%;height:auto;display:block;overflow:visible;color:var(--tx)}
-.ax line{stroke:currentColor;opacity:.16;stroke-dasharray:3 4}.ax text{fill:var(--mu);font-size:10px;font-family:inherit;stroke:none}
+.ax line{stroke:currentColor;opacity:.16;stroke-dasharray:3 4}.ax text{fill:var(--mu);font-size:var(--fs,11px);font-family:inherit;stroke:none}
 .xh{stroke:currentColor;opacity:0}.dots{opacity:0}.cc.h .xh{opacity:.28}.cc.h .dots{opacity:1}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin:0 7px 0 18px}.lg i:first-child{margin-left:0}
 #tp{position:fixed;z-index:70;pointer-events:none;background:var(--bg2);border:1px solid var(--ln);border-radius:4px;padding:8px 12px;font-size:12px;line-height:1.55;color:var(--tx);box-shadow:0 8px 24px -8px rgba(15,18,22,.35);opacity:0;transition:opacity .15s}
@@ -785,11 +784,17 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 .xsi .xclr{position:absolute;right:8px;top:50%;display:inline-flex;align-items:center;height:30px;padding:0 14px;border:1px solid #e8a999;border-radius:99px;background:#F5C0B5;color:#7a2616;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;transform:translateY(-50%);transition:background .2s,border-color .2s}
 .xsi .xclr:hover{background:#efa896;border-color:#d9644a}
 .xsi input:placeholder-shown~.xclr{display:none}
-html[data-ws="1"] #tk::after{content:"\26A1  real-time";display:inline-block;margin-left:10px;padding:2px 10px;border-radius:99px;background:rgba(10,179,156,.22);color:#9ff0e2;font-size:11px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+html[data-ws="1"] #tk::after{content:"\26A1  LIVE";display:inline-block;margin-left:10px;padding:2px 10px;border-radius:99px;background:rgba(10,179,156,.22);color:#9ff0e2;font-size:11px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.sh h2 .inf{display:inline-block;position:relative;width:17px;height:17px;margin-left:7px;padding:0;border:1px solid currentColor;border-radius:50%;background:none;color:var(--mu);font:italic 700 11px/15px serif;vertical-align:middle;cursor:help}
+.sh h2 .inf:hover::after,.sh h2 .inf:focus::after{left:-60px;right:auto;bottom:auto;top:24px;width:min(230px,70vw);white-space:normal;letter-spacing:0}
+.pslot{display:flex;justify-content:center;margin:14px auto 0;padding:0 12px}.pslot a{display:flex;align-items:center;justify-content:center;width:100%;max-width:var(--w);aspect-ratio:var(--r);border:1px dashed color-mix(in srgb,var(--ac) 55%,transparent);border-radius:8px;overflow:hidden;color:var(--mu);font-size:13px;text-align:center;text-decoration:none}.pslot a.on{border:0}.pslot img{width:100%;height:100%;object-fit:contain}
+.ps-hp{display:none}@media(max-width:620px){.ps-top{display:none}.ps-hp{display:flex}}.pslot.ps-mid,.pslot.ps-bot{margin-bottom:14px}
 </style></head><body>
 <a class="skip" href="#app">Lewati ke konten</a>
 <header><div class="bar"><a class="logo" href="/" aria-label="__SITE_NAME__"><img src="/asset/logo" alt="__SITE_NAME__" width="270" height="90" decoding="async"></a><nav id="nv" aria-label="Menu utama"><a href="/fee" data-r="fee">Fee</a><a href="/mining" data-r="mining">Mining</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Stats ▾</button><div class="sub"><a href="/stats/onchain" data-r="stats-non">On-chain</a><a href="/stats/lightning" data-r="stats-ln">Lightning</a></div></div><a href="/explorer" data-r="explorer">Explorer</a><a href="/converter" data-r="konverter">Konverter</a><a href="/contact" data-r="contact">Kontak</a></nav><form class="gs" id="gsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Address / TXID / block…" aria-label="Cari address, TXID, block hash atau block height" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="act"><button id="fs" class="ib" type="button" aria-label="Layar penuh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><select id="lg" class="cs" aria-label="Bahasa"></select><select id="cu" class="cs" aria-label="Mata uang lokal"><option value="usd">USD</option></select><button id="th" class="ib" type="button" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tn">Ganti tema</span></button><button id="mb" class="ib" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button></div></div><div class="tk"><div id="tk" aria-live="off"></div></div></header>
-<main><div class="w" id="app" tabindex="-1"><noscript><p class="na" style="padding:40px 0">Halaman ini membutuhkan JavaScript untuk menampilkan data live.</p></noscript></div></main>
+<div class="pslot ps-top" data-s="top"></div><div class="pslot ps-hp" data-s="hp"></div>
+<main><div class="w" id="app" tabindex="-1"><noscript><p class="na" style="padding:40px 0">Halaman ini membutuhkan JavaScript untuk menampilkan data live.</p></noscript></div><div class="pslot ps-mid" data-s="mid"></div></main>
+<div class="pslot ps-bot" data-s="bot"></div>
 <footer><div class="fw"><span class="cp">© <span id="yr"></span> __SITE_NAME__</span><span class="fl"><a href="/about">About</a><a href="/source">Sumber data</a></span></div></footer>
 <button id="up" type="button" aria-label="Kembali ke atas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div id="tp"></div>
@@ -841,7 +846,9 @@ const donut=r=>{const t=r.reduce((s,x)=>s+x[1],0);if(!(t>0))return NA;let o=0;
 return `<div class="dnw"><svg class="dns" viewBox="0 0 42 42" style="transform:rotate(-90deg)" role="img" aria-label="Pool dominance">${r.map(([n,v],i)=>{const l=v/t*100,s=`<circle class="dn" cx="21" cy="21" r="15.9" stroke="${PC[i%PC.length]}" stroke-width="5" pathLength="100" style="stroke-dasharray:${Math.max(0,l-.6).toFixed(2)} 100;stroke-dashoffset:${-o.toFixed(2)}"/>`;o+=l;return s}).join('')}</svg><ul class="dnl">${r.map(([n,v],i)=>`<li><span><i style="--c:${PC[i%PC.length]}"></i>${esc(n)}</span><b>${(v/t*100).toFixed(1)}%</b></li>`).join('')}</ul></div>`};
 const sk='<div class="sk" aria-busy="true"><i style="width:100%"></i><i style="width:86%"></i><i style="width:72%"></i><i style="width:92%"></i></div>';
 const busy=d=>!!d&&d.some(k=>PEND.has(k)&&L(k)==null);
-const S=(t,h,c,d,x)=>{const b=busy(d);return `<section class="s" data-b="${b?1:0}"><div class="sh"><h2>${t}</h2>${c?`<p class="cap">${c}</p>`:''}${x||''}</div><div class="sb">${b?sk:(h||NA)}</div></section>`};
+const TIPS={'Mempool':'Antrean transaksi yang belum masuk block.','Mempool by vBytes (sat/vByte)':'Isi mempool dikelompokkan menurut fee rate.','Mempool size (MvB)':'Total ukuran antrean dalam juta virtual byte.','Transaction vBytes per second (vB/s)':'Kecepatan transaksi baru masuk ke mempool.','Unconfirmed transactions':'Jumlah transaksi yang menunggu konfirmasi.','Fee history (24h)':'Perubahan estimasi fee selama 24 jam.','Block fees chart':'Rata-rata total fee yang diterima miner per block.','Block fees vs subsidy':'Perbandingan fee dengan koin baru dalam reward block.','Block fee rates':'Sebaran fee rate transaksi di dalam block.','Block rewards':'Subsidi koin baru ditambah fee untuk miner.','Block health':'Seberapa mirip isi block dengan prediksi dari mempool.','Block sizes and weights':'Ukuran data dan weight tiap block (maks 4 MWU).','Transactions per block':'Banyaknya transaksi dalam satu block.','Recent block':'Block terbaru yang sudah ditambang.','Pool ranking':'Porsi block yang ditemukan tiap mining pool.','Pools luck':'Hasil pool dibanding perkiraan hashrate-nya.','Difficulty adjustment':'Tingkat kesulitan disesuaikan tiap 2.016 block.','Last difficulty adjustment':'Perubahan difficulty pada penyesuaian terakhir.','Next halving':'Saat subsidi block berkurang setengah.','Hashrate vs difficulty':'Daya komputasi jaringan dibanding tingkat kesulitan.','Recent transaction':'Transaksi yang baru masuk mempool.','Recent replacements':'Transaksi yang diganti dengan fee lebih tinggi (RBF).','Lightning network capacity':'Total BTC dalam channel Lightning publik.','Lightning nodes per network':'Node menurut jenis koneksi (Clearnet atau Tor).','Lightning nodes per country':'Sebaran node Lightning menurut negara.','Top ISPs hosting LN nodes':'Penyedia internet dengan node Lightning terbanyak.','Network statistics':'Ringkasan jumlah node, channel, dan capacity.','Channels statistics':'Rata-rata dan median capacity serta fee channel.'};
+const tip=t=>TIPS[t]?'<button type="button" class="inf" data-tip="'+TIPS[t]+'" aria-label="'+TIPS[t]+'">i</button>':'';
+const S=(t,h,c,d,x)=>{const b=busy(d);return `<section class="s" data-b="${b?1:0}"><div class="sh"><h2>${t}${tip(t)}</h2>${c?`<p class="cap">${c}</p>`:''}${x||''}</div><div class="sb">${b?sk:(h||NA)}</div></section>`};
 const ch=s=>`<div class="ch">${s}</div>`;
 const lg=a=>`<p class="lg">${a.map(([n,c],k)=>`<button type="button" class="lgb" data-k="${k}" aria-pressed="true" title="Klik untuk tampil/sembunyikan"><i style="--c:${c}"></i>${n}</button>`).join('')}</p>`;
 const nums=a=>`<div class="nums">${a.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
@@ -1481,7 +1488,7 @@ finally{btn.disabled=false;tsTok='';if(tsId!==null&&window.turnstile)window.turn
 function tkUi(){curSync();const e=$('tk');if(!e)return;const c=Cc.all,d=c&&c.v;
 if(!d||!d.fees){e.innerHTML='<span>Memuat harga dan fee…</span>';return}
 const old=d.updatedAt&&Date.now()/1e3-d.updatedAt>300;
-e.innerHTML=`<span>BTC/USD <b>${d.price!=null?'$'+f(d.price):'-'}</b></span><span>High <b>${f2(d.fees.fastestFee)}</b> <i>sat/vB</i></span><span>Medium <b>${f2(d.fees.halfHourFee)}</b></span><span>Low <b>${f2(d.fees.hourFee)}</b></span><span class="age"><u class="${old?'old':''}"></u>${d.updatedAt?(old?T('Data lama')+' · ':'')+T(agoS(d.updatedAt)+' lalu'):'Live'}</span>`}
+e.innerHTML=`<span>BTC/USD <b>${d.price!=null?'$'+f(d.price):'-'}</b></span><span>High <b>${f2(d.fees.fastestFee)}</b> <i>sat/vB</i></span><span>Medium <b>${f2(d.fees.halfHourFee)}</b></span><span>Low <b>${f2(d.fees.hourFee)}</b></span><span class="age" title="Waktu sejak data harga dan fee terakhir diperbarui. LIVE berarti block dan transaksi masuk otomatis."><u class="${old?'old':''}"></u>${d.updatedAt?(old?T('Data lama')+' · ':'')+T('Diperbarui')+' '+T(agoS(d.updatedAt)+' lalu'):'Live'}</span>`}
 
 let cur='fee',rid=0,first=true;
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33)^s.charCodeAt(i);return (h>>>0).toString(36)+s.length};
@@ -1623,4 +1630,16 @@ $('cka').onclick=()=>done(1);$('ckx').onclick=()=>done(0)}
 route();
 ckShow();
 })();
-</script></body></html>
+</script><script nonce="__NONCE__">(()=>{
+const ro=new ResizeObserver(es=>{es.forEach(e=>{const w=e.contentRect.width;if(w)e.target.style.setProperty('--fs',Math.min(22,Math.max(10,11.5*600/w))+'px');});});
+const scan=()=>{document.querySelectorAll('svg.cc').forEach(s=>ro.observe(s));};
+new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true});scan();
+const size={top:[728,90],hp:[320,100],mid:[970,250],bot:[468,60]};
+const draw=rows=>{document.querySelectorAll('.pslot').forEach(box=>{const k=box.dataset.s,s=size[k],r=rows.find(x=>x.slot===k),a=document.createElement('a');
+a.style.setProperty('--w',s[0]+'px');a.style.setProperty('--r',s[0]+'/'+s[1]);
+if(r){a.className='on';a.href=r.link;a.target='_blank';a.rel='noopener noreferrer sponsored';const i=document.createElement('img');i.src=r.img;i.alt=r.alt||'';a.appendChild(i);}
+else{a.href='/contact';a.textContent='Pasang iklan di sini \u00b7 '+s[0]+'\u00d7'+s[1];}
+box.textContent='';box.appendChild(a);});};
+fetch('/api/promo').then(r=>r.json()).then(j=>{draw(j.rows||[]);}).catch(()=>{draw([]);});
+})();</script>
+</body></html>
