@@ -1,7 +1,7 @@
 // Konten halaman /knowledge
 export default {
  "title": "Basis Pengetahuan",
- "intro": "Rujukan istilah Bitcoin dan data yang ditampilkan di situs ini, dengan bahasa sederhana. Tidak perlu latar belakang teknis.",
+ "intro": "Rujukan istilah Bitcoin dan data yang ditampilkan di situs ini, dengan bahasa yang sederhana. Latar belakang teknis tidak diperlukan.",
  "search": "Cari istilah",
  "empty": "Istilah tidak ditemukan.",
  "toc": "Kategori",
@@ -13,51 +13,51 @@ export default {
    [
     [
      "Bitcoin",
-     "Bitcoin adalah mata uang digital yang berjalan di jaringan komputer terbuka, tanpa bank maupun pengelola pusat. Siapa pun boleh ikut serta, dan aturannya dijalankan oleh perangkat lunak yang dapat diperiksa semua orang.\nJumlah bitcoin yang akan pernah ada sedikit di bawah 21 juta koin (bukan tepat 21 juta karena pembulatan subsidi block). Koin baru dibuat dengan jadwal tetap yang makin melambat (lihat Halving), sehingga Bitcoin tidak bisa dicetak sesuka hati."
+     "Bitcoin adalah mata uang digital yang berjalan di jaringan komputer terbuka, tanpa bank maupun pengelola pusat. Siapa pun boleh ikut serta, dan aturannya dijalankan oleh perangkat lunak yang dapat diperiksa semua orang.\nJumlah bitcoin yang akan pernah ada selalu sedikit di bawah 21 juta koin. Angkanya tidak tepat 21 juta karena adanya pembulatan pada subsidi block. Koin baru dibuat dengan jadwal tetap yang makin melambat, seperti dijelaskan pada bagian Halving, sehingga Bitcoin tidak dapat dicetak sesuka hati."
     ],
     [
      "Blockchain",
-     "Blockchain adalah buku besar publik yang mencatat seluruh transaksi Bitcoin sejak awal. Transaksi dikelompokkan ke dalam block, dan setiap block terhubung ke block sebelumnya sehingga membentuk rantai.\nKarena tiap block bergantung pada block sebelumnya, mengubah catatan lama berarti harus mengulang seluruh kerja setelahnya. Itu sebabnya riwayat transaksi praktis mustahil dipalsukan."
+     "Blockchain adalah catatan publik bersama yang memuat seluruh transaksi Bitcoin sejak awal. Transaksi dikelompokkan ke dalam block, dan setiap block terhubung dengan block sebelumnya sehingga membentuk rantai.\nKarena setiap block bergantung pada block sebelumnya, mengubah catatan lama berarti harus mengulang seluruh pekerjaan setelahnya. Itulah sebabnya riwayat transaksi praktis mustahil dipalsukan."
     ],
     [
      "Desentralisasi",
-     "Desentralisasi berarti tidak ada satu perusahaan, pemerintah, atau orang yang mengendalikan Bitcoin. Ribuan komputer independen (node) menyimpan salinan buku besar dan memeriksa aturan yang sama.\nJika satu pihak mati atau berbuat curang, jaringan tetap berjalan."
+     "Desentralisasi berarti tidak ada satu perusahaan, pemerintah, atau orang yang mengendalikan Bitcoin. Ribuan komputer independen, yang disebut node, menyimpan salinan buku besar dan memeriksa aturan yang sama.\nJika satu pihak berhenti beroperasi atau berbuat curang, jaringan tetap berjalan."
     ],
     [
      "Full node",
-     "Full node adalah komputer yang mengunduh seluruh blockchain dan memeriksa setiap block dan transaksi berdasarkan aturan Bitcoin secara mandiri. Node juga meneruskan transaksi dan block ke node lain.\nDengan menjalankan node sendiri, Anda dapat memverifikasi pembayaran tanpa mempercayai pihak lain. Situs ini mengambil data dari penyedia data publik, jadi Anda tidak perlu menjalankan node untuk memakainya."
+     "Full node adalah komputer yang mengunduh seluruh blockchain dan memeriksa setiap block serta transaksi berdasarkan aturan Bitcoin secara mandiri. Node juga meneruskan transaksi dan block ke node lain.\nDengan menjalankan node sendiri, Anda dapat memverifikasi pembayaran tanpa harus mempercayai pihak lain. Situs ini mengambil data dari penyedia data publik, sehingga Anda tidak perlu menjalankan node untuk menggunakannya."
     ],
     [
      "Suplai Bitcoin",
-     "Suplai maksimum adalah jumlah bitcoin terbanyak yang pernah bisa ada (sedikit di bawah 21 juta). Suplai beredar adalah jumlah yang sudah ditambang sejauh ini.\nSuplai beredar juga menghitung koin yang hilang atau tidak aktif, misalnya karena pemiliknya kehilangan kunci, sehingga koin yang benar-benar bisa diperdagangkan lebih sedikit."
+     "Suplai maksimum adalah jumlah bitcoin terbanyak yang dapat pernah ada, yaitu sedikit di bawah 21 juta. Suplai beredar adalah jumlah yang sudah ditambang hingga saat ini.\nSuplai beredar juga menghitung koin yang hilang atau tidak aktif, misalnya karena pemiliknya kehilangan kunci. Karena itu, koin yang benar-benar dapat diperdagangkan jumlahnya lebih sedikit."
     ],
     [
      "Satoshi",
-     "Satoshi (sat) adalah satuan terkecil bitcoin. Satu bitcoin setara dengan 100.000.000 satoshi.\nBayangkan satu bitcoin sebagai lembaran uang besar dan satoshi sebagai pecahan terkecilnya: seratus juta potongan kecil. Fee di situs ini ditampilkan dalam satoshi karena angkanya lebih mudah dibaca."
+     "Satoshi, yang sering disingkat sat, adalah satuan terkecil bitcoin. Satu bitcoin setara dengan 100.000.000 satoshi.\nBayangkan satu bitcoin sebagai lembar uang besar dan satoshi sebagai pecahan terkecilnya, yaitu seratus juta potongan kecil. Fee di situs ini ditampilkan dalam satoshi karena angkanya lebih mudah dibaca."
     ],
     [
      "Address",
-     "Address Bitcoin adalah deretan huruf dan angka yang Anda berikan kepada orang lain agar mereka dapat mengirim bitcoin kepada Anda. Address dibuat dari kunci wallet Anda dan aman dibagikan, karena tidak membuka private key Anda.\nAddress bukan rekening bank: tidak ada yang mendaftarkannya, dan satu wallet dapat membuat banyak address. Wallet biasanya memakai address baru untuk setiap pembayaran demi privasi, jadi satu address belum tentu berarti satu orang atau satu wallet."
+     "Address Bitcoin adalah deretan huruf dan angka yang Anda berikan kepada orang lain agar mereka dapat mengirim bitcoin kepada Anda. Address dibuat dari kunci wallet Anda dan aman dibagikan, karena tidak membuka private key Anda.\nAddress bukan rekening bank. Tidak ada yang mendaftarkannya, dan satu wallet dapat membuat banyak address. Wallet biasanya memakai address baru untuk setiap pembayaran demi menjaga privasi, sehingga satu address belum tentu berarti satu orang atau satu wallet."
     ],
     [
      "Public key",
-     "Public key dihasilkan dari private key dengan matematika yang hanya bisa dihitung satu arah. Address dibuat dari public key (atau script), dan public key memungkinkan siapa pun memeriksa bahwa sebuah tanda tangan itu asli.\nAman dibagikan: tidak ada yang bisa menghitung private key dari public key."
+     "Public key dihasilkan dari private key melalui perhitungan matematika yang hanya dapat dilakukan satu arah. Address dibuat dari public key, dan public key memungkinkan siapa pun memeriksa bahwa sebuah tanda tangan itu asli.\nPublic key aman dibagikan, karena tidak ada yang dapat menghitung private key darinya."
     ],
     [
      "Private key",
-     "Private key adalah angka rahasia yang membuktikan Anda memiliki bitcoin dan mengizinkan pembelanjaannya. Siapa pun yang memegang kuncinya menguasai koinnya, dan tidak ada bank yang bisa dihubungi jika kunci dicuri.\nJangan pernah membagikannya, mengetiknya di situs web, atau mengirimkannya kepada siapa pun. Situs ini tidak pernah memintanya."
+     "Private key adalah angka rahasia yang membuktikan bahwa Anda memiliki bitcoin dan mengizinkan Anda membelanjakannya. Siapa pun yang memegang kunci ini menguasai koinnya, dan tidak ada bank yang dapat dihubungi jika kunci tersebut dicuri.\nJangan pernah membagikannya, mengetiknya di situs web, atau mengirimkannya kepada siapa pun. Situs ini tidak akan pernah memintanya."
     ],
     [
      "Seed phrase",
-     "Seed phrase (frasa pemulihan) adalah daftar 12 atau 24 kata yang dapat membuat ulang seluruh private key sebuah wallet. Ini adalah cadangan Anda: jika ponsel atau perangkat hilang, wallet dapat dipulihkan di perangkat baru dengan kata-kata ini.\nSiapa pun yang memegang kata-kata itu dapat mengambil dana Anda. Tulis di kertas atau logam, simpan secara offline, dan jangan pernah dibagikan atau difoto. Petugas dukungan yang asli maupun situs web mana pun tidak akan pernah membutuhkannya."
+     "Seed phrase, atau frasa pemulihan, adalah daftar yang biasanya terdiri dari 12 atau 24 kata dan dapat membuat ulang seluruh private key sebuah wallet. Inilah cadangan Anda. Jika ponsel atau perangkat Anda hilang, wallet dapat dipulihkan di perangkat baru dengan kata-kata ini.\nSiapa pun yang memegang kata-kata tersebut dapat mengambil dana Anda. Tulislah di kertas atau logam, simpan secara offline, dan jangan pernah membagikan atau memotretnya. Petugas dukungan yang asli maupun situs web mana pun tidak akan pernah membutuhkannya."
     ],
     [
      "Wallet",
-     "Wallet adalah aplikasi atau perangkat yang mengelola kunci Anda, menampilkan saldo, serta membuat dan menandatangani transaksi. Bitcoin Anda tidak tersimpan di dalam wallet: bitcoin tercatat di blockchain, dan wallet menyimpan kunci yang memungkinkan Anda memindahkannya.\nPada wallet swakelola (termasuk hardware wallet) Anda memegang kuncinya sendiri. Pada wallet kustodian, misalnya akun di exchange, sebuah perusahaan memegang kunci untuk Anda. Ada pepatah populer tentang perbedaan ini: 'Not your keys, not your coins'."
+     "Wallet adalah aplikasi atau perangkat yang mengelola kunci Anda, menampilkan saldo, serta membuat dan menandatangani transaksi. Bitcoin Anda tidak tersimpan di dalam wallet. Bitcoin tercatat di blockchain, dan wallet menyimpan kunci yang memungkinkan Anda memindahkannya.\nPada wallet swakelola, termasuk hardware wallet, Anda memegang kunci sendiri. Pada wallet kustodian, misalnya akun di exchange, sebuah perusahaan memegang kunci untuk Anda. Ada pepatah populer yang menggambarkan perbedaan ini, yaitu not your keys, not your coins."
     ],
     [
      "UTXO",
-     "UTXO (unspent transaction output) adalah sejumlah bitcoin yang sudah diterima dan belum dibelanjakan. Saldo sebuah wallet adalah jumlah seluruh UTXO yang dikuasainya, dan saldo sebuah address adalah jumlah UTXO yang terkunci pada address itu.\nBayangkan UTXO seperti lembaran uang di dompet fisik: jika Anda berutang 7 dan hanya punya selembar 10, Anda menyerahkan seluruh lembaran itu dan menerima kembalian 3. Bitcoin bekerja sama (lihat Change address)."
+     "UTXO, singkatan dari unspent transaction output, adalah sejumlah bitcoin yang sudah diterima dan belum dibelanjakan. Saldo sebuah wallet adalah jumlah seluruh UTXO yang dikuasainya, dan saldo sebuah address adalah jumlah UTXO yang terkunci pada address tersebut.\nBayangkan UTXO seperti lembar uang di dompet fisik. Jika Anda berutang 7 dan hanya memiliki selembar uang 10, Anda menyerahkan seluruh lembar itu dan menerima kembalian 3. Bitcoin bekerja dengan cara yang sama, seperti dijelaskan pada bagian Change address."
     ]
    ]
   ],
@@ -66,75 +66,75 @@ export default {
    [
     [
      "Transaksi dan TXID",
-     "Transaksi memindahkan bitcoin dari satu atau beberapa pengirim ke satu atau beberapa penerima. Transaksi ditandatangani dengan private key pengirim, disiarkan ke jaringan, lalu dicatat dalam sebuah block.\nSetiap transaksi punya nomor identitas unik bernama TXID (kode 64 karakter). Anggap saja nomor struk: tempelkan di Explorer untuk melihat status dan rinciannya."
+     "Transaksi memindahkan bitcoin dari satu atau beberapa pengirim ke satu atau beberapa penerima. Transaksi ditandatangani dengan private key pengirim, disiarkan ke jaringan, lalu dicatat dalam sebuah block.\nSetiap transaksi memiliki nomor identitas unik yang disebut TXID, berupa kode 64 karakter. Anggap saja seperti nomor struk. Anda dapat menempelkannya di Explorer untuk melihat status dan rinciannya."
     ],
     [
      "Input dan output",
-     "Input adalah koin yang dibelanjakan sebuah transaksi (masing-masing menunjuk ke output sebelumnya). Output adalah tujuan koin: penerima dan, biasanya, satu output lagi yang mengembalikan kembalian kepada pengirim.\nFee adalah selisih antara total input dan total output. Selisih itu menjadi milik miner."
+     "Input adalah koin yang dibelanjakan oleh sebuah transaksi, dan masing-masing menunjuk ke output sebelumnya. Output adalah tujuan koin, yaitu penerima dan, biasanya, satu output lagi yang mengembalikan kembalian kepada pengirim.\nFee adalah selisih antara total input dan total output. Selisih tersebut menjadi milik miner."
     ],
     [
      "Change address",
-     "Saat Anda membelanjakan UTXO yang lebih besar dari jumlah yang ingin dikirim, sisanya harus pergi ke suatu tempat. Wallet Anda otomatis mengirimkannya kembali ke address baru milik Anda sendiri, yang disebut change address.\nDi Explorer, sebuah transaksi sering menampilkan dua output: satu untuk penerima dan satu kembali ke pengirim sebagai kembalian. Ini normal dan bukan dana yang hilang."
+     "Saat Anda membelanjakan UTXO yang lebih besar daripada jumlah yang ingin dikirim, sisanya harus pergi ke suatu tempat. Wallet Anda otomatis mengirimkannya kembali ke address baru milik Anda sendiri, yang disebut change address.\nDi Explorer, sebuah transaksi sering menampilkan dua output, satu untuk penerima dan satu kembali kepada pengirim sebagai kembalian. Hal ini normal dan bukan berarti dana hilang."
     ],
     [
      "Transaksi belum terkonfirmasi",
-     "Transaksi belum terkonfirmasi sudah disiarkan tetapi belum masuk ke dalam block, sehingga menunggu di mempool. Disebut juga transaksi tertunda (pending) atau transaksi zero-confirmation (0-conf).\nSelama belum terkonfirmasi, transaksi masih bisa gugur atau diganti, jadi untuk jumlah besar lebih aman menunggu konfirmasi."
+     "Transaksi belum terkonfirmasi sudah disiarkan tetapi belum masuk ke dalam block, sehingga menunggu di mempool. Transaksi ini juga disebut transaksi tertunda atau transaksi zero-confirmation.\nSelama belum terkonfirmasi, transaksi masih dapat gugur atau diganti. Karena itu, untuk jumlah besar lebih aman menunggu konfirmasi."
     ],
     [
      "Mempool",
-     "Mempool (memory pool) adalah ruang tunggu transaksi yang sudah disiarkan tetapi belum masuk ke dalam block. Setiap node menyimpan salinannya sendiri, sehingga isi mempool bisa sedikit berbeda antar node.\nMiner umumnya memilih transaksi dengan fee rate tertinggi lebih dulu. Saat banyak orang bertransaksi bersamaan, mempool membesar dan menunggu menjadi lebih lama dan lebih mahal."
+     "Mempool, singkatan dari memory pool, adalah ruang tunggu bagi transaksi yang sudah disiarkan tetapi belum masuk ke dalam block. Setiap node menyimpan salinannya sendiri, sehingga isi mempool dapat sedikit berbeda antar node.\nMiner umumnya memilih transaksi dengan fee rate tertinggi lebih dahulu. Saat banyak orang bertransaksi bersamaan, mempool membesar, dan waktu tunggu menjadi lebih lama serta lebih mahal."
     ],
     [
      "Ukuran mempool",
-     "Ukuran mempool adalah banyaknya data yang menunggu konfirmasi, biasanya dalam juta virtual byte (MvB), bersama jumlah transaksi yang belum terkonfirmasi. Mempool yang besar berarti persaingan ruang block makin ketat, yang umumnya mendorong fee naik.\nSatu block berisi sekitar 1 MvB, jadi mempool 10 MvB setara kira-kira sepuluh block transaksi yang antre."
+     "Ukuran mempool adalah jumlah data yang menunggu konfirmasi, biasanya dalam juta virtual byte atau MvB, bersama jumlah transaksi yang belum terkonfirmasi. Mempool yang besar berarti persaingan ruang block makin ketat, yang umumnya mendorong fee naik.\nSatu block berisi sekitar 1 MvB, sehingga mempool sebesar 10 MvB setara dengan kira-kira sepuluh block transaksi yang antre."
     ],
     [
      "Konfirmasi",
-     "Transaksi memperoleh konfirmasi pertama saat masuk ke dalam block. Setiap block baru di atasnya menambah satu konfirmasi.\nSemakin banyak konfirmasi, semakin sulit dibatalkan. Banyak layanan menerima pembayaran setelah 1 sampai 6 konfirmasi tergantung jumlahnya; enam (sekitar satu jam) adalah standar tradisional untuk jumlah besar."
+     "Transaksi memperoleh konfirmasi pertama saat masuk ke dalam block. Setiap block baru di atasnya menambah satu konfirmasi.\nSemakin banyak konfirmasi, semakin sulit transaksi dibatalkan. Banyak layanan menerima pembayaran setelah 1 sampai 6 konfirmasi, tergantung jumlahnya. Enam konfirmasi, yang memakan waktu sekitar satu jam, adalah standar tradisional untuk jumlah besar."
     ],
     [
      "Fee transaksi",
-     "Fee transaksi adalah biaya yang Anda bayarkan kepada miner agar transaksi dimasukkan ke dalam block. Dibayar dengan bitcoin (sering ditampilkan dalam satoshi) dan bukan persentase dari jumlah yang dikirim.\nMengirim jumlah kecil atau besar biayanya sama jika ukuran transaksinya sama. Fee bergantung pada ruang block yang dipakai transaksi dan seberapa ramai jaringan: fee = fee rate x virtual size."
+     "Fee transaksi adalah biaya yang Anda bayarkan kepada miner agar transaksi Anda dimasukkan ke dalam block. Fee dibayar dengan bitcoin, sering ditampilkan dalam satoshi, dan bukan persentase dari jumlah yang dikirim.\nMengirim jumlah kecil atau besar biayanya sama jika ukuran transaksinya sama. Fee bergantung pada ruang block yang dipakai transaksi dan seberapa ramai jaringan. Besarnya dihitung dengan mengalikan fee rate dengan virtual size."
     ],
     [
      "Fee rate",
-     "Fee rate adalah harga per satuan ruang block, dihitung dalam satoshi per virtual byte (sat/vB). Miner mengurutkan transaksi menurut fee rate, jadi fee rate yang lebih tinggi umumnya lebih cepat dikonfirmasi.\nContoh: transaksi 140 vB dengan 10 sat/vB membayar 1.400 satoshi."
+     "Fee rate adalah harga per satuan ruang block, dihitung dalam satoshi per virtual byte dan ditulis sat/vB. Miner mengurutkan transaksi berdasarkan fee rate, sehingga fee rate yang lebih tinggi umumnya lebih cepat dikonfirmasi.\nContohnya, transaksi sebesar 140 vB dengan 10 sat/vB membayar 1.400 satoshi."
     ],
     [
      "Virtual size dan weight",
-     "Weight menunjukkan besarnya ruang block yang dipakai sebuah transaksi, dengan data dasar dan data witness (tanda tangan) dihitung berbeda. Virtual size (vsize) diturunkan dari weight: vsize = weight / 4, diukur dalam virtual byte (vB). Fee dihitung berdasarkan vsize.\nSatu block maksimal berisi 4.000.000 weight unit, sekitar 1.000.000 vB. Ukuran transaksi bergantung pada jumlah input dan output, bukan pada besarnya bitcoin yang dipindahkan."
+     "Weight menunjukkan besarnya ruang block yang dipakai sebuah transaksi, dengan data dasar dan data witness, yaitu tanda tangan, dihitung secara berbeda. Virtual size atau vsize diturunkan dari weight dengan membaginya 4, dan diukur dalam virtual byte atau vB. Fee dihitung berdasarkan vsize.\nSatu block maksimal berisi 4.000.000 weight unit, atau sekitar 1.000.000 vB. Ukuran transaksi bergantung pada jumlah input dan output, bukan pada besarnya bitcoin yang dipindahkan."
     ],
     [
      "High, Medium, Low dan No Priority",
-     "Ini adalah tingkat perkiraan fee di situs ini untuk kecepatan konfirmasi yang berbeda: High menargetkan block berikutnya, Medium sekitar 30 menit, Low sekitar satu jam, dan No Priority untuk yang bisa menunggu jauh lebih lama. Ini bukan kategori resmi Bitcoin.\nAngkanya berdasarkan kondisi jaringan terbaru dan hanya perkiraan. Tidak ada yang bisa menjamin waktu konfirmasi, karena lonjakan transaksi bisa mengubah keadaan dalam hitungan menit."
+     "Ini adalah tingkat perkiraan fee di situs ini untuk kecepatan konfirmasi yang berbeda. High menargetkan block berikutnya, Medium sekitar 30 menit, Low sekitar satu jam, dan No Priority untuk yang dapat menunggu jauh lebih lama. Semua ini bukan kategori resmi Bitcoin.\nAngkanya berdasarkan kondisi jaringan terbaru dan hanya perkiraan. Tidak ada yang dapat menjamin waktu konfirmasi, karena lonjakan transaksi dapat mengubah keadaan dalam hitungan menit."
     ],
     [
      "Replace-By-Fee",
-     "Replace-By-Fee (RBF) memungkinkan transaksi yang belum terkonfirmasi diganti dengan versi baru yang membelanjakan setidaknya satu koin yang sama dan membayar fee lebih tinggi. Hanya salah satu dari keduanya yang bisa terkonfirmasi. RBF terutama dipakai untuk mempercepat transaksi yang tertahan karena fee-nya terlalu rendah.\nPengganti harus mengikuti aturan kebijakan node, misalnya membayar lebih dari yang asli. Transaksi yang memberi sinyal boleh diganti disebut opt-in RBF; sebagian node juga menerima penggantian tanpa sinyal itu, yang disebut full-RBF. Karena bergantung pada kebijakan tiap node, penggantian tidak dijamin diterima di mana-mana."
+     "Replace-By-Fee atau RBF memungkinkan transaksi yang belum terkonfirmasi diganti dengan versi baru yang membelanjakan setidaknya satu koin yang sama dan membayar fee lebih tinggi. Hanya salah satu dari keduanya yang dapat terkonfirmasi. RBF terutama dipakai untuk mempercepat transaksi yang tertahan karena fee-nya terlalu rendah.\nPenggantinya harus mengikuti aturan kebijakan node, misalnya membayar lebih besar daripada transaksi asli. Transaksi yang memberi sinyal bahwa dirinya boleh diganti disebut opt-in RBF. Sebagian node juga menerima penggantian tanpa sinyal tersebut, yang disebut full-RBF. Karena bergantung pada kebijakan setiap node, penggantian tidak dijamin diterima di mana-mana."
     ],
     [
      "CPFP",
-     "Child Pays For Parent (CPFP) adalah cara lain untuk melepaskan transaksi yang tertahan. Jika sebuah transaksi menunggu karena fee-nya terlalu rendah, penerimanya (atau pengirimnya, lewat output kembalian) dapat membuat transaksi 'anak' yang membelanjakan outputnya dan membayar fee tinggi. Miner lalu menilai transaksi induk dan anak bersama-sama, sehingga memasukkan keduanya menjadi menguntungkan.\nBerbeda dari RBF, CPFP tidak mengganti apa pun: transaksi aslinya tetap sama."
+     "Child Pays For Parent atau CPFP adalah cara lain untuk melepaskan transaksi yang tertahan. Jika sebuah transaksi menunggu karena fee-nya terlalu rendah, penerimanya, atau pengirimnya melalui output kembalian, dapat membuat transaksi anak yang membelanjakan salah satu outputnya dan membayar fee tinggi. Miner kemudian menilai transaksi induk dan anak bersama-sama, sehingga memasukkan keduanya menjadi menguntungkan.\nBerbeda dari RBF, CPFP tidak mengganti apa pun. Transaksi aslinya tetap seperti semula."
     ],
     [
      "Double spending",
-     "Double spending berarti mencoba membelanjakan koin yang sama dua kali dalam dua transaksi berbeda. Bitcoin mencegahnya: jaringan hanya menerima satu transaksi, yaitu yang lebih dulu terkonfirmasi, dan menolak yang bertentangan.\nInilah sebabnya transaksi belum terkonfirmasi memiliki sedikit risiko (pengirim bisa mencoba menggantinya) dan mengapa menunggu konfirmasi melindungi penerima."
+     "Double spending berarti mencoba membelanjakan koin yang sama dua kali dalam dua transaksi berbeda. Bitcoin mencegah hal ini. Jaringan hanya menerima satu transaksi, yaitu yang lebih dahulu terkonfirmasi, dan menolak yang bertentangan.\nInilah sebabnya transaksi yang belum terkonfirmasi mengandung sedikit risiko, karena pengirim dapat mencoba menggantinya, dan mengapa menunggu konfirmasi melindungi penerima."
     ],
     [
      "Dust",
-     "Dust adalah output bernilai sangat kecil sehingga biaya membelanjakannya lebih besar dari nilainya. Node biasanya menolak meneruskan transaksi yang membuat output dust.\nSebelum mengirim jumlah yang sangat kecil, periksa fee: jika fee lebih besar dari jumlah yang dikirim, tidak masuk akal."
+     "Dust adalah output bernilai sangat kecil sehingga biaya untuk membelanjakannya lebih besar daripada nilainya. Node biasanya menolak meneruskan transaksi yang membuat output dust.\nSebelum mengirim jumlah yang sangat kecil, periksalah fee. Jika fee lebih besar daripada jumlah yang dikirim, pengiriman itu kurang masuk akal."
     ],
     [
      "SegWit",
-     "SegWit (Segregated Witness) adalah pembaruan tahun 2017 yang menyimpan data tanda tangan terpisah dari bagian transaksi lainnya dan menghitungnya dengan diskon pada weight. Transaksi yang memakainya (address berawalan bc1q) lebih kecil, sehingga biasanya membayar fee lebih rendah dibanding jenis address lama seperti yang berawalan 1."
+     "SegWit, singkatan dari Segregated Witness, adalah pembaruan tahun 2017 yang menyimpan data tanda tangan terpisah dari bagian transaksi lainnya dan menghitungnya dengan diskon pada weight. Transaksi yang memakainya, dengan address berawalan bc1q, berukuran lebih kecil sehingga biasanya membayar fee lebih rendah dibandingkan jenis address lama seperti yang berawalan 1."
     ],
     [
      "Taproot",
-     "Taproot adalah pembaruan yang aktif sejak 2021 (address berawalan bc1p). Taproot meningkatkan privasi dan efisiensi, terutama untuk syarat pembelanjaan yang rumit: transaksi kompleks, seperti multisignature, dapat tampak seperti pembayaran biasa di blockchain."
+     "Taproot adalah pembaruan yang diaktifkan pada tahun 2021, dengan address berawalan bc1p. Taproot meningkatkan privasi dan efisiensi, terutama untuk syarat pembelanjaan yang rumit. Transaksi yang kompleks, seperti multisignature, dapat tampak seperti pembayaran biasa di blockchain."
     ],
     [
      "Multisignature",
-     "Wallet multisignature (multisig) memerlukan lebih dari satu kunci untuk menyetujui pembayaran, misalnya 2 dari 3. Ini melindungi dari kehilangan atau pencurian satu kunci. Explorer menandai output seperti ini, misalnya 'Multisig 2 dari 3'."
+     "Wallet multisignature, atau multisig, memerlukan lebih dari satu kunci untuk menyetujui sebuah pembayaran, misalnya 2 dari 3 kunci. Cara ini melindungi dari kehilangan atau pencurian satu kunci. Explorer menandai output seperti ini, misalnya sebagai Multisig 2 dari 3."
     ]
    ]
   ],
@@ -143,63 +143,63 @@ export default {
    [
     [
      "Block dan block height",
-     "Block adalah kumpulan transaksi yang telah dikonfirmasi, ditambahkan ke blockchain kira-kira setiap sepuluh menit. Block height menunjukkan urutannya di rantai: block paling pertama (genesis) punya height 0 dan setiap block baru menambah satu.\nHeight berguna untuk menyebut sebuah block, dan juga untuk mengukur waktu: halving dan penyesuaian difficulty terjadi pada height tertentu."
+     "Block adalah kumpulan transaksi yang telah dikonfirmasi dan ditambahkan ke blockchain kira-kira setiap sepuluh menit. Block height menunjukkan urutannya di dalam rantai. Block paling pertama, yang disebut genesis block, memiliki height 0, dan setiap block baru menambah satu.\nHeight berguna untuk menyebut sebuah block, dan juga untuk mengukur waktu, karena halving dan penyesuaian difficulty terjadi pada height tertentu."
     ],
     [
      "Block hash",
-     "Block hash adalah sidik digital yang unik bagi setiap block. Mengubah satu detail kecil saja pada block menghasilkan hash yang sama sekali berbeda. Setiap block memuat hash block sebelumnya, dan itulah yang menghubungkan block menjadi rantai.\nBlock hash diawali banyak angka nol, yang menjadi bukti bahwa miner telah melakukan kerja yang disyaratkan."
+     "Block hash adalah sidik digital yang unik bagi setiap block. Mengubah satu detail kecil saja pada block akan menghasilkan hash yang sama sekali berbeda. Setiap block memuat hash dari block sebelumnya, dan itulah yang menghubungkan block menjadi rantai.\nBlock hash diawali banyak angka nol, yang menjadi bukti bahwa miner telah melakukan pekerjaan yang disyaratkan."
     ],
     [
      "Block timestamp",
-     "Block timestamp adalah waktu yang dicatat miner pada header block. Nilainya perkiraan, bukan tepat: aturan mengizinkan sedikit toleransi, sehingga timestamp bisa sedikit meleset dan tidak selalu berurutan ketat. Cukup akurat untuk mengetahui kira-kira kapan block ditemukan."
+     "Block timestamp adalah waktu yang dicatat miner pada header block. Nilainya berupa perkiraan, bukan waktu yang tepat. Aturan mengizinkan sedikit toleransi, sehingga timestamp dapat sedikit meleset dan tidak selalu berurutan ketat. Meski begitu, nilainya cukup akurat untuk mengetahui kira-kira kapan sebuah block ditemukan."
     ],
     [
      "Ukuran block dan weight block",
-     "Weight block adalah batas yang berlaku: 4.000.000 weight unit per block. Ukuran block adalah jumlah data dalam byte. Karena SegWit, satu block dapat berisi lebih dari 1 MB data mentah, meski block yang umum berukuran sekitar 1 sampai 2 MB.\nHalaman Mining menampilkan keduanya."
+     "Weight block adalah batas yang berlaku, yaitu 4.000.000 weight unit per block. Ukuran block adalah jumlah data dalam byte. Berkat SegWit, satu block dapat berisi lebih dari 1 MB data mentah, meskipun block yang umum berukuran sekitar 1 sampai 2 MB.\nHalaman Mining menampilkan keduanya."
     ],
     [
      "Coinbase transaction",
-     "Coinbase transaction adalah transaksi pertama dalam setiap block. Transaksi ini tidak punya input biasa: ia menciptakan subsidi block sesuai aturan dan membayarkannya, bersama seluruh fee, kepada miner. Tidak ada hubungannya dengan exchange bernama Coinbase."
+     "Coinbase transaction adalah transaksi pertama di setiap block. Transaksi ini tidak memiliki input biasa. Ia menciptakan subsidi block sesuai aturan dan membayarkannya, bersama seluruh fee, kepada miner. Transaksi ini tidak ada hubungannya dengan exchange bernama Coinbase."
     ],
     [
      "Mining dan mining pool",
-     "Mining adalah proses ketika komputer (miner) bersaing menambahkan block berikutnya. Mereka mencoba angka berulang kali sampai hash block memenuhi target yang sangat sulit. Ini memerlukan listrik dan perangkat keras sungguhan, yang justru mengamankan jaringan, dan pemenangnya memperoleh reward block.\nKarena satu miner jarang menang, kebanyakan miner bergabung ke mining pool: kelompok yang menggabungkan daya komputasi dan membagi hasil sesuai kontribusi tiap anggota. Peringkat pool di situs ini menunjukkan pool mana yang paling banyak menemukan block."
+     "Mining adalah proses ketika komputer, yang disebut miner, bersaing menambahkan block berikutnya. Mereka mencoba berbagai angka berulang kali sampai hash block memenuhi target yang sangat sulit. Proses ini membutuhkan listrik dan perangkat keras sungguhan, dan justru itulah yang mengamankan jaringan. Pemenangnya memperoleh reward block.\nKarena satu miner jarang menang, kebanyakan miner bergabung ke mining pool. Pool menggabungkan daya komputasi dan membagi hasilnya sesuai kontribusi setiap anggota. Peringkat pool di situs ini menunjukkan pool mana yang paling banyak menemukan block."
     ],
     [
      "Hashrate",
-     "Hashrate adalah total daya komputasi yang mengamankan jaringan, diukur dalam hash per detik (EH/s berarti exahash: satu miliar miliar per detik). Hashrate yang lebih tinggi berarti keamanan lebih kuat, karena menyerang jaringan memerlukan lebih banyak perangkat dan energi.\nHashrate tidak bisa diukur langsung; nilainya diperkirakan dari block yang ditemukan."
+     "Hashrate adalah total daya komputasi yang mengamankan jaringan, diukur dalam hash per detik. EH/s berarti exahash per detik, yaitu satu miliar miliar hash setiap detik. Hashrate yang lebih tinggi berarti keamanan yang lebih kuat, karena menyerang jaringan membutuhkan lebih banyak perangkat dan energi.\nHashrate tidak dapat diukur secara langsung. Nilainya diperkirakan dari block yang ditemukan."
     ],
     [
      "Difficulty dan penyesuaian difficulty",
-     "Difficulty menentukan seberapa sulit menemukan block yang sah. Setiap 2.016 block (sekitar dua minggu), jaringan menyesuaikannya: jika block datang lebih cepat dari sepuluh menit rata-rata, difficulty naik; jika lebih lambat, difficulty turun.\nDengan begitu block tetap hadir kira-kira setiap sepuluh menit, berapa pun miner yang bergabung atau keluar."
+     "Difficulty menentukan seberapa sulit menemukan block yang sah. Setiap 2.016 block, atau sekitar dua minggu, jaringan menyesuaikannya. Jika block datang lebih cepat daripada rata-rata sepuluh menit, difficulty naik. Jika lebih lambat, difficulty turun.\nDengan begitu, block tetap hadir kira-kira setiap sepuluh menit, berapa pun jumlah miner yang bergabung atau keluar."
     ],
     [
      "Reward block",
-     "Reward block adalah penghasilan miner untuk sebuah block: subsidi (bitcoin baru) ditambah seluruh fee transaksi di dalam block. Subsidi block saat ini 3,125 BTC, setelah halving 2024, dan akan dikurangi lagi pada halving berikutnya.\nSeiring subsidi mengecil dari tahun ke tahun, fee diperkirakan menjadi bagian yang lebih besar dari pendapatan miner."
+     "Reward block adalah penghasilan miner untuk sebuah block. Reward ini terdiri dari subsidi, yaitu bitcoin baru, ditambah seluruh fee transaksi di dalam block. Subsidi block saat ini adalah 3,125 BTC, setelah halving tahun 2024, dan akan dikurangi lagi pada halving berikutnya.\nSeiring mengecilnya subsidi dari tahun ke tahun, fee diperkirakan akan menjadi bagian yang lebih besar dari pendapatan miner."
     ],
     [
      "Halving",
-     "Halving memotong subsidi block menjadi setengah setiap 210.000 block (sekitar empat tahun sekali). Inilah yang membuat bitcoin baru makin langka dan menjaga total suplai tetap terbatas.\nHalaman Mining menampilkan sisa block menuju halving berikutnya beserta perkiraan tanggalnya."
+     "Halving memotong subsidi block menjadi setengahnya setiap 210.000 block, atau sekitar empat tahun sekali. Inilah yang membuat bitcoin baru semakin langka dan menjaga total suplai tetap terbatas.\nHalaman Mining menampilkan sisa block menuju halving berikutnya beserta perkiraan tanggalnya."
     ],
     [
      "Keberuntungan pool",
-     "Nilai ini membandingkan block yang benar-benar ditemukan sebuah mining pool dengan jumlah yang diperkirakan dari porsi hashrate-nya dalam periode tertentu. Angka 100% berarti sesuai perkiraan; di atas 100% berarti lebih banyak dari perkiraan, di bawahnya berarti lebih sedikit.\nMenemukan block itu acak, seperti melempar koin: pool yang bekerja sempurna pun bisa beruntung atau sial berhari-hari. Nilai ini mencerminkan variasi statistik, belum tentu kualitas pool, dan dalam jangka panjang cenderung mendekati 100%."
+     "Nilai ini membandingkan block yang benar-benar ditemukan sebuah mining pool dengan jumlah yang diperkirakan dari porsi hashrate-nya dalam periode tertentu. Angka 100 persen berarti sesuai perkiraan. Di atas 100 persen berarti lebih banyak daripada perkiraan, dan di bawahnya berarti lebih sedikit.\nMenemukan block bersifat acak, seperti melempar koin. Pool yang bekerja dengan sempurna pun dapat beruntung atau sial selama berhari-hari. Nilai ini mencerminkan variasi statistik, belum tentu kualitas pool, dan dalam jangka panjang cenderung mendekati 100 persen."
     ],
     [
      "Kesehatan block",
-     "Kesehatan block adalah metrik yang ditampilkan di situs ini; bukan istilah protokol Bitcoin. Nilainya membandingkan transaksi dalam block yang sudah ditambang dengan transaksi yang diperkirakan dari mempool sebelum block ditemukan. Nilai tinggi berarti isi block sangat mirip dengan perkiraan.\nNilai yang lebih rendah tidak berarti ada yang salah. Miner bisa memilih transaksi dengan cara berbeda, memasukkan transaksi yang tidak pernah terlihat publik, atau mempool memang sudah berubah."
+     "Kesehatan block adalah metrik yang ditampilkan di situs ini dan bukan istilah protokol Bitcoin. Nilainya membandingkan transaksi dalam block yang sudah ditambang dengan transaksi yang diperkirakan dari mempool sebelum block ditemukan. Nilai yang tinggi berarti isi block sangat mirip dengan perkiraan.\nNilai yang lebih rendah tidak berarti ada yang salah. Miner dapat memilih transaksi dengan cara berbeda, memasukkan transaksi yang tidak pernah terlihat publik, atau mempool memang sudah berubah sementara itu."
     ],
     [
      "Nonce dan Merkle root",
-     "Nonce adalah angka yang diubah miner berulang kali saat mencari hash yang memenuhi target; menemukannya adalah 'kerja' dalam mining. Merkle root adalah satu sidik jari yang merangkum seluruh transaksi dalam block: jika satu transaksi berubah, Merkle root ikut berubah."
+     "Nonce adalah angka yang diubah miner berulang kali saat mencari hash yang memenuhi target. Menemukannya adalah pekerjaan dalam mining. Merkle root adalah satu sidik jari yang merangkum seluruh transaksi di dalam block. Jika satu transaksi berubah, Merkle root ikut berubah."
     ],
     [
      "Chain reorganization dan stale block",
-     "Kadang dua miner menemukan block yang sah hampir bersamaan. Jaringan sementara punya dua versi yang bersaing, dan ketika block berikutnya dibangun di atas salah satunya, yang lain dibuang. Perpindahan ini disebut chain reorganization (reorg), dan block yang dibuang disebut stale block. Transaksinya kembali ke mempool kecuali sudah ada di block yang menang.\nReorganisasi yang dalam sangat jarang terjadi, itulah sebabnya makin banyak konfirmasi makin aman."
+     "Kadang dua miner menemukan block yang sah hampir bersamaan. Jaringan sementara memiliki dua versi yang bersaing, dan ketika block berikutnya dibangun di atas salah satunya, yang lain dibuang. Perpindahan ini disebut chain reorganization atau reorg, dan block yang dibuang disebut stale block. Transaksinya kembali ke mempool, kecuali sudah ada di block yang menang.\nReorganisasi yang dalam sangat jarang terjadi, itulah sebabnya semakin banyak konfirmasi berarti semakin aman."
     ],
     [
      "Transaction throughput",
-     "Throughput adalah jumlah transaksi yang dapat diproses jaringan dalam waktu tertentu. Di blockchain itu sendiri, jumlahnya dibatasi ruang block: kira-kira satu block setiap sepuluh menit, masing-masing berisi data terbatas. Ini disengaja agar menjalankan node tetap terjangkau.\nPembayaran cepat dan berjumlah besar ditangani sistem lapisan kedua seperti Lightning Network."
+     "Throughput adalah jumlah transaksi yang dapat diproses jaringan dalam waktu tertentu. Pada blockchain itu sendiri, jumlahnya dibatasi oleh ruang block, yaitu kira-kira satu block setiap sepuluh menit dengan data yang terbatas. Hal ini disengaja agar menjalankan node tetap terjangkau.\nPembayaran yang cepat dan berjumlah besar ditangani oleh sistem lapisan kedua seperti Lightning Network."
     ]
    ]
   ],
@@ -208,39 +208,39 @@ export default {
    [
     [
      "Lightning Network",
-     "Lightning Network adalah lapisan kedua di atas Bitcoin untuk pembayaran yang cepat dan murah. Alih-alih mencatat setiap pembayaran di blockchain, dua pihak membuka sebuah channel dan melakukan banyak pembayaran di antara mereka di luar blockchain; hanya pembukaan dan penutupannya yang dicatat di blockchain.\nCocok untuk pembayaran kecil sehari-hari, yang biasanya selesai dalam hitungan detik."
+     "Lightning Network adalah lapisan kedua di atas Bitcoin untuk pembayaran yang cepat dan murah. Alih-alih mencatat setiap pembayaran di blockchain, dua pihak membuka sebuah channel dan melakukan banyak pembayaran di antara mereka di luar blockchain. Hanya pembukaan dan penutupannya yang dicatat di blockchain.\nCocok untuk pembayaran kecil sehari-hari, yang biasanya selesai dalam hitungan detik."
     ],
     [
      "Node dan channel",
-     "Node adalah komputer yang ikut dalam Lightning Network. Channel adalah jalur pembayaran antara dua node, yang didukung bitcoin yang dikunci kedua pihak.\nJaringan adalah jalinan seluruh channel ini, dan pembayaran dapat melewati beberapa channel sekaligus."
+     "Node adalah komputer yang ikut serta dalam Lightning Network. Channel adalah jalur pembayaran antara dua node, yang didukung oleh bitcoin yang dikunci oleh kedua pihak.\nJaringan adalah jalinan dari seluruh channel ini, dan pembayaran dapat melewati beberapa channel sekaligus."
     ],
     [
      "Membuka dan menutup channel",
-     "Membuka channel adalah transaksi on-chain yang mengunci sejumlah bitcoin di rekening bersama dua node. Pembayaran lalu menggeser saldo bolak-balik tanpa menyentuh blockchain. Menutup channel adalah transaksi on-chain lain yang menetapkan saldo akhir di blockchain (on-chain settlement).\nKarena pembukaan dan penutupan adalah transaksi Bitcoin biasa, keduanya membayar fee Bitcoin biasa."
+     "Membuka channel adalah transaksi on-chain yang mengunci sejumlah bitcoin dalam rekening bersama antara dua node. Pembayaran kemudian menggeser saldo bolak-balik tanpa menyentuh blockchain. Menutup channel adalah transaksi on-chain lain yang menetapkan saldo akhir di blockchain, yang disebut on-chain settlement.\nKarena pembukaan dan penutupan merupakan transaksi Bitcoin biasa, keduanya membayar fee Bitcoin biasa."
     ],
     [
      "Capacity",
-     "Capacity sebuah channel adalah total bitcoin yang terkunci di dalamnya. Capacity jaringan yang ditampilkan di situs ini hanya total channel publik. Channel privat tidak terlihat, sehingga total sebenarnya lebih besar.\nCapacity tidak sama dengan jumlah yang dapat Anda kirim dalam satu pembayaran: lihat Likuiditas channel."
+     "Capacity sebuah channel adalah total bitcoin yang terkunci di dalamnya. Capacity jaringan yang ditampilkan di situs ini hanya mencakup channel publik. Channel privat tidak terlihat, sehingga total yang sebenarnya lebih besar.\nCapacity tidak sama dengan jumlah yang dapat Anda kirim dalam satu pembayaran. Alasannya dijelaskan pada bagian Likuiditas channel."
     ],
     [
      "Likuiditas channel",
-     "Likuiditas adalah seberapa banyak capacity channel yang dapat dipakai di tiap arah. Outbound liquidity adalah yang dapat Anda kirim; inbound liquidity adalah yang dapat Anda terima. Jika channel berisi 1.000.000 sat dan seluruhnya ada di sisi Anda, Anda bisa mengirim tetapi belum bisa menerima.\nSaat pembayaran dilakukan, jumlah itu berpindah dari satu sisi channel ke sisi lainnya. Jadi capacity besar tidak menjamin semua pembayaran berhasil."
+     "Likuiditas adalah seberapa banyak capacity sebuah channel yang dapat dipakai pada setiap arah. Outbound liquidity adalah jumlah yang dapat Anda kirim, dan inbound liquidity adalah jumlah yang dapat Anda terima. Jika sebuah channel berisi 1.000.000 sat dan seluruhnya ada di sisi Anda, Anda dapat mengirim tetapi belum dapat menerima.\nSaat pembayaran dilakukan, jumlah tersebut berpindah dari satu sisi channel ke sisi lainnya. Jadi capacity yang besar tidak menjamin bahwa setiap pembayaran akan berhasil."
     ],
     [
      "Routing",
-     "Jika Anda tidak punya channel langsung ke penerima, pembayaran dapat melompat melalui node lain yang channel-nya menghubungkan Anda. Ini disebut routing. Setiap node perantara dapat mengenakan fee kecil, dan wallet mencari jalurnya secara otomatis. Pembayaran gagal jika tidak ada jalur dengan likuiditas cukup."
+     "Jika Anda tidak memiliki channel langsung ke penerima, pembayaran dapat melompat melalui node lain yang channel-nya menghubungkan Anda. Hal ini disebut routing. Setiap node perantara dapat mengenakan fee kecil, dan wallet mencari jalurnya secara otomatis.\nPembayaran gagal jika tidak ada jalur dengan likuiditas yang cukup."
     ],
     [
      "Invoice pembayaran",
-     "Invoice Lightning adalah permintaan pembayaran yang dibuat penerima, biasanya berupa teks panjang berawalan 'ln' atau kode QR. Isinya jumlah, deskripsi, masa berlaku, dan informasi yang diperlukan untuk membayar.\nInvoice biasanya hanya untuk satu pembayaran dan kedaluwarsa dalam waktu singkat, jadi jangan memakai ulang invoice lama."
+     "Invoice Lightning adalah permintaan pembayaran yang dibuat oleh penerima. Biasanya berupa teks panjang yang diawali ln, atau berupa kode QR. Isinya mencakup jumlah, deskripsi, masa berlaku, dan informasi yang diperlukan untuk membayar.\nInvoice biasanya hanya untuk satu pembayaran dan kedaluwarsa dalam waktu singkat, jadi jangan memakai ulang invoice lama."
     ],
     [
      "Base fee dan fee proporsional",
-     "Node perantara dapat mengenakan biaya tetap untuk setiap pembayaran yang diteruskan (base fee), ditambah biaya yang bergantung pada besarnya pembayaran (fee proporsional, dalam parts per million atau ppm).\nContoh: base fee 1 sat ditambah 100 ppm membebankan 1 + 10 = 11 sat untuk meneruskan 100.000 sat."
+     "Node perantara dapat mengenakan biaya tetap untuk setiap pembayaran yang diteruskan, yaitu base fee, ditambah biaya yang bergantung pada besarnya pembayaran, yaitu fee proporsional. Fee proporsional dinyatakan dalam parts per million atau ppm.\nContohnya, base fee 1 sat ditambah 100 ppm membebankan 11 sat untuk meneruskan pembayaran sebesar 100.000 sat."
     ],
     [
      "Clearnet dan Tor",
-     "Clearnet adalah internet biasa, tempat node terhubung lewat alamat IP publiknya, yang dapat menunjukkan kira-kira lokasinya. Tor mengalirkan lalu lintas melalui beberapa relay untuk membantu menyamarkan alamat IP dan lokasi node.\nTor meningkatkan privasi, tetapi bukan jaminan anonimitas mutlak."
+     "Clearnet adalah internet biasa, tempat sebuah node terhubung melalui alamat IP publiknya, yang dapat menunjukkan kira-kira lokasinya. Tor mengalirkan lalu lintas melalui beberapa relay untuk membantu menyamarkan alamat IP dan lokasi node.\nTor meningkatkan privasi, tetapi bukan jaminan anonimitas mutlak."
     ]
    ]
   ],
@@ -253,27 +253,27 @@ export default {
     ],
     [
      "Saldo address",
-     "Saldo sebuah address adalah jumlah output yang belum dibelanjakan (UTXO) yang terkunci pada address itu. 'Total diterima' dan 'Total dikirim' menunjukkan semua yang pernah masuk dan keluar; saldo adalah selisihnya.\nSatu orang bisa memiliki banyak address, jadi saldo satu address bukan total kekayaan siapa pun."
+     "Saldo sebuah address adalah jumlah output yang belum dibelanjakan, atau UTXO, yang terkunci pada address tersebut. Total diterima dan Total dikirim menunjukkan semua yang pernah masuk dan keluar, dan saldo adalah selisihnya.\nSatu orang dapat memiliki banyak address, sehingga saldo satu address bukan total kekayaan siapa pun."
     ],
     [
      "Status transaksi dan konfirmasi",
-     "Status menunjukkan apakah transaksi Belum terkonfirmasi (masih menunggu di mempool) atau Terkonfirmasi (sudah masuk block). Jumlah konfirmasi adalah banyaknya block yang ditambahkan sejak itu, termasuk block yang memuat transaksinya."
+     "Status menunjukkan apakah transaksi Belum terkonfirmasi, yang berarti masih menunggu di mempool, atau Terkonfirmasi, yang berarti sudah masuk ke dalam block. Jumlah konfirmasi adalah banyaknya block yang ditambahkan sejak saat itu, termasuk block yang memuat transaksi tersebut."
     ],
     [
      "Estimasi fee",
-     "Estimasi fee berasal dari penyedia data publik yang mempelajari mempool saat ini dan block terbaru untuk memperkirakan fee rate yang dibutuhkan agar terkonfirmasi dalam waktu tertentu. Ditampilkan sebagai High, Medium, Low dan No Priority.\nAngkanya terus berubah dan tidak dapat menjamin waktu konfirmasi."
+     "Estimasi fee berasal dari penyedia data publik yang mempelajari mempool saat ini dan block terbaru untuk memperkirakan fee rate yang dibutuhkan agar terkonfirmasi dalam waktu tertentu. Hasilnya ditampilkan sebagai High, Medium, Low, dan No Priority.\nAngkanya terus berubah dan tidak dapat menjamin waktu konfirmasi."
     ],
     [
      "Konverter",
-     "Konverter menghitung nilai antara bitcoin, satuan yang lebih kecil (seperti satoshi), dan mata uang lokal, serta menyediakan kalkulator biaya kirim bitcoin. Kurs yang ditampilkan adalah perkiraan berdasarkan snapshot terakhir dan bisa sedikit berbeda dari yang ditawarkan exchange."
+     "Konverter menghitung nilai antara bitcoin, satuan yang lebih kecil seperti satoshi, dan mata uang lokal. Konverter juga menyediakan kalkulator biaya pengiriman bitcoin. Kurs yang ditampilkan adalah perkiraan berdasarkan snapshot terakhir dan dapat sedikit berbeda dari yang ditawarkan exchange."
     ],
     [
      "Tag wallet",
-     "Tag wallet adalah label pribadi yang dapat Anda pasang pada sebuah address di Explorer, misalnya 'Tabungan saya'. Tag hanya disimpan di browser Anda dan tidak pernah dikirim ke server, sehingga akan hilang jika Anda menghapus data browser atau memakai perangkat lain."
+     "Tag wallet adalah label pribadi yang dapat Anda pasang pada sebuah address di Explorer, misalnya Tabungan saya. Tag hanya disimpan di browser Anda dan tidak pernah dikirim ke server, sehingga akan hilang jika Anda menghapus data browser atau memakai perangkat lain."
     ],
     [
      "Waktu pembaruan dan real-time",
-     "Waktu di bagian atas halaman menunjukkan kapan data harga dan fee terakhir diperbarui; 'Data lama' berarti data sudah cukup lama tidak diperbarui. Real-time berarti block dan transaksi baru muncul otomatis tanpa perlu memuat ulang halaman."
+     "Waktu di bagian atas halaman menunjukkan kapan data harga dan fee terakhir diperbarui. Data lama berarti data sudah cukup lama tidak diperbarui. Real-time berarti block dan transaksi baru muncul otomatis tanpa perlu memuat ulang halaman."
     ]
    ]
   ]
