@@ -355,5 +355,9 @@ export default {
     'Notifikasi block baru': 'New block notifications',
     'Pembaruan berkala': 'Periodic refresh',
     'Baru saja': 'Just now',
+    'Pembuat dan tim': 'Creator and team',
+    'Pembuat': 'Creator',
+    'Terima kasih kepada': 'Thanks to',
+    'Seluruh anggota Bitcointalk.org': 'All Bitcointalk.org members',
   },
 };

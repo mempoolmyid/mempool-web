@@ -1089,6 +1089,7 @@ const SITEMAP_META = {
   konverter: ['weekly', '0.7', 0],
   about: ['monthly', '0.5', 0],
   source: ['monthly', '0.5', 0],
+  learn: ['monthly', '0.6', 0],
   contact: ['monthly', '0.4', 0],
 };
 
