@@ -1180,7 +1180,12 @@ async function handleAdm(request, env, ctx, url) {
 }
 
 const ADM_HTML = String.raw`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ads Manager</title>
-<style nonce="N">:root{color-scheme:light dark}body{font:14px/1.5 system-ui,sans-serif;max-width:560px;margin:32px auto;padding:0 16px}input,button{font:inherit;padding:9px;margin:4px 0;width:100%;box-sizing:border-box}button{background:#6d4bd8;color:#fff;border:0;border-radius:6px;cursor:pointer}fieldset{margin:14px 0;border-radius:8px}img{max-width:100%}dialog{border-radius:10px;width:280px}[hidden]{display:none}</style></head><body>
+<style nonce="N">:root{color-scheme:light dark}body{font:14px/1.5 system-ui,sans-serif;max-width:560px;margin:32px auto;padding:0 16px}input,button{font:inherit;padding:9px;margin:4px 0;width:100%;box-sizing:border-box}button{background:#6d4bd8;color:#fff;border:0;border-radius:6px;cursor:pointer}fieldset{margin:14px 0;border-radius:8px}img{max-width:100%}dialog{border-radius:10px;width:280px}[hidden]{display:none}.lhd .lsr{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;width:auto}
+.lhd .lsr input{flex:0 1 300px;width:300px;min-width:0;height:40px;box-sizing:border-box;margin:0;padding:0 14px}
+.lhd .lsr .ltool{display:flex;flex:none;gap:10px;margin:0}
+.lhd .lsr .ltool button{height:40px;box-sizing:border-box;margin:0;padding:0 16px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
+@media(max-width:700px){.lhd .lsr{flex-wrap:wrap;width:100%}.lhd .lsr input{flex:1 1 100%;width:100%}.lhd .lsr .ltool{width:100%}.lhd .lsr .ltool button{flex:1}}
+</style></head><body>
 <h2>Ads Manager</h2><p id="msg" role="status"></p>
 <form id="lf"><input id="u" placeholder="Username" autocomplete="username" required><input id="p" type="password" placeholder="Password" autocomplete="current-password" required><button>Masuk</button></form>
 <dialog id="dg"><form id="vf"><b>Kode verifikasi Telegram</b><input id="code" inputmode="numeric" maxlength="6" required><button>Verifikasi</button><small id="dm"></small></form></dialog>
