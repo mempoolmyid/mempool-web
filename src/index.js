@@ -1101,7 +1101,8 @@ export default {
     const url = new URL(request.url);
 
     const cust = hostOf(env.CUSTDOMAIN), def = hostOf(env.DEFDOMAIN);
-    if (cust && def && cust !== def && url.hostname.toLowerCase() === def) {
+    const reqHost = url.hostname.toLowerCase();
+    if (cust && ((def && cust !== def && reqHost === def) || reqHost === 'www.' + cust)) {
       return Response.redirect('https://' + cust + url.pathname + url.search, request.method === 'GET' || request.method === 'HEAD' ? 301 : 308);
     }
 
