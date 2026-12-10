@@ -98,7 +98,7 @@ export default {
     ],
     [
      "Fee rate",
-     "The fee rate is the price you pay per unit of block space, measured in satoshis per virtual byte and written as sat/vB. Miners sort transactions by fee rate, so a higher rate is usually confirmed sooner.\nFor example, a transaction of 140 vB at 10 sat/vB pays 1,400 satoshis."
+     "The fee rate is the price you pay for each unit of space that your transaction takes up in a block. It is measured in satoshis per virtual byte and written as sat/vB. Miners sort transactions by fee rate, so a higher rate is usually confirmed sooner.\nHere is what the units mean. A satoshi, shortened to sat, is the smallest piece of bitcoin, and one bitcoin equals 100,000,000 satoshis. A virtual byte, written vB, is the unit used to measure how big a transaction is. It is similar to an ordinary byte of data, but adjusted so that signature data is counted at a discount. One kvB equals 1,000 vB, and one million virtual bytes is written MvB. So sat/vB simply tells you how many satoshis you pay for every single vB of block space.\nThink of postage that is charged by weight. The parcel is your transaction, its size in vB is the weight, and sat/vB is the price per kilogram. A bigger transaction pays more in total, even at the same rate.\nFor example, a typical simple transaction is about 140 vB. At 10 sat/vB it pays 140 times 10, which is 1,400 satoshis. At 50 sat/vB the same transaction pays 7,000 satoshis. The amount of bitcoin you send does not change the fee.\nMvB is mostly used to describe the whole network. A block holds about 1 MvB, so when the mempool shows 10 MvB, roughly ten blocks worth of transactions are waiting. In other words, 1 MvB means one million virtual bytes of data."
     ],
     [
      "Virtual size and weight",
@@ -212,7 +212,7 @@ export default {
     ],
     [
      "Node and channel",
-     "A node is a computer that takes part in the Lightning Network. A channel is a payment path between two nodes, backed by bitcoin that both sides have locked up.\nThe network is the web of all these channels, and payments can travel across several of them."
+     "A node is a computer connected to the Lightning Network. A channel is a two-way payment path between two nodes, backed by bitcoin locked inside it.\nThe network is the web of all connected channels, allowing payments to be sent across multiple channels at once."
     ],
     [
      "Channel opening and closing",
@@ -277,5 +277,46 @@ export default {
     ]
    ]
   ]
- ]
+ ],
+ "sources": {
+  "title": "Further Reading",
+  "intro": "These pages are free to read online and explain Bitcoin terms in more detail. They are written by third parties and open in a new tab.",
+  "items": [
+   [
+    "Bitcoin.org Vocabulary",
+    "https://bitcoin.org/en/vocabulary",
+    "Short definitions of many common Bitcoin terms."
+   ],
+   [
+    "Bitcoin.org Developer Guide",
+    "https://developer.bitcoin.org/devguide/",
+    "A deeper explanation of how transactions, blocks, mining, and the network work."
+   ],
+   [
+    "Bitcoin Wiki",
+    "https://en.bitcoin.it/wiki/Main_Page",
+    "A community encyclopedia with articles on almost every Bitcoin topic."
+   ],
+   [
+    "Learn Me A Bitcoin",
+    "https://learnmeabitcoin.com/beginners/",
+    "Beginner friendly guides with clear diagrams."
+   ],
+   [
+    "Bitcoin Optech Topics",
+    "https://bitcoinops.org/en/topics/",
+    "Explanations of topics such as Replace-By-Fee, CPFP, and SegWit."
+   ],
+   [
+    "Mempool.space FAQ",
+    "https://mempool.space/docs/faq",
+    "Answers about the mempool, fees, and block data, similar to what this website shows."
+   ],
+   [
+    "Lightning Labs Documentation",
+    "https://docs.lightning.engineering/",
+    "Explanations of channels, liquidity, routing, and fees on the Lightning Network."
+   ]
+  ]
+ }
 };

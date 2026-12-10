@@ -1,7 +1,7 @@
 import PAGE from './page.html';
 import LANGS from '../lang/index.js';
-import FAQ_EN from '../lang/FAQ_EN.js';
-import FAQ_ID from '../lang/FAQ_ID.js';
+import KB_EN from '../lang/Knowledge_Base_EN.js';
+import KB_ID from '../lang/Knowledge_Base_ID.js';
 
 const db = (env) => env.stagingconnect || env.connecttodb;
 
@@ -1244,7 +1244,7 @@ export default {
       if (url.pathname === '/api/all') return handleAll(request, env, ctx, url);
       if (url.pathname === '/api/history') return handleHistory(request, env, ctx, url);
       if (url.pathname === '/api/rates') return handleRates(request, env, ctx, url);
-      if (url.pathname === '/api/faq') return json(url.searchParams.get('lang') === 'ID' ? FAQ_ID : FAQ_EN, 200, { 'Cache-Control': 'public, max-age=3600' });
+      if (url.pathname === '/api/knowledge') return json(url.searchParams.get('lang') === 'ID' ? KB_ID : KB_EN, 200, { 'Cache-Control': 'public, max-age=3600' });
       if (url.pathname === '/api/miners') return handleMiners(request, env, ctx, url);
       return json({ error: 'not_found' }, 404);
     }

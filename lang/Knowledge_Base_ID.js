@@ -98,7 +98,7 @@ export default {
     ],
     [
      "Fee rate",
-     "Fee rate adalah harga per satuan ruang block, dihitung dalam satoshi per virtual byte dan ditulis sat/vB. Miner mengurutkan transaksi berdasarkan fee rate, sehingga fee rate yang lebih tinggi umumnya lebih cepat dikonfirmasi.\nContohnya, transaksi sebesar 140 vB dengan 10 sat/vB membayar 1.400 satoshi."
+     "Fee rate adalah harga yang Anda bayar untuk setiap satuan ruang yang dipakai transaksi Anda di dalam block. Satuannya adalah satoshi per virtual byte dan ditulis sat/vB. Miner mengurutkan transaksi berdasarkan fee rate, sehingga fee rate yang lebih tinggi umumnya lebih cepat dikonfirmasi.\nBerikut arti satuannya. Satoshi, yang disingkat sat, adalah pecahan terkecil bitcoin, dan satu bitcoin sama dengan 100.000.000 satoshi. Virtual byte, yang ditulis vB, adalah satuan untuk mengukur besarnya sebuah transaksi. Satuan ini mirip byte data biasa, tetapi disesuaikan agar data tanda tangan dihitung dengan diskon. Satu kvB sama dengan 1.000 vB, dan satu juta virtual byte ditulis MvB. Jadi sat/vB hanya menunjukkan berapa satoshi yang Anda bayar untuk setiap satu vB ruang block.\nBayangkan ongkos kirim paket yang dihitung berdasarkan berat. Paketnya adalah transaksi Anda, ukurannya dalam vB adalah beratnya, dan sat/vB adalah harga per kilogramnya. Transaksi yang lebih besar membayar lebih banyak secara total, meskipun fee rate-nya sama.\nContohnya, transaksi sederhana yang umum berukuran sekitar 140 vB. Pada 10 sat/vB, transaksi itu membayar 140 dikali 10, yaitu 1.400 satoshi. Pada 50 sat/vB, transaksi yang sama membayar 7.000 satoshi. Besarnya bitcoin yang Anda kirim tidak mengubah fee.\nMvB biasanya dipakai untuk menggambarkan keadaan seluruh jaringan. Satu block berisi sekitar 1 MvB, jadi ketika mempool menampilkan 10 MvB, berarti kira-kira sepuluh block transaksi sedang menunggu. Dengan kata lain, 1 MvB berarti satu juta virtual byte data."
     ],
     [
      "Virtual size dan weight",
@@ -212,7 +212,7 @@ export default {
     ],
     [
      "Node dan channel",
-     "Node adalah komputer yang ikut serta dalam Lightning Network. Channel adalah jalur pembayaran antara dua node, yang didukung oleh bitcoin yang dikunci oleh kedua pihak.\nJaringan adalah jalinan dari seluruh channel ini, dan pembayaran dapat melewati beberapa channel sekaligus."
+     "Node adalah komputer yang terhubung ke Lightning Network. Channel adalah jalur pembayaran dua arah antara dua node, yang didukung oleh saldo bitcoin yang dikunci di dalamnya.\nJaringan adalah kumpulan seluruh channel yang saling terhubung, sehingga pembayaran bisa dikirim melewati beberapa channel sekaligus."
     ],
     [
      "Membuka dan menutup channel",
@@ -277,5 +277,46 @@ export default {
     ]
    ]
   ]
- ]
+ ],
+ "sources": {
+  "title": "Bacaan Lanjutan",
+  "intro": "Halaman berikut dapat dibaca gratis secara online dan menjelaskan istilah Bitcoin dengan lebih rinci. Isinya ditulis oleh pihak ketiga, sebagian besar dalam bahasa Inggris, dan dibuka di tab baru.",
+  "items": [
+   [
+    "Bitcoin.org Vocabulary",
+    "https://bitcoin.org/en/vocabulary",
+    "Definisi singkat untuk banyak istilah Bitcoin yang umum."
+   ],
+   [
+    "Bitcoin.org Developer Guide",
+    "https://developer.bitcoin.org/devguide/",
+    "Penjelasan yang lebih dalam tentang cara kerja transaksi, block, mining, dan jaringan."
+   ],
+   [
+    "Bitcoin Wiki",
+    "https://en.bitcoin.it/wiki/Main_Page",
+    "Ensiklopedia komunitas dengan artikel tentang hampir semua topik Bitcoin."
+   ],
+   [
+    "Learn Me A Bitcoin",
+    "https://learnmeabitcoin.com/beginners/",
+    "Panduan untuk pemula dengan diagram yang jelas."
+   ],
+   [
+    "Bitcoin Optech Topics",
+    "https://bitcoinops.org/en/topics/",
+    "Penjelasan topik seperti Replace-By-Fee, CPFP, dan SegWit."
+   ],
+   [
+    "Mempool.space FAQ",
+    "https://mempool.space/docs/faq",
+    "Jawaban tentang mempool, fee, dan data block, yang mirip dengan tampilan di situs ini."
+   ],
+   [
+    "Lightning Labs Documentation",
+    "https://docs.lightning.engineering/",
+    "Penjelasan tentang channel, likuiditas, routing, dan fee di Lightning Network."
+   ]
+  ]
+ }
 };

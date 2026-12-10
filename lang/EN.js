@@ -25,7 +25,7 @@ export default {
     'Saat subsidi block berkurang setengah.': 'When the block subsidy is cut in half.',
     'Daya komputasi jaringan dibanding tingkat kesulitan.': 'Network computing power versus difficulty.',
     'Transaksi yang baru masuk mempool.': 'Transactions that just entered the mempool.',
-    'Transaksi yang diganti dengan fee lebih tinggi (RBF).': 'Transactions replaced with a higher fee (RBF).',
+    'Transaksi yang dikirim ulang oleh pengirim dengan fee lebih tinggi agar lebih cepat diproses (RBF).': 'Transactions resent by the sender with a higher fee to process faster (RBF).',
     'Total BTC dalam channel Lightning publik.': 'Total BTC in public Lightning channels.',
     'Node menurut jenis koneksi (Clearnet atau Tor).': 'Nodes by connection type (Clearnet or Tor).',
     'Sebaran node Lightning menurut negara.': 'Lightning nodes by country.',
