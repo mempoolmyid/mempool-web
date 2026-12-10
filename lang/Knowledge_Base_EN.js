@@ -94,7 +94,7 @@ export default {
     ],
     [
      "Transaction fee",
-     "The transaction fee is the amount you pay to miners for including your transaction in a block. It is paid in bitcoin, often shown in satoshis, and it is not a percentage of the amount sent.\nSending a small or a large amount costs the same if the transactions are the same size. The fee depends on how much block space the transaction uses and on how busy the network is. It is calculated by multiplying the fee rate by the virtual size."
+     "The transaction fee is the amount you pay to miners for including your transaction in a block. It is paid in bitcoin, often shown in satoshis, and it is not a percentage of the amount sent.\nSending a small or a large amount costs the same if the transactions are the same size. The fee depends on how much block space the transaction uses and on how busy the network is. It is calculated by multiplying the fee rate by the virtual size.\nMiners take the transactions that pay the highest fee rate first, because that earns them the most. If you want your transaction to be included in the next block, choose the highest fee rate shown on this website. Please keep in mind that this is not a guarantee. Other transactions that pay even more may arrive after yours, and they will be processed first. A high fee does not automatically put your transaction in the next block. It only improves your chances."
     ],
     [
      "Fee rate",
@@ -280,41 +280,41 @@ export default {
  ],
  "sources": {
   "title": "Further Reading",
-  "intro": "These pages are free to read online and explain Bitcoin terms in more detail. They are written by third parties and open in a new tab.",
+  "intro": "These pages are free to read online and explain Bitcoin terms in more detail.",
   "items": [
    [
     "Bitcoin.org Vocabulary",
-    "https://bitcoin.org/en/vocabulary",
+    "https://bitcoin.org/en/vocabulary?utm_source=mempool.my.id",
     "Short definitions of many common Bitcoin terms."
    ],
    [
     "Bitcoin.org Developer Guide",
-    "https://developer.bitcoin.org/devguide/",
+    "https://developer.bitcoin.org/devguide/?utm_source=mempool.my.id",
     "A deeper explanation of how transactions, blocks, mining, and the network work."
    ],
    [
     "Bitcoin Wiki",
-    "https://en.bitcoin.it/wiki/Main_Page",
+    "https://en.bitcoin.it/wiki/Main_Page?utm_source=mempool.my.id",
     "A community encyclopedia with articles on almost every Bitcoin topic."
    ],
    [
     "Learn Me A Bitcoin",
-    "https://learnmeabitcoin.com/beginners/",
+    "https://learnmeabitcoin.com/beginners/?utm_source=mempool.my.id",
     "Beginner friendly guides with clear diagrams."
    ],
    [
     "Bitcoin Optech Topics",
-    "https://bitcoinops.org/en/topics/",
+    "https://bitcoinops.org/en/topics/?utm_source=mempool.my.id",
     "Explanations of topics such as Replace-By-Fee, CPFP, and SegWit."
    ],
    [
     "Mempool.space FAQ",
-    "https://mempool.space/docs/faq",
+    "https://mempool.space/docs/faq?utm_source=mempool.my.id",
     "Answers about the mempool, fees, and block data, similar to what this website shows."
    ],
    [
     "Lightning Labs Documentation",
-    "https://docs.lightning.engineering/",
+    "https://docs.lightning.engineering/?utm_source=mempool.my.id",
     "Explanations of channels, liquidity, routing, and fees on the Lightning Network."
    ]
   ]

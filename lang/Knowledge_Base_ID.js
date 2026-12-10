@@ -94,7 +94,7 @@ export default {
     ],
     [
      "Fee transaksi",
-     "Fee transaksi adalah biaya yang Anda bayarkan kepada miner agar transaksi Anda dimasukkan ke dalam block. Fee dibayar dengan bitcoin, sering ditampilkan dalam satoshi, dan bukan persentase dari jumlah yang dikirim.\nMengirim jumlah kecil atau besar biayanya sama jika ukuran transaksinya sama. Fee bergantung pada ruang block yang dipakai transaksi dan seberapa ramai jaringan. Besarnya dihitung dengan mengalikan fee rate dengan virtual size."
+     "Fee transaksi adalah biaya yang Anda bayarkan kepada miner agar transaksi Anda dimasukkan ke dalam block. Fee dibayar dengan bitcoin, sering ditampilkan dalam satoshi, dan bukan persentase dari jumlah yang dikirim.\nMengirim jumlah kecil atau besar biayanya sama jika ukuran transaksinya sama. Fee bergantung pada ruang block yang dipakai transaksi dan seberapa ramai jaringan. Besarnya dihitung dengan mengalikan fee rate dengan virtual size.\nMiner akan mengambil transaksi dengan ongkos tertinggi terlebih dahulu, karena itulah yang paling menguntungkan mereka. Jika Anda ingin transaksi masuk ke block berikutnya, gunakan fee rate tertinggi yang ditampilkan di situs ini. Perlu diingat bahwa hal ini bukan jaminan. Transaksi lain dengan ongkos yang lebih tinggi bisa saja masuk setelah transaksi Anda dan akan diproses lebih dahulu. Fee yang tinggi tidak otomatis membuat transaksi masuk ke block berikutnya, tetapi hanya meningkatkan peluangnya."
     ],
     [
      "Fee rate",
@@ -280,41 +280,41 @@ export default {
  ],
  "sources": {
   "title": "Bacaan Lanjutan",
-  "intro": "Halaman berikut dapat dibaca gratis secara online dan menjelaskan istilah Bitcoin dengan lebih rinci. Isinya ditulis oleh pihak ketiga, sebagian besar dalam bahasa Inggris, dan dibuka di tab baru.",
+  "intro": "Halaman berikut dapat dibaca gratis secara online dan menjelaskan istilah Bitcoin dengan lebih rinci.",
   "items": [
    [
     "Bitcoin.org Vocabulary",
-    "https://bitcoin.org/en/vocabulary",
+    "https://bitcoin.org/en/vocabulary?utm_source=mempool.my.id",
     "Definisi singkat untuk banyak istilah Bitcoin yang umum."
    ],
    [
     "Bitcoin.org Developer Guide",
-    "https://developer.bitcoin.org/devguide/",
+    "https://developer.bitcoin.org/devguide/?utm_source=mempool.my.id",
     "Penjelasan yang lebih dalam tentang cara kerja transaksi, block, mining, dan jaringan."
    ],
    [
     "Bitcoin Wiki",
-    "https://en.bitcoin.it/wiki/Main_Page",
+    "https://en.bitcoin.it/wiki/Main_Page?utm_source=mempool.my.id",
     "Ensiklopedia komunitas dengan artikel tentang hampir semua topik Bitcoin."
    ],
    [
     "Learn Me A Bitcoin",
-    "https://learnmeabitcoin.com/beginners/",
+    "https://learnmeabitcoin.com/beginners/?utm_source=mempool.my.id",
     "Panduan untuk pemula dengan diagram yang jelas."
    ],
    [
     "Bitcoin Optech Topics",
-    "https://bitcoinops.org/en/topics/",
+    "https://bitcoinops.org/en/topics/?utm_source=mempool.my.id",
     "Penjelasan topik seperti Replace-By-Fee, CPFP, dan SegWit."
    ],
    [
     "Mempool.space FAQ",
-    "https://mempool.space/docs/faq",
+    "https://mempool.space/docs/faq?utm_source=mempool.my.id",
     "Jawaban tentang mempool, fee, dan data block, yang mirip dengan tampilan di situs ini."
    ],
    [
     "Lightning Labs Documentation",
-    "https://docs.lightning.engineering/",
+    "https://docs.lightning.engineering/?utm_source=mempool.my.id",
     "Penjelasan tentang channel, likuiditas, routing, dan fee di Lightning Network."
    ]
   ]
