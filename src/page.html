@@ -1815,9 +1815,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lall]');if(b)document.querySelectorAll('.lcat details').forEach(d=>{d.open=b.dataset.lall==='1';});});
 </script>
 <style>
-.cwb{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--ac);color:#fff;font:600 14px/1 inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.cwb{position:fixed;right:78px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--ac);color:#fff;font:600 14px/1 inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 .cwb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cwp{position:fixed;left:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:61;width:340px;max-width:calc(100vw - 32px);height:460px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.25);overflow:hidden}
+.cwp{position:fixed;right:24px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:61;width:340px;max-width:calc(100vw - 32px);height:460px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.25);overflow:hidden}
 .cwp[hidden]{display:none}
 .cwh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--ac);color:#fff}
 .cwh b{display:block;font-size:15px}.cwh small{opacity:.85;font-size:12px}
@@ -1831,7 +1831,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 .cwf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln);background:var(--bg2)}
 .cwf textarea{flex:1;width:auto;resize:none;height:40px;max-height:96px;font-size:14px}
 .cwf button{height:40px;padding:0 14px;border:0;border-radius:4px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}.cwf button:disabled{opacity:.6}
-@media(max-width:480px){.cwb span{display:none}.cwb{width:48px;height:48px;padding:0;justify-content:center}.cwp{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:860px){.cwb{right:68px}.cwp{right:14px}}@media(max-width:480px){.cwb span{display:none}.cwb{width:44px;padding:0;justify-content:center}}
 </style>
 <button type="button" id="cwb" class="cwb" aria-expanded="false" aria-controls="cwp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span id="cwl"></span></button>
 <section id="cwp" class="cwp" role="dialog" aria-labelledby="cwt" hidden><div class="cwh"><div><b id="cwt"></b><small id="cws"></small></div><button type="button" id="cwx"></button></div><div id="cwm" class="cwm" aria-live="polite"></div><form id="cwf" class="cwf"><textarea id="cwi" maxlength="500" rows="1"></textarea><button id="cwg"></button></form></section>
