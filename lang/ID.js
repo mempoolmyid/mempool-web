@@ -27,7 +27,7 @@ export default {
     'Difficulty adjustment': 'Penyesuaian difficulty',
     'Last difficulty adjustment': 'Penyesuaian difficulty terakhir',
     'Next halving': 'Halving berikutnya',
-    'Estimated change': 'Perkiraan perubahan',
+    'Estimated change': 'Est. perubahan',
     'Estimated date': 'Perkiraan tanggal',
     'Previous change': 'Perubahan sebelumnya',
     'Progress': 'Progres',
