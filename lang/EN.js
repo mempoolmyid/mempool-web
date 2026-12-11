@@ -168,6 +168,8 @@ export default {
     '{0}: {1#} blok ({2#}%)': '{0}: {1#} blocks ({2#}%)',
     'Reward turun separuh tiap 210.000 block': 'Reward halves every 210,000 blocks',
     'Block {0} · reward turun separuh tiap 210.000 block': 'Block {0} · reward halves every 210,000 blocks',
+    'Estimasi, bukan jadwal pasti. Penyesuaian terjadi setiap 2.016 block. Tanggal dan persentase perubahan dihitung dari kecepatan block saat ini dan dapat berubah sebelum periode berakhir.': 'Estimate, not a fixed schedule. Difficulty adjusts every 2,016 blocks. The date and percentage change are calculated from the current block rate and may change before the period ends.',
+    'Estimasi, bukan jadwal pasti. Halving terjadi pada ketinggian block tertentu, bukan pada tanggal tertentu. Tanggal dihitung dari sisa block dan rata-rata waktu block saat ini, sehingga dapat bergeser seiring perubahan hashrate dan difficulty.': 'Estimate, not a fixed schedule. A halving occurs at a specific block height, not on a specific date. The date is calculated from the remaining blocks and the current average block time, so it may shift as hashrate and difficulty change.',
     'Avg fee per block (BTC), 1 bulan': 'Avg fee per block (BTC), 1 month',
     'BTC per block (subsidy + fee), 1 bulan': 'BTC per block (subsidy + fee), 1 month',
     'Difficulty tiap adjustment (T) · 3 bulan': 'Difficulty per adjustment (T) · 3 months',
