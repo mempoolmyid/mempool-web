@@ -249,7 +249,7 @@ export default {
     'Previous change': '',
     'Progress': '',
     'Remaining blocks': '',
-    'Reward after (BTC)': '',
+    'Reward after': '',
     'Fee distribution · sat/vB': '',
     'Fee history (24h)': '',
     'Fee rate distribution': '',

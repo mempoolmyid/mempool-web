@@ -32,7 +32,7 @@ export default {
     'Previous change': 'Perubahan sebelumnya',
     'Progress': 'Progres',
     'Remaining blocks': 'Sisa block',
-    'Reward after (BTC)': 'Reward setelahnya (BTC)',
+    'Reward after': 'Reward setelahnya',
     'Fee distribution · sat/vB': 'Distribusi fee · sat/vB',
     'Fee history (24h)': 'Riwayat fee (24 jam)',
     'Fee rate distribution': 'Distribusi fee rate',
