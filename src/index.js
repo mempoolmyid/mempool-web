@@ -1114,7 +1114,7 @@ function sitemapXml(base) {
 
 // === ADSMANAGER === (kode ada di src/adsmanager/, setting di src/adsmanager/README.md)
 const ADS = createAdsManager({ db, json, SEC, adminSend, hitLimited });
-const CHAT = createChat({ db, json, adminSend, hitLimited, verify: (token, ip, env, host) => verifyTurnstile(token, ip, env.TURNSTILE_SECRET, host) });
+const CHAT = createChat({ db, json, adminSend, hitLimited, verify: (token, ip, env, host) => verifyTurnstile(token, ip, env.TURNSTILE_SECRET, host), getState: adminGet, setState: adminSet });
 
 const SHARE_MAX = 500000;
 const SHARE_DAY = 80;
@@ -1242,12 +1242,19 @@ async function handleTg(request, env, ctx) {
   try {
     if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return ok;
     if (request.method !== 'POST' || request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== (await tgHex(env))) return new Response('forbidden', { status: 403 });
-    const m = (await request.json()).message;
+    const u = await request.json();
+    if (u.callback_query) {
+      const cq = u.callback_query;
+      if (String(cq.message && cq.message.chat && cq.message.chat.id) === String(env.ADMINGRAM)) ctx.waitUntil(CHAT.callback(cq, env).catch(() => {}));
+      return ok;
+    }
+    const m = u.message;
     if (!m || String(m.chat && m.chat.id) !== String(env.ADMINGRAM)) return ok;
     const cmd = String(m.text || '').trim().split(/\s+/)[0].split('@')[0].toLowerCase();
     if (cmd === '/stats') ctx.waitUntil(quotaReport(env, Date.now()).then((t) => adminSend(env, t)).catch(() => {}));
-    else if (cmd === '/start' || cmd === '/help') ctx.waitUntil(adminSend(env, 'Perintah:\n/stats - statistik kuota Worker, database, dan iklan saat ini.\n\nChat pengunjung: balas (reply) pesan 💬 dari pengunjung, atau tulis: #kode pesan\n/clear - hapus sesi chat (reply pesan chat, atau /clear #kode)').catch(() => {}));
+    else if (cmd === '/start' || cmd === '/help') ctx.waitUntil(adminSend(env, 'Perintah:\n/stats - statistik kuota Worker, database, dan iklan saat ini.\n\nChat pengunjung: balas (reply) pesan 💬 dari pengunjung, atau tulis: #kode pesan\n/clear - hapus sesi chat (reply pesan chat, atau /clear #kode)\n/chatsetting - atur chat Online/Offline').catch(() => {}));
     else if (cmd === '/clear') ctx.waitUntil(CHAT.clear(m, env).catch(() => {}));
+    else if (cmd === '/chatsetting' || cmd === '/setting') ctx.waitUntil(CHAT.menu(env).catch(() => {}));
     else if (m.text && cmd.charAt(0) !== '/') ctx.waitUntil(CHAT.admin(m, env).catch(() => {}));
   } catch (e) {}
   return ok;
@@ -1257,14 +1264,14 @@ async function ensureWebhook(env) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return;
   const want = 'https://' + (hostOf(env.CUSTDOMAIN) || hostOf(env.DEFDOMAIN) || siteName(env)) + '/api/tg';
   try { await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run(); } catch (e) { return; }
-  if (await adminGet(env, 'tgwh')) return;
+  if (await adminGet(env, 'tgwh2')) return;
   const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/setWebhook', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url: want, secret_token: await tgHex(env), allowed_updates: ['message'], drop_pending_updates: true }),
+    body: JSON.stringify({ url: want, secret_token: await tgHex(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true }),
     signal: AbortSignal.timeout(8000),
   });
-  if (r.ok) await adminSet(env, 'tgwh', want);
+  if (r.ok) await adminSet(env, 'tgwh2', want);
 }
 
 export default {
@@ -1300,6 +1307,7 @@ export default {
     if (url.pathname === '/api/chat/start') return CHAT.start(request, env, url);
     if (url.pathname === '/api/chat/send') return CHAT.send(request, env, url);
     if (url.pathname === '/api/chat/end') return CHAT.end(request, env, url);
+    if (url.pathname === '/api/chat/status') return CHAT.status(request, env);
     if (url.pathname === '/api/chat/poll') return CHAT.poll(request, env, url);
 
     if (url.pathname.indexOf('/api/') === 0) {
@@ -1339,6 +1347,7 @@ export default {
     if (new Date(event.scheduledTime).getUTCMinutes() % 10 === 0) {
       ctx.waitUntil(monitorQuota(env, event.scheduledTime).catch(() => {}));
       ctx.waitUntil(ensureWebhook(env).catch(() => {}));
+      ctx.waitUntil(CHAT.remind(env).catch(() => {}));
     }
   },
 };
