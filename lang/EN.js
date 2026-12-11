@@ -376,5 +376,7 @@ export default {
     'Gambar gagal diunggah. Link halaman tetap bisa dibagikan.': 'Image upload failed. The page link can still be shared.',
     'Salin teks, buka Facebook, lalu tempel di kolom kiriman.': 'Copy the text, open Facebook, then paste it into your post.',
     'Gambar siap dibagikan.': 'Your image is ready to share.',
+    'Fee Bitcoin': 'Bitcoin Fee',
+    'Mining Bitcoin': 'Bitcoin Mining',
   },
 };

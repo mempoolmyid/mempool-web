@@ -1250,7 +1250,7 @@ async function handleShareUpload(request, env, url) {
     const used = await d.prepare('SELECT COUNT(*) AS n FROM share_card WHERE exp > ?').bind(now + SHARE_TTL - 86400).first();
     if (used && used.n >= SHARE_DAY) return json({ error: 'daily_limit' }, 429);
     await d.prepare('INSERT OR IGNORE INTO share_card (id, path, title, descr, img, exp) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(id, path, shareClean(url.searchParams.get('t'), 80), shareClean(url.searchParams.get('d'), 200), buf, now + SHARE_TTL).run();
+      .bind(id, path, shareClean(url.searchParams.get('t'), 100), shareClean(url.searchParams.get('d'), 200), buf, now + SHARE_TTL).run();
   } catch (e) {
     return json({ error: 'db' }, 500);
   }

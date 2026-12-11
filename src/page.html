@@ -1674,19 +1674,26 @@ if(st.overflowX!=='visible'||st.overflowY!=='visible'){box();g.clip()}}
 if(tag==='img'||tag==='canvas'){if(tag==='canvas'||(el.complete&&el.naturalWidth))g.drawImage(el,r.left,r.top,r.width,r.height)}
 else for(const n of el.childNodes){if(n.nodeType===3)shWords(g,n,st);else if(n.nodeType===1)await shNode(g,n,k)}
 g.restore()}
-async function shShot(s){const W=1200,H=630,TOP=84,P=24,F='"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif',c=document.createElement('canvas'),g=c.getContext('2d'),box=document.createElement('div'),el=s.cloneNode(true);c.width=W;c.height=H;
+function shStamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function shHead(i){const a=i.lines.slice(0,3).map(x=>x[0]+' '+x[1].replace(' sat/vB','')),u=i.lines.length&&i.lines[0][1].indexOf('sat/vB')>0?' sat/vB':'';return a.length?i.title+': '+a.join(', ')+u:i.title}
+async function shShot(s){const W=1200,H=630,P=18,FH=46,F='"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif',c=document.createElement('canvas'),g=c.getContext('2d'),box=document.createElement('div'),el=s.cloneNode(true),mw=W-2*P,mh=H-2*P-FH;c.width=W;c.height=H;
 box.setAttribute('aria-hidden','true');box.style.cssText='position:fixed;left:-10000px;top:0;width:760px';el.classList.add('shc');box.appendChild(el);document.body.appendChild(box);
-try{await new Promise(ok=>setTimeout(ok,60));const R=el.getBoundingClientRect(),k=Math.min((W-2*P)/R.width,Math.max((H-TOP-2*P)/R.height,1.15));
+try{const wait=()=>new Promise(ok=>setTimeout(ok,60));await wait();let R=el.getBoundingClientRect();
+const want=Math.min(1100,Math.round(R.height*mw/mh));if(want>R.width){box.style.width=want+'px';await wait();R=el.getBoundingClientRect()}
+const k=Math.min(mw/R.width,Math.max(mh/R.height,.9)),cw=R.width*k,ch=Math.min(R.height*k,mh),x=(W-cw)/2,y=(H-ch-FH)/2;
 g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(0,0,W,H);
-g.save();g.beginPath();g.rect(0,TOP,W,H-TOP);g.clip();g.translate((W-R.width*k)/2,TOP+P);g.scale(k,k);g.translate(-R.left,-R.top);await shNode(g,el,k);g.restore();
-const gr=g.createLinearGradient(0,0,W,TOP);gr.addColorStop(0,'#56b6ea');gr.addColorStop(1,'#1b76a8');g.fillStyle=gr;g.fillRect(0,0,W,TOP);
-g.fillStyle='#fff';g.textBaseline='middle';g.textAlign='left';g.font='700 32px '+F;g.fillText(SITE+' · Bitcoin (BTC)',32,TOP/2);
-g.textAlign='right';g.font='500 22px '+F;g.fillText(new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'}),W-32,TOP/2);return c}finally{box.remove()}}
+g.save();g.beginPath();g.rect(0,y,W,ch);g.clip();g.translate(x,y);g.scale(k,k);g.translate(-R.left,-R.top);await shNode(g,el,k);g.restore();
+const parts=[[SITE,'700',1],[T(cur==='mining'?'Mining Bitcoin':'Fee Bitcoin'),'600',0],['snapshot: '+shStamp(),'500',0]],sep='   |   ',font=w=>w+' 22px '+F;
+let tw=0;parts.forEach((p,j)=>{g.font=font(p[1]);tw+=g.measureText(p[0]).width;if(j){g.font=font('400');tw+=g.measureText(sep).width}});
+const fy=y+ch+FH/2+4,css=getComputedStyle(el),mu=getComputedStyle(document.body).color;let px=(W-tw)/2;
+g.fillStyle=css.borderTopColor;g.fillRect(x+12,y+ch+6,cw-24,1.5);g.textAlign='left';g.textBaseline='middle';
+parts.forEach((p,j)=>{if(j){g.font=font('400');g.globalAlpha=.4;g.fillStyle=mu;g.fillText(sep,px,fy);px+=g.measureText(sep).width;g.globalAlpha=1}g.font=font(p[1]);g.fillStyle=p[2]?'#1b76a8':mu;g.fillText(p[0],px,fy);px+=g.measureText(p[0]).width});
+return c}finally{box.remove()}}
 function shBlob(c,type,q){return new Promise(ok=>c.toBlob(ok,type,q))}
 function shToast(m){let e=$('sht');if(!e){e=document.createElement('div');e.id='sht';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>{e.className=''},5000)}
 function shSave(b,i){if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mempool-'+(i.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'share')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function shUpload(s,i,onShot){const c=await shShot(s);onShot(c);let b=await shBlob(c,'image/jpeg',.86);if(b.size>250000)b=await shBlob(c,'image/jpeg',.65);
-const res=await fetch('/api/share?'+new URLSearchParams({p:RPATH[cur]||'/',t:i.title,d:shDesc(i)}),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:b});
+const res=await fetch('/api/share?'+new URLSearchParams({p:RPATH[cur]||'/',t:shHead(i),d:shDesc(i)}),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:b});
 if(!res.ok)throw new Error('share');return location.origin+'/s/'+(await res.json()).id}
 let SHM=null;
 function shClose(){if(!SHM)return;SHM.remove();SHM=null;removeEventListener('keydown',shKey)}
