@@ -1802,7 +1802,8 @@ a.style.setProperty('--w',s[0]+'px');a.style.setProperty('--r',s[0]+'/'+s[1]);
 if(r){a.className='on';a.href=r.link;a.target='_blank';a.rel='noopener noreferrer sponsored';const i=document.createElement('img');i.src=r.img;i.alt=r.alt||'';a.appendChild(i);}
 else{a.href='/contact';a.textContent='Pasang iklan di sini \u00b7 '+s[0]+'\u00d7'+s[1];}
 box.textContent='';box.appendChild(a);});};
-fetch('/api/promo').then(r=>r.json()).then(j=>{draw(j.rows||[]);}).catch(()=>{draw([]);});
+const adt=rs=>{const q=[];const fl=()=>{if(!q.length)return;const b=JSON.stringify({e:q.splice(0),p:location.pathname});try{navigator.sendBeacon('/api/ads/t',new Blob([b],{type:'text/plain'}))}catch(x){}};document.querySelectorAll('.pslot').forEach(box=>{const k=box.dataset.slot,a=box.querySelector('a.on');if(!a||!rs.some(x=>x.slot===k))return;q.push(k+'.serve');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();q.push(k+'.view')}},{threshold:.5});io.observe(a)}const ck=()=>{q.push(k+'.click');fl()};a.addEventListener('click',ck);a.addEventListener('auxclick',ck)});setTimeout(fl,5000);addEventListener('pagehide',fl);document.addEventListener('visibilitychange',()=>{if(document.hidden)fl()})};
+fetch('/api/promo').then(r=>r.json()).then(j=>{const rs=j.rows||[];draw(rs);adt(rs)}).catch(()=>{draw([])});
 })();</script>
 <script nonce="__NONCE__">
 document.addEventListener('input',e=>{if(e.target.id!=='lq')return;const q=e.target.value.trim().toLowerCase();let n=0;

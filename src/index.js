@@ -2,6 +2,7 @@ import PAGE from './page.html';
 import LANGS from '../lang/index.js';
 import KB_EN from '../lang/Knowledge_Base_EN.js';
 import KB_ID from '../lang/Knowledge_Base_ID.js';
+import { createAdsManager } from './adsmanager/api.js';
 
 const db = (env) => env.stagingconnect || env.connecttodb;
 
@@ -1104,115 +1105,8 @@ function sitemapXml(base) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows.join('\n') + '\n</urlset>\n';
 }
 
-// === ADSMANAGER ===
-const PSLOTS = { top: [728, 90], hp: [320, 100], mid: [970, 250], bot: [468, 60] };
-const sha = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, '0')).join('');
-const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
-const same = async (a, b) => { const x = await sha(a), y = await sha(b); let d = 0; for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i); return d === 0; };
-const NOSTORE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
-const reply = (o, s, h) => json(o, s || 200, { ...NOSTORE, ...h });
-
-async function handlePromo(env, ctx, url) {
-  const key = new Request(url.origin + '/api/promo');
-  const hit = await caches.default.match(key);
-  if (hit) return hit;
-  let rows = [];
-  try { rows = (await db(env).prepare('SELECT slot, img, link, alt FROM promo').all()).results || []; } catch (e) {}
-  const res = json({ rows }, 200, { 'Cache-Control': 'public, max-age=300' });
-  ctx.waitUntil(caches.default.put(key, res.clone()));
-  return res;
-}
-
-async function handleAdm(request, env, ctx, url) {
-  const act = url.pathname.slice('/api/adm/'.length), d = db(env), now = Math.floor(Date.now() / 1000);
-  if (!env.ADSADMIN || !env.ADSSANDI || !env.ADMINGRAM || !env.TELEGRAM_BOT_TOKEN) return reply({ error: 'Secret belum lengkap' }, 500);
-  if (request.method !== 'POST' || request.headers.get('Origin') !== url.origin || !/^application\/json\b/i.test(request.headers.get('Content-Type') || '')) return reply({ error: 'Ditolak' }, 403);
-  let b;
-  try { const raw = await request.text(); if (raw.length > 300000) return reply({ error: 'Terlalu besar' }, 413); b = JSON.parse(raw) || {}; } catch (e) { return reply({ error: 'Data salah' }, 400); }
-  await d.batch([
-    d.prepare('CREATE TABLE IF NOT EXISTS adm_kv (k TEXT PRIMARY KEY, v TEXT, n INTEGER, exp INTEGER)'),
-    d.prepare('CREATE TABLE IF NOT EXISTS promo (slot TEXT PRIMARY KEY, img TEXT, link TEXT, alt TEXT)'),
-  ]);
-  const put = (k, v, ttl) => d.prepare('INSERT OR REPLACE INTO adm_kv (k, v, n, exp) VALUES (?, ?, 0, ?)').bind(k, v, now + ttl).run();
-
-  if (act === 'login') {
-    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const t = await d.prepare('INSERT INTO adm_kv (k, v, n, exp) VALUES (?1, \'\', 1, ?2) ON CONFLICT(k) DO UPDATE SET n = CASE WHEN exp < ?3 THEN 1 ELSE n + 1 END, exp = CASE WHEN exp < ?3 THEN ?2 ELSE exp END RETURNING n').bind('f:' + ip, now + 900, now).first();
-    if (t.n > 5) return reply({ error: 'Terlalu banyak percobaan, tunggu 15 menit' }, 429);
-    const okU = await same(String(b.u || ''), String(env.ADSADMIN)), okP = await same(String(b.p || ''), String(env.ADSSANDI));
-    if (!okU || !okP) return reply({ error: 'Username atau password salah' }, 401);
-    const id = rnd(), code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
-    await d.prepare('DELETE FROM adm_kv WHERE exp < ?').bind(now).run();
-    await put('c:' + id, await sha(id + code), 300);
-    if (!(await adminSend(env, 'Kode login adsmanager: ' + code + '\nBerlaku 5 menit. IP: ' + ip))) return reply({ error: 'Gagal kirim Telegram' }, 502);
-    return reply({ id });
-  }
-  if (act === 'verify') {
-    const k = 'c:' + String(b.id || '');
-    const r = await d.prepare('UPDATE adm_kv SET n = n + 1 WHERE k = ? AND exp > ? RETURNING v, n').bind(k, now).first();
-    if (!r || r.n > 5) return reply({ error: 'Kode kedaluwarsa, login ulang' }, 401);
-    if (r.v !== (await sha(String(b.id) + String(b.code || '')))) return reply({ error: 'Kode salah' }, 401);
-    const del = await d.prepare('DELETE FROM adm_kv WHERE k = ? RETURNING k').bind(k).first();
-    if (!del) return reply({ error: 'Kode sudah dipakai' }, 401);
-    const tok = rnd();
-    await put('s:' + (await sha(tok)), '', 7200);
-    return reply({ ok: true }, 200, { 'Set-Cookie': '__Host-adm=' + tok + '; Path=/; Max-Age=7200; HttpOnly; Secure; SameSite=Strict' });
-  }
-
-  const m = /(?:^|;\s*)__Host-adm=([a-f0-9]{64})/.exec(request.headers.get('Cookie') || '');
-  const sk = m ? 's:' + (await sha(m[1])) : '';
-  if (!sk || !(await d.prepare('SELECT k FROM adm_kv WHERE k = ? AND exp > ?').bind(sk, now).first())) return reply({ error: 'Sesi habis' }, 401);
-  if (act === 'logout') { await d.prepare('DELETE FROM adm_kv WHERE k = ?').bind(sk).run(); return reply({ ok: true }); }
-  if (act === 'list') return reply({ rows: (await d.prepare('SELECT slot, img, link, alt FROM promo').all()).results || [] });
-  if (act === 'save' || act === 'delete') {
-    if (!Object.prototype.hasOwnProperty.call(PSLOTS, b.slot)) return reply({ error: 'Slot salah' }, 400);
-    if (act === 'delete') await d.prepare('DELETE FROM promo WHERE slot = ?').bind(b.slot).run();
-    else {
-      const img = String(b.img || ''), link = String(b.link || '').slice(0, 500);
-      if (!/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(img) || img.length > 280000) return reply({ error: 'Gambar PNG/JPG/GIF/WEBP maks 200 KB' }, 400);
-      if (!/^https:\/\/[^\s"'<>]+$/.test(link)) return reply({ error: 'Link harus https://' }, 400);
-      await d.prepare('INSERT OR REPLACE INTO promo (slot, img, link, alt) VALUES (?, ?, ?, ?)').bind(b.slot, img, link, String(b.alt || '').slice(0, 100)).run();
-    }
-    await caches.default.delete(new Request(url.origin + '/api/promo'));
-    return reply({ ok: true });
-  }
-  return reply({ error: 'Tidak ada' }, 404);
-}
-
-const ADM_HTML = String.raw`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ads Manager</title>
-<style nonce="N">:root{color-scheme:light dark}body{font:14px/1.5 system-ui,sans-serif;max-width:560px;margin:32px auto;padding:0 16px}input,button{font:inherit;padding:9px;margin:4px 0;width:100%;box-sizing:border-box}button{background:#6d4bd8;color:#fff;border:0;border-radius:6px;cursor:pointer}fieldset{margin:14px 0;border-radius:8px}img{max-width:100%}dialog{border-radius:10px;width:280px}[hidden]{display:none}.lhd .lsr{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;width:auto}
-.lhd .lsr input{flex:0 1 300px;width:300px;min-width:0;height:40px;box-sizing:border-box;margin:0;padding:0 14px}
-.lhd .lsr .ltool{display:flex;flex:none;gap:10px;margin:0}
-.lhd .lsr .ltool button{height:40px;box-sizing:border-box;margin:0;padding:0 16px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
-@media(max-width:700px){.lhd .lsr{flex-wrap:wrap;width:100%}.lhd .lsr input{flex:1 1 100%;width:100%}.lhd .lsr .ltool{width:100%}.lhd .lsr .ltool button{flex:1}}
-</style></head><body>
-<h2>Ads Manager</h2><p id="msg" role="status"></p>
-<form id="lf"><input id="u" placeholder="Username" autocomplete="username" required><input id="p" type="password" placeholder="Password" autocomplete="current-password" required><button>Masuk</button></form>
-<dialog id="dg"><form id="vf"><b>Kode verifikasi Telegram</b><input id="code" inputmode="numeric" maxlength="6" required><button>Verifikasi</button><small id="dm"></small></form></dialog>
-<div id="adm" hidden><div id="list"></div><button id="out">Keluar</button></div>
-<script nonce="N">
-const S={top:'Header 728x90 (di HP otomatis mengecil)'};
-const $=i=>document.getElementById(i);let cid='';
-const api=async(a,b)=>{const r=await fetch('/api/adm/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});const j=await r.json();if(!r.ok)throw new Error(j.error);return j;};
-const say=t=>{$('msg').textContent=t;};
-const el=(t,p)=>Object.assign(document.createElement(t),p);
-async function load(){const j=await api('list');$('lf').hidden=true;$('adm').hidden=false;$('list').textContent='';
-for(const k in S){const c=j.rows.find(x=>x.slot===k)||{};const f=el('fieldset');f.append(el('legend',{textContent:S[k]}));
-if(c.img)f.append(el('img',{src:c.img,alt:''}));
-const file=el('input',{type:'file',accept:'image/png,image/jpeg,image/gif,image/webp'}),link=el('input',{placeholder:'https://link-tujuan',value:c.link||''}),alt=el('input',{placeholder:'Keterangan',value:c.alt||''}),ok=el('button',{textContent:'Simpan'}),rm=el('button',{textContent:'Hapus'});
-ok.onclick=async()=>{try{let img=c.img;const x=file.files[0];if(x)img=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(x);});await api('save',{slot:k,img:img,link:link.value,alt:alt.value});await load();say('Tersimpan. Tampil di web maksimal 5 menit.');}catch(e){say(e.message);}};
-rm.onclick=async()=>{try{await api('delete',{slot:k});await load();say('Dihapus');}catch(e){say(e.message);}};
-f.append(file,link,alt,ok,rm);$('list').append(f);}}
-$('lf').onsubmit=async e=>{e.preventDefault();try{cid=(await api('login',{u:$('u').value,p:$('p').value})).id;$('p').value='';say('');$('dg').showModal();}catch(x){say(x.message);}};
-$('vf').onsubmit=async e=>{e.preventDefault();try{await api('verify',{id:cid,code:$('code').value});$('dg').close();await load();}catch(x){$('dm').textContent=x.message;}};
-$('out').onclick=async()=>{await api('logout');location.reload();};
-load().catch(()=>{});
-</script></body></html>`;
-
-function admPage() {
-  const n = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
-  return new Response(ADM_HTML.split('nonce="N"').join('nonce="' + n + '"'), { headers: { ...SEC, ...NOSTORE, 'Content-Type': 'text/html; charset=utf-8', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + n + "'; style-src 'nonce-" + n + "'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" } });
-}
+// === ADSMANAGER === (kode ada di src/adsmanager/, setting di src/adsmanager/README.md)
+const ADS = createAdsManager({ db, json, SEC, adminSend, hitLimited });
 
 const SHARE_MAX = 500000;
 const SHARE_DAY = 80;
@@ -1312,9 +1206,10 @@ export default {
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...SEC, Allow: 'GET, HEAD, POST' } });
 
-    if (url.pathname.replace(/\/+$/, '') === '/adsmanager') return admPage();
-    if (url.pathname.indexOf('/api/adm/') === 0) return handleAdm(request, env, ctx, url);
-    if (url.pathname === '/api/promo' && request.method === 'GET') return handlePromo(env, ctx, url);
+    if (url.pathname.replace(/\/+$/, '') === '/adsmanager') return ADS.page();
+    if (url.pathname.indexOf('/api/adm/') === 0) return ADS.admin(request, env, ctx, url);
+    if (url.pathname === '/api/promo' && request.method === 'GET') return ADS.promo(env, ctx, url);
+    if (url.pathname === '/api/ads/t' && request.method === 'POST') return ADS.track(request, env, ctx, url);
 
     if (url.pathname === '/robots.txt') {
       return new Response('User-agent: Twitterbot\nDisallow:\n\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ' + seoBase(env, url) + '/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });
