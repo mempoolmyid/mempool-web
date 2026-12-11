@@ -1676,17 +1676,19 @@ else for(const n of el.childNodes){if(n.nodeType===3)shWords(g,n,st);else if(n.n
 g.restore()}
 function shStamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
 function shHead(i){const a=i.lines.slice(0,3).map(x=>x[0]+' '+x[1].replace(' sat/vB','')),u=i.lines.length&&i.lines[0][1].indexOf('sat/vB')>0?' sat/vB':'';return a.length?i.title+': '+a.join(', ')+u:i.title}
-async function shShot(s){const W=1200,H=630,P=18,FH=46,F='"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif',c=document.createElement('canvas'),g=c.getContext('2d'),box=document.createElement('div'),el=s.cloneNode(true),mw=W-2*P,mh=H-2*P-FH;c.width=W;c.height=H;
+async function shShot(s){const W=1200,H=630,M=16,FH=38,F='"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif',c=document.createElement('canvas'),g=c.getContext('2d'),box=document.createElement('div'),el=s.cloneNode(true),mw=W-2*M,mh=H-2*M-FH;c.width=W;c.height=H;
 box.setAttribute('aria-hidden','true');box.style.cssText='position:fixed;left:-10000px;top:0;width:760px';el.classList.add('shc');box.appendChild(el);document.body.appendChild(box);
-try{const wait=()=>new Promise(ok=>setTimeout(ok,60));await wait();let R=el.getBoundingClientRect();
-const want=Math.min(1100,Math.round(R.height*mw/mh));if(want>R.width){box.style.width=want+'px';await wait();R=el.getBoundingClientRect()}
-const k=Math.min(mw/R.width,Math.max(mh/R.height,.9)),cw=R.width*k,ch=Math.min(R.height*k,mh),x=(W-cw)/2,y=(H-ch-FH)/2;
+try{await new Promise(ok=>setTimeout(ok,60));const A=mw/mh,high=w=>{box.style.width=w+'px';return el.getBoundingClientRect().height};
+let w=760;if(high(w)*A>w){let lo=760,hi=1200;for(let j=0;j<9;j++){const mid=(lo+hi)/2;if(high(mid)*A>mid)lo=mid;else hi=mid}w=Math.round(hi)}
+const k=mw/w,th=mh/k;let over=high(w)-th;
+el.querySelectorAll('.sb svg.cc').forEach(v=>{if(over<=0)return;const h=v.getBoundingClientRect().height,nh=Math.max(140,h-over);v.style.height=nh+'px';over-=h-nh});
+el.style.cssText+=';height:'+th+'px;margin:0;overflow:hidden';const sb=el.querySelector('.sb');if(sb)sb.style.cssText+=';display:flex;flex-direction:column;justify-content:'+(over>0?'flex-start':'center');
+const R=el.getBoundingClientRect();
 g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(0,0,W,H);
-g.save();g.beginPath();g.rect(0,y,W,ch);g.clip();g.translate(x,y);g.scale(k,k);g.translate(-R.left,-R.top);await shNode(g,el,k);g.restore();
-const parts=[[SITE,'700',1],[T(cur==='mining'?'Mining Bitcoin':'Fee Bitcoin'),'600',0],['snapshot: '+shStamp(),'500',0]],sep='   |   ',font=w=>w+' 22px '+F;
+g.save();g.beginPath();g.rect(M,M,mw,mh);g.clip();g.translate(M,M);g.scale(k,k);g.translate(-R.left,-R.top);await shNode(g,el,k);g.restore();
+const parts=[[SITE,'700',1],[T(cur==='mining'?'Mining Bitcoin':'Fee Bitcoin'),'600',0],['snapshot: '+shStamp(),'500',0]],sep='   |   ',font=v=>v+' 22px '+F;
 let tw=0;parts.forEach((p,j)=>{g.font=font(p[1]);tw+=g.measureText(p[0]).width;if(j){g.font=font('400');tw+=g.measureText(sep).width}});
-const fy=y+ch+FH/2+4,css=getComputedStyle(el),mu=getComputedStyle(document.body).color;let px=(W-tw)/2;
-g.fillStyle=css.borderTopColor;g.fillRect(x+12,y+ch+6,cw-24,1.5);g.textAlign='left';g.textBaseline='middle';
+const fy=H-M-11,mu=getComputedStyle(document.body).color;let px=W-M-tw;g.textAlign='left';g.textBaseline='middle';
 parts.forEach((p,j)=>{if(j){g.font=font('400');g.globalAlpha=.4;g.fillStyle=mu;g.fillText(sep,px,fy);px+=g.measureText(sep).width;g.globalAlpha=1}g.font=font(p[1]);g.fillStyle=p[2]?'#1b76a8':mu;g.fillText(p[0],px,fy);px+=g.measureText(p[0]).width});
 return c}finally{box.remove()}}
 function shBlob(c,type,q){return new Promise(ok=>c.toBlob(ok,type,q))}
