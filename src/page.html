@@ -1837,7 +1837,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 .cwst .cwe{min-height:16px;color:var(--bad);font-size:12.5px}
 .cwh .cwr{display:flex;align-items:center;gap:2px}.cwh #cwk{font-size:12px;line-height:1.2;border:1px solid rgba(255,255,255,.6);border-radius:4px;padding:3px 8px;margin-right:4px}.cwh #cwk[hidden]{display:none}
 .cwoff{padding:14px;border-top:1px solid var(--ln);background:var(--bg2);color:var(--mu);font-size:13.5px;line-height:1.5;text-align:center}.cwoff.cwo1{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:0;background:var(--bg)}.cwoff[hidden]{display:none}.cwoff div+div{margin-top:6px}.cwoff a{color:var(--at);text-decoration:underline;font-weight:600}
-@media(max-width:860px){.cwb{right:68px}.cwp{right:14px}}
+.cwb.cwo{background:#ED9887}@media(max-width:860px){.cwb{right:68px}.cwp{right:14px}}
 @media(max-width:480px){.cwb span{display:none}.cwb{width:44px;padding:0;justify-content:center}}
 </style>
 <button type="button" id="cwb" class="cwb" aria-expanded="false" aria-controls="cwp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span id="cwl"></span></button>
@@ -1860,7 +1860,7 @@ const note=t=>{const d=put('cwn',t);setTimeout(()=>d.remove(),5000)};
 const loadTs=(ok,bad)=>{if(window.turnstile)return ok();const ex=document.querySelector('script[src*="turnstile/v0/api.js"]');let n=0;const wt=()=>{if(window.turnstile)ok();else if(++n>80)bad();else setTimeout(wt,250)};if(ex){wt();return}const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=wt;s.onerror=bad;document.head.appendChild(s)};
 const initTs=()=>{const key=(document.querySelector('meta[name=ts-sitekey]')||{}).content;tok='';if(!key){err(L.nc);return}
 loadTs(()=>{if(tsId!==null){try{window.turnstile.reset(tsId)}catch(e){}return}if(!$('tsc'))return;tsId=window.turnstile.render('#tsc',{sitekey:key,theme:'auto',callback:t=>{tok=t},'expired-callback':()=>{tok=''},'error-callback':()=>{tok=''}})},()=>err(L.cl))};
-const view=()=>{const s=!sid,o=$('cwoff');$('cwk').hidden=s;$('cwst').hidden=!s||!on;box.hidden=s;$('cwf').hidden=s||!on;o.hidden=on;o.className='cwoff'+(s?' cwo1':'');o.textContent='';const t1=document.createElement('div'),t2=document.createElement('div'),ln=document.createElement('a');t1.textContent=L.of;ln.href='/contact';ln.setAttribute('data-r','contact');ln.textContent=L.ol;ln.onclick=()=>show(false);t2.append(L.oc+' ',ln,'.');o.append(t1,t2);$('cws').textContent=on?L.s:L.os;if(s&&on){err('');initTs()}};const stt=async()=>{try{const r=await fetch('/api/chat/status',{cache:'no-store'});const j=await r.json();on=j.o!==0}catch(e){}};
+const paint=()=>$('cwb').classList.toggle('cwo',!on);const view=()=>{const s=!sid,o=$('cwoff');$('cwk').hidden=s;$('cwst').hidden=!s||!on;box.hidden=s;$('cwf').hidden=s||!on;o.hidden=on;o.className='cwoff'+(s?' cwo1':'');o.textContent='';const t1=document.createElement('div'),t2=document.createElement('div'),ln=document.createElement('a');t1.textContent=L.of;ln.href='/contact';ln.setAttribute('data-r','contact');ln.textContent=L.ol;ln.onclick=()=>show(false);t2.append(L.oc+' ',ln,'.');o.append(t1,t2);$('cws').textContent=on?L.s:L.os;paint();if(s&&on){err('');initTs()}};const stt=async()=>{try{const r=await fetch('/api/chat/status',{cache:'no-store'});const j=await r.json();on=j.o!==0}catch(e){}paint()};
 const reset=()=>{$('cwn').value='';$('cwu').value='';sid='';last=0;lt=0;seen.clear();box.textContent='';try{localStorage.removeItem(KS)}catch(e){}view()};
 const poll=async w=>{ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),w?30000:10000);try{const r=await fetch('/api/chat/poll?sid='+sid+'&after='+last+(w?'&wait=1':''),{signal:ctl.signal,cache:'no-store'});if(r.status===429)return 1;if(!r.ok)throw 0;const j=await r.json();if(j.gone){reset();return 0}(j.m||[]).forEach(add);return 0}finally{clearTimeout(to)}};
 const loop=async()=>{if(run||!sid)return;run=1;let er=0;try{while(open&&sid&&!document.hidden&&Date.now()-Math.max(act,lt)<9e5){try{const s=await poll(1);er=0;if(s)await sl(15000)}catch(e){if(!open)break;er++;await sl(Math.min(3e4,2e3*Math.pow(2,er)))}}}finally{run=0}};
@@ -1869,8 +1869,9 @@ if(!v){if(ctl)ctl.abort();return}await stt();
 view();act=Date.now();
 if(sid){if(!box.childNodes.length)put('cwa',L.h);$('cwi').focus();try{await poll(0)}catch(e){}loop()}else $('cwn').focus()};
 $('cwb').onclick=()=>show(!open);$('cwx').onclick=()=>show(false);
+const sync=async()=>{const p=on;await stt();if(open&&p!==on)view()};sync();setInterval(()=>{if(!document.hidden)sync()},6e4);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open)show(false)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&open)loop()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();if(open)loop()}});
 const CE={rate_limited:L.w,captcha_failed:L.cf,invalid_input:L.nm,bad_tg:L.tb,not_configured:L.nc};
 $('cwst').onsubmit=async e=>{e.preventDefault();if(busy)return;const nm=$('cwn').value.trim(),tg=$('cwu').value.trim();
 if(!nm){err(L.nm);return}if(!tok){err(L.cap);return}

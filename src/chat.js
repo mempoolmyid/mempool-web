@@ -9,6 +9,26 @@ const clean = (v, n) => String(v || '').replace(/[\u0000-\u0008\u000b\u000c\u000
 const now = () => Math.floor(Date.now() / 1000);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Netralkan URL: dibungkus <code> (mono, tap untuk salin) agar Telegram tidak membuat tautan yang bisa diklik.
+const ZW = /[\u200b-\u200f\u2060\ufeff]/g;
+const URL_RE = /(?:(?:https?|ftp|tg|wss?):\/\/|www\.)[^\s<>"']+|(?<![\p{L}\p{N}_-])(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+(?:com|net|org|info|biz|edu|gov|mil|int|io|co|id|xyz|top|site|online|shop|store|app|dev|me|tv|cc|ly|gl|gd|to|in|us|uk|de|fr|ru|cn|jp|kr|au|ca|nl|br|my|sg|th|vn|ph|tk|ml|ga|cf|gq|pw|club|vip|live|link|click|work|tech|cloud|page|fun|icu|cyou|buzz|sbs|one|pro|mobi|name|asia|eu|ws|su|xxx|sex|bet|win|loan|gift|zip|mov|rest|lol|today|world|space|website|digital|network|email|support|help|finance|money|cash|bank|crypto|casino|game|games|bid|stream|download|review|trade|party|science|country|kim|monster|quest|cam|ink|art|ai|gg|sh|so|im|is|it|es|pl|ro|ua|tr|ir|pk|bd|lk|np|za|ng|ke|mx|ar|cl|pe|ve|co\.id|or\.id|go\.id|ac\.id|web\.id|my\.id|sch\.id)(?![\p{L}\p{N}-])(?::\d{2,5})?(?:[\/?#][^\s<>"']*)?/giu;
+const defang = (raw) => {
+  const s = String(raw).replace(ZW, '');
+  let out = '', i = 0, n = 0, m;
+  URL_RE.lastIndex = 0;
+  while ((m = URL_RE.exec(s))) {
+    let u = m[0];
+    const tr = /[.,;:!?)\]}]+$/.exec(u);
+    if (tr) u = u.slice(0, -tr[0].length);
+    if (!u) continue;
+    out += esc(s.slice(i, m.index)) + '<code>' + esc(u) + '</code>';
+    i = m.index + u.length;
+    n++;
+    URL_RE.lastIndex = i;
+  }
+  return { html: out + esc(s.slice(i)), n };
+};
+
 const WIB_MS = 7 * 3600 * 1000;
 const NIGHT_END_HOUR = 9; // auto offline 00:00 sampai 09:00 WIB
 const REMIND_AFTER = 2 * 3600; // pengingat pertama setelah offline 2 jam
@@ -74,7 +94,7 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
       line = '\u{1F534} <b>Offline</b>' + (since ? ' sejak ' + wibClock(since) + ' WIB' : '');
     }
     const text = '\u2699\uFE0F <b>Chat Setting</b>\nStatus: ' + line + '\nAuto offline: 00.00\u201309.00 WIB' +
-      (st.auto ? '\nTekan Online untuk mengaktifkan sementara sampai 09.00 WIB.' : '');
+      (st.auto ? '\nTekan Online untuk tetap aktif sampai auto offline berikutnya (00.00 WIB), atau sampai Anda menekan Offline.' : '');
     const kb = { inline_keyboard: [[
       st.on ? { text: '\u{1F534} Offline', callback_data: 'chat:off' } : { text: '\u{1F7E2} Online', callback_data: 'chat:on' },
       { text: '\u2716\uFE0F Cancel', callback_data: 'chat:x' },
@@ -178,7 +198,11 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
         await d.prepare('DELETE FROM chat_sess WHERE ts < ? AND sid NOT IN (SELECT DISTINCT sid FROM chat_msg)').bind(t - 7 * 86400).run();
       }
       let ok = false;
-      try { ok = await tgSend(env, '\u{1F4AC} <b>Pesan Baru Diterima</b>\nNama: ' + esc(s.name) + '\nTelegram: ' + esc(s.tg || '-') + '\nID Chat: <code>#' + sid.slice(0, 8) + '</code>\nIsi Pesan:\n' + esc(text)); } catch (e) {}
+      try {
+        const dn = defang(s.name), dt = defang(text);
+        const warn = dn.n + dt.n ? '\n<blockquote>\u{1F6A8}\u{1F534} <b>AWAS, JANGAN ASAL BUKA LINK!</b>\nPesan ini berisi tautan yang belum tentu aman. Tautan sengaja dibuat mono (tap untuk salin), jangan langsung dibuka. Cek dulu di <a href="https://www.virustotal.com/gui/home/url">VirusTotal</a> sebelum dikunjungi.</blockquote>' : '';
+        ok = await tgSend(env, '\u{1F4AC} <b>Pesan Baru Diterima</b>\nNama: ' + dn.html + '\nTelegram: ' + esc(s.tg || '-') + '\nID Chat: <code>#' + sid.slice(0, 8) + '</code>\nIsi Pesan:\n<blockquote>' + dt.html + '</blockquote>' + warn);
+      } catch (e) {}
       if (!ok) return reply({ error: 'tg' }, 502);
       return reply({ sid, id: row.id });
     } catch (e) { return reply({ error: 'db' }, 500); }
