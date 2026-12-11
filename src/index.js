@@ -962,13 +962,19 @@ function pageResponse(env, boot, lang, pth, base, cc) {
 const QUOTA_LEVELS = [50, 75, 90, 95, 99];
 const WIB = 7 * 3600 * 1000;
 
-async function cfGql(env, query, variables) {
-  const r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + env.CF_API_TOKEN, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query, variables }),
-    signal: AbortSignal.timeout(8000),
-  });
+async function cfGql(env, query, variables, tries) {
+  let r, last;
+  for (let i = 0; i < (tries || 2) && !r; i++) {
+    try {
+      r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + env.CF_API_TOKEN, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, variables }),
+        signal: AbortSignal.timeout(20000),
+      });
+    } catch (e) { last = e; }
+  }
+  if (!r) throw new Error('API Cloudflare tidak merespons (' + String(last && last.message || last).slice(0, 80) + ')');
   const j = await r.json();
   if (j.errors && j.errors.length) throw new Error(String(j.errors[0].message || 'graphql error'));
   const acc = j.data && j.data.viewer && j.data.viewer.accounts && j.data.viewer.accounts[0];
@@ -1074,7 +1080,7 @@ async function monitorQuota(env, now) {
   } catch (e) {
     if (!(await adminGet(env, 'err_' + day))) {
       await adminSet(env, 'err_' + day, '1');
-      try { await adminSend(env, '❗ Pemantauan kuota ' + site + ' gagal dijalankan: ' + String(e && e.message || e).slice(0, 180) + '\nPeriksa secret CF_API_TOKEN (izin: Account Analytics Read) dan CF_ACCOUNT_ID.'); } catch (x) {}
+      try { await adminSend(env, '❗ Pemantauan kuota ' + site + ' gagal dijalankan: ' + String(e && e.message || e).slice(0, 180) + (/tidak merespons/.test(String(e && e.message || e)) ? '\nBukan masalah secret: Cloudflare lambat membalas. Dicoba lagi otomatis 10 menit lagi.' : '\nPeriksa secret CF_API_TOKEN (izin: Account Analytics Read) dan CF_ACCOUNT_ID.')); } catch (x) {}
     }
   }
 }
@@ -1194,6 +1200,69 @@ async function pruneShare(env) {
   } catch (e) {}
 }
 
+const tgHex = async (env) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tg:' + env.TELEGRAM_BOT_TOKEN))), (b) => b.toString(16).padStart(2, '0')).join('');
+
+async function quotaReport(env, now) {
+  const limit = Number(env.CF_REQ_LIMIT) || 100000;
+  const d1Write = Number(env.CF_D1_WRITE_LIMIT) || 100000;
+  const d1Read = Number(env.CF_D1_READ_LIMIT) || 5000000;
+  const site = env.SITE_NAME || 'mempool.my.id';
+  const dt = new Date(now), day = dt.toISOString().slice(0, 10);
+  const why = (e) => String(e && e.message || e).slice(0, 100);
+  const out = ['📊 Statistik ' + site + ' (' + wibTime(now) + ')'];
+  if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID) {
+    out.push('Kuota Cloudflare: CF_API_TOKEN atau CF_ACCOUNT_ID belum di-set.');
+  } else {
+    try {
+      const a = await cfGql(env, Q_REQ, { acc: env.CF_ACCOUNT_ID, d0: day + 'T00:00:00Z', h0: new Date(now - 3600000).toISOString(), now: dt.toISOString() }, 1);
+      const used = (a.today[0] && a.today[0].sum.requests) || 0, hr = (a.hour[0] && a.hour[0].sum.requests) || 0;
+      out.push('Request Worker hari ini: ' + nfmt(used) + ' dari ' + nfmt(limit) + ' (' + Math.round(used / limit * 100) + '%)');
+      out.push('Kecepatan 1 jam terakhir: ' + nfmt(hr) + ' request/jam');
+      out.push('Kuota reset pukul ' + wibTime(Date.parse(day + 'T00:00:00Z') + 86400000));
+    } catch (e) { out.push('Request Worker: gagal diambil (' + why(e) + ')'); }
+    try {
+      const b = await cfGql(env, Q_D1, { acc: env.CF_ACCOUNT_ID, d0: day, d1: day }, 1);
+      const s = (b.d1AnalyticsAdaptiveGroups[0] && b.d1AnalyticsAdaptiveGroups[0].sum) || {};
+      out.push('Database baca: ' + nfmt(s.rowsRead) + ' dari ' + nfmt(d1Read) + ' (' + Math.round((s.rowsRead || 0) / d1Read * 100) + '%)');
+      out.push('Database tulis: ' + nfmt(s.rowsWritten) + ' dari ' + nfmt(d1Write) + ' (' + Math.round((s.rowsWritten || 0) / d1Write * 100) + '%)');
+    } catch (e) { out.push('Database: gagal diambil (' + why(e) + ')'); }
+  }
+  try {
+    const r = await db(env).prepare('SELECT SUM(serve) s, SUM(view) v, SUM(click) c FROM ads_stat WHERE day = ?').bind(new Date(now + WIB).toISOString().slice(0, 10)).first();
+    const v = (r && r.v) || 0, c = (r && r.c) || 0;
+    out.push('Iklan hari ini (WIB): dimuat ' + nfmt(r && r.s) + ', tayangan ' + nfmt(v) + ', klik ' + nfmt(c) + ', CTR ' + (v ? (c / v * 100).toFixed(2) : '0.00') + '%');
+  } catch (e) {}
+  return out.join('\n');
+}
+
+async function handleTg(request, env, ctx) {
+  const ok = new Response('ok', { status: 200 });
+  try {
+    if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return ok;
+    if (request.method !== 'POST' || request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== (await tgHex(env))) return new Response('forbidden', { status: 403 });
+    const m = (await request.json()).message;
+    if (!m || String(m.chat && m.chat.id) !== String(env.ADMINGRAM)) return ok;
+    const cmd = String(m.text || '').trim().split(/\s+/)[0].split('@')[0].toLowerCase();
+    if (cmd === '/stats') ctx.waitUntil(quotaReport(env, Date.now()).then((t) => adminSend(env, t)).catch(() => {}));
+    else if (cmd === '/start' || cmd === '/help') ctx.waitUntil(adminSend(env, 'Perintah:\n/stats - statistik kuota Worker, database, dan iklan saat ini.').catch(() => {}));
+  } catch (e) {}
+  return ok;
+}
+
+async function ensureWebhook(env) {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return;
+  const want = 'https://' + (hostOf(env.CUSTDOMAIN) || hostOf(env.DEFDOMAIN) || siteName(env)) + '/api/tg';
+  try { await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run(); } catch (e) { return; }
+  if ((await adminGet(env, 'tgwh')) === want) return;
+  const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/setWebhook', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: want, secret_token: await tgHex(env), allowed_updates: ['message'], drop_pending_updates: true }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (r.ok) await adminSet(env, 'tgwh', want);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -1222,6 +1291,7 @@ export default {
     if (url.pathname.indexOf('/asset/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleAsset(request, env, ctx, url);
     if (url.pathname === '/api/share' && request.method === 'POST') return handleShareUpload(request, env, url);
     if (url.pathname.indexOf('/s/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleShareView(request, env, ctx, url);
+    if (url.pathname === '/api/tg') return handleTg(request, env, ctx);
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
 
     if (url.pathname.indexOf('/api/') === 0) {
@@ -1258,6 +1328,9 @@ export default {
       if (min === 0) await pruneHistory(env, Math.floor(Date.now() / 1000));
       if (min === 0) await pruneShare(env);
     })());
-    if (new Date(event.scheduledTime).getUTCMinutes() % 10 === 0) ctx.waitUntil(monitorQuota(env, event.scheduledTime).catch(() => {}));
+    if (new Date(event.scheduledTime).getUTCMinutes() % 10 === 0) {
+      ctx.waitUntil(monitorQuota(env, event.scheduledTime).catch(() => {}));
+      ctx.waitUntil(ensureWebhook(env).catch(() => {}));
+    }
   },
 };
