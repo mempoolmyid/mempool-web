@@ -1,5 +1,6 @@
 // Ads Manager: API admin, pelacakan iklan, dan halaman dashboard. Lihat README.md.
 import PAGE from './page.html';
+import LANGS from './lang/index.js';
 
 export const SLOTS = {
   top: { w: 728, h: 90, label: 'Header' },
@@ -145,9 +146,9 @@ export function createAdsManager({ db, json, SEC, adminSend, hitLimited }) {
 
   function page() {
     const n = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
-    return new Response(PAGE.split('nonce="N"').join('nonce="' + n + '"'), {
+    return new Response(PAGE.split('__LANGS__').join(JSON.stringify(LANGS).replace(/</g, '\\u003c')).split('nonce="N"').join('nonce="' + n + '"'), {
       headers: { ...SEC, ...NOSTORE, 'Content-Type': 'text/html; charset=utf-8', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer',
-        'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + n + "'; style-src 'nonce-" + n + "'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
+        'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + n + "'; style-src 'nonce-" + n + "'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
     });
   }
 

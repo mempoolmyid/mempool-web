@@ -44,3 +44,10 @@ Ukuran di `size` pada script iklan `src/page.html` harus sama dengan `SLOTS`.
 - Data dikirim satu kali per halaman lewat `sendBeacon`, disimpan harian per slot, halaman, perangkat, dan negara di tabel `ads_stat`. Tidak ada cookie, IP, atau ID pengunjung yang disimpan.
 - Hari dihitung WIB. Bot dan permintaan lintas-origin diabaikan. Data lebih dari 400 hari dihapus otomatis.
 - Setiap beacon menulis maksimal 1 baris per slot ke D1. Jika kuota tulis D1 menipis, kurangi jumlah slot aktif.
+## Bahasa (ID / EN)
+
+Folder `lang/` berisi `ID.js`, `EN.js`, dan `index.js`. Pilihan bahasa ada di pojok atas panel (login dan header), disimpan di browser. Bahasa acuan panel ini adalah Indonesia: kunci di `EN.js` adalah teks Indonesia persis seperti di panel. Teks yang belum ada terjemahannya tampil apa adanya.
+
+Bahasa baru: salin `ID.js` menjadi `XX.js`, isi `meta` dan `strings` (salin kunci dari `EN.js`), lalu daftarkan di `lang/index.js`.
+
+Logo di kiri atas diambil dari `/asset/logo` (tabel `siteasset` yang sudah dipakai situs).

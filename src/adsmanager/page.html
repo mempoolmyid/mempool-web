@@ -40,16 +40,19 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:righ
 .bd{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mu)}.bd.on{background:rgba(22,163,74,.14);color:var(--ok)}
 .ac{display:flex;gap:8px;margin-top:14px}.ac .btn{flex:1}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+#an>.card,#an>.g3{margin-bottom:14px}
+.logo img{height:28px;width:auto;max-width:210px;display:block}.logo .tg{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ac2);color:var(--ac)}
+.lsel{width:auto;height:38px;padding:0 10px;cursor:pointer}.lw{display:flex;justify-content:flex-end;margin-bottom:14px}
 </style></head><body>
 <section id="lg"><div class="box">
-<div class="logo"><i>A</i>Ads Manager</div>
-<form id="f1"><h1>Masuk</h1><p>Khusus admin situs.</p><label for="u">Username</label><input id="u" autocomplete="username" required><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required><button class="btn p">Lanjut</button></form>
+<div class="logo"><img src="/asset/logo" alt="" height="28"><span class="tg">Ads Manager</span></div>
+<div class="lw"><select class="lsel" aria-label="Language"></select></div><form id="f1"><h1>Masuk</h1><p>Khusus admin situs.</p><label for="u">Username</label><input id="u" autocomplete="username" required><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required><button class="btn p">Lanjut</button></form>
 <form id="f2" hidden><h1>Verifikasi</h1><p>Masukkan 6 digit kode yang dikirim ke Telegram.</p><label for="cd">Kode</label><input id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required><button class="btn p">Verifikasi</button></form>
 <div id="err" role="alert"></div></div></section>
 <div id="app" hidden>
-<header><div class="hd"><div class="logo"><i>A</i>Ads Manager</div>
+<header><div class="hd"><div class="logo"><img src="/asset/logo" alt="" height="28"><span class="tg">Ads Manager</span></div>
 <nav><button data-t="an" class="on">Analitik</button><button data-t="ad">Iklan</button></nav>
-<button class="btn" id="out">Keluar</button></div></header>
+<select class="lsel" aria-label="Language"></select><button class="btn" id="out">Keluar</button></div></header>
 <main>
 <section id="an">
 <div class="bar"><h2>Analitik iklan</h2><select id="sl" aria-label="Slot"></select>
@@ -65,9 +68,20 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:righ
 <section id="ad" hidden><div class="bar"><h2>Kelola iklan</h2></div><div class="slots" id="sls"></div></section>
 </main></div><div id="toast" role="status"></div>
 <script nonce="N">
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>new Intl.NumberFormat('id-ID').format(Math.round(n||0));
-const pc=(a,b)=>b?a/b*100:0,pf=n=>n.toFixed(2).replace('.',',')+'%';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>new Intl.NumberFormat(LOC).format(Math.round(n||0));
+const pc=(a,b)=>b?a/b*100:0,pf=n=>new Intl.NumberFormat(LOC,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+'%';
 const api=async(a,b)=>{const r=await fetch('/api/adm/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'Gagal');e.code=r.status;throw e}return j};
+const LG=__LANGS__;let LN=null;try{LN=localStorage.getItem('adm:lang')}catch(e){}
+if(!LG[LN])LN=/^id/i.test(navigator.language||'')?'ID':'EN';
+if(!LG[LN])LN=Object.keys(LG)[0];
+const LOC=LG[LN].meta.locale,DC=LG[LN].strings||{},KS=Object.keys(DC).filter(k=>DC[k]).sort((a,b)=>b.length-a.length);
+const T=s=>DC[s]||s,tx=s=>{let o=s;for(const k of KS)if(o.includes(k))o=o.split(k).join(DC[k]);return o};
+document.documentElement.lang=LOC.slice(0,2);
+const AT=['placeholder','aria-label','title','alt'];
+const wk=n=>{if(n.nodeType===3){const v=tx(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}else if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){AT.forEach(a=>{if(n.hasAttribute(a)){const o=n.getAttribute(a),v=tx(o);if(v!==o)n.setAttribute(a,v)}});n.childNodes.forEach(wk)}};
+document.querySelectorAll('.lsel').forEach(s=>{s.innerHTML=Object.keys(LG).map(k=>'<option value="'+k+'">'+LG[k].meta.name+'</option>').join('');s.value=LN;s.onchange=()=>{try{localStorage.setItem('adm:lang',s.value)}catch(e){}location.reload()}});
+document.title=T('Ads Manager');wk(document.body);
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(wk))).observe(document.body,{childList:true,subtree:true});
 let cid='',M={},S={r:7,s:'all'},D=null,tt=0;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)};
 const NT='Dimuat: iklan tampil di halaman. Tayangan: iklan terlihat minimal 50% di layar. CTR = klik / tayangan. Viewability = tayangan / dimuat. Hari dihitung WIB; bot tidak dihitung.';
@@ -89,19 +103,19 @@ function dev(){const t=D.dev.reduce((n,x)=>n+(x.v||0),0);if(!t){$('#dv').innerHT
 D.dev.forEach((x,i)=>{const q=x.v/t*100;s+='<circle class="c'+i%3+'" cx="21" cy="21" r="15.9155" fill="none" stroke-width="5" stroke-dasharray="'+q+' '+(100-q)+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 21 21)"/>';o+=q;l+='<li><b class="c'+i%3+'"></b>'+(DEV[x.k]||x.k)+' <small>'+pf(q)+'</small></li>'});$('#dv').innerHTML='<div class="dn2">'+s+'</svg><ul>'+l+'</ul></div>'}
 function tbl(){const r=D.slots;if(!r.length){$('#st').innerHTML='<div class="emp">Belum ada data.</div>';return}$('#st').innerHTML='<table><tr><th>Slot</th><th>Dimuat</th><th>Tayangan</th><th>Klik</th><th>CTR</th><th>Viewability</th></tr>'+r.map(x=>'<tr><td>'+esc((M[x.k]||{label:x.k}).label)+'</td><td>'+nf(x.s)+'</td><td>'+nf(x.v)+'</td><td>'+nf(x.c)+'</td><td>'+pf(pc(x.c,x.v))+'</td><td>'+pf(pc(x.v,x.s))+'</td></tr>').join('')+'</table>'}
 function hb(id,r,f){if(!r.length){$(id).innerHTML='<div class="emp">Belum ada data.</div>';return}const mx=Math.max(1,...r.map(x=>x.v||0));$(id).innerHTML=r.map(x=>'<div class="hb"><span>'+f(x.k)+'</span><small>'+nf(x.v)+' · CTR '+pf(pc(x.c,x.v))+'</small><svg width="100%" height="6"><rect class="bg" width="100%" height="6" rx="3"/><rect class="fg" width="'+(x.v/mx*100)+'%" height="6" rx="3"/></svg></div>').join('')}
-function flag(k){if(!/^[A-Z]{2}$/.test(k)||k==='XX')return'Tidak diketahui';let n=k;try{n=new Intl.DisplayNames(['id'],{type:'region'}).of(k)}catch(e){}return String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)))+' '+esc(n)}
+function flag(k){if(!/^[A-Z]{2}$/.test(k)||k==='XX')return'Tidak diketahui';let n=k;try{n=new Intl.DisplayNames([LOC],{type:'region'}).of(k)}catch(e){}return String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)))+' '+esc(n)}
 function slots(){$('#sls').textContent='';Object.keys(M).forEach(k=>{const c=R.find(x=>x.slot===k)||{},d=document.createElement('div');d.className='card';
 d.innerHTML='<div class="sh"><h3>'+esc(M[k].label)+' <small>'+M[k].w+'×'+M[k].h+'</small></h3><span class="bd'+(c.img?' on':'')+'">'+(c.img?'Aktif':'Kosong')+'</span></div><div class="pv">'+(c.img?'<img alt="">':'Belum ada materi iklan')+'</div><label>Gambar (PNG/JPG/GIF/WEBP, maks 200 KB)</label><input type="file" accept="image/png,image/jpeg,image/gif,image/webp"><label>Link tujuan</label><input class="lk" placeholder="https://" maxlength="500"><label>Keterangan (alt)</label><input class="al" maxlength="100"><div class="ac"><button class="btn p sv">Simpan</button><button class="btn d rm">Hapus</button></div>';
 if(c.img)d.querySelector('img').src=c.img;d.querySelector('.lk').value=c.link||'';d.querySelector('.al').value=c.alt||'';const fi=d.querySelector('input[type=file]');
 fi.onchange=()=>{const f=fi.files[0];if(!f)return;if(f.size>204800){fi.value='';return toast('Gambar maksimal 200 KB')}const r=new FileReader();r.onload=()=>{d.querySelector('.pv').innerHTML='<img alt="">';d.querySelector('img').src=r.result;d.dataset.img=r.result};r.readAsDataURL(f)};
 d.querySelector('.sv').onclick=async e=>{e.target.disabled=true;try{await api('save',{slot:k,img:d.dataset.img||c.img,link:d.querySelector('.lk').value.trim(),alt:d.querySelector('.al').value});R=(await api('list')).rows;toast('Tersimpan. Tampil di situs maks. 5 menit.');slots()}catch(x){toast(x.message);e.target.disabled=false}};
-d.querySelector('.rm').onclick=async()=>{if(!c.img||!confirm('Hapus iklan di slot ini?'))return;try{await api('delete',{slot:k});R=(await api('list')).rows;toast('Dihapus');slots()}catch(x){toast(x.message)}};$('#sls').append(d)})}
+d.querySelector('.rm').onclick=async()=>{if(!c.img||!confirm(T('Hapus iklan di slot ini?')))return;try{await api('delete',{slot:k});R=(await api('list')).rows;toast('Dihapus');slots()}catch(x){toast(x.message)}};$('#sls').append(d)})}
 $('#f1').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';try{cid=(await api('login',{u:$('#u').value,p:$('#p').value})).id;$('#p').value='';$('#f1').hidden=true;$('#f2').hidden=false;$('#cd').focus()}catch(x){$('#err').textContent=x.message}};
 $('#f2').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';try{await api('verify',{id:cid,code:$('#cd').value});await enter()}catch(x){$('#err').textContent=x.message}};
 $('#out').onclick=async()=>{try{await api('logout')}catch(e){}location.reload()};
 document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));$('#an').hidden=t!=='an';$('#ad').hidden=t!=='ad'};
 $('#rg').onclick=e=>{const r=+e.target.dataset.r;if(!r)return;S.r=r;document.querySelectorAll('#rg button').forEach(b=>b.classList.toggle('on',b===e.target));stats()};
 $('#sl').onchange=e=>{S.s=e.target.value;stats()};
-$('#csv').onclick=()=>{if(!D)return;const m={};D.days.forEach(d=>m[d.day]=d);const o=['tanggal,dimuat,tayangan,klik,ctr_persen'];for(let t=Date.parse(D.from);t<=Date.parse(D.to);t+=864e5){const k=new Date(t).toISOString().slice(0,10),x=m[k]||{};o.push([k,x.s||0,x.v||0,x.c||0,pc(x.c||0,x.v||0).toFixed(2)].join(','))}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\n')],{type:'text/csv'}));a.download='ads-'+S.s+'-'+D.from+'_'+D.to+'.csv';a.click()};
+$('#csv').onclick=()=>{if(!D)return;const m={};D.days.forEach(d=>m[d.day]=d);const o=[T('tanggal,dimuat,tayangan,klik,ctr_persen')];for(let t=Date.parse(D.from);t<=Date.parse(D.to);t+=864e5){const k=new Date(t).toISOString().slice(0,10),x=m[k]||{};o.push([k,x.s||0,x.v||0,x.c||0,pc(x.c||0,x.v||0).toFixed(2)].join(','))}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\n')],{type:'text/csv'}));a.download='ads-'+S.s+'-'+D.from+'_'+D.to+'.csv';a.click()};
 enter().catch(()=>{});
 </script></body></html>
