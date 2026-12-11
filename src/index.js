@@ -1249,11 +1249,29 @@ async function handleTg(request, env, ctx) {
   return ok;
 }
 
+async function handleWh(request, env, url) {
+  const H = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'method' }, 405, H);
+  if (hitLimited(apiHits, 'wh:' + (request.headers.get('CF-Connecting-IP') || 'x'), 60000, 6)) return json({ ok: false, error: 'Terlalu sering, tunggu semenit' }, 429, H);
+  if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return json({ ok: false, error: 'TELEGRAM_BOT_TOKEN atau ADMINGRAM belum di-set' }, 500, H);
+  const want = url.origin + '/api/tg';
+  const api = (m, b) => fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/' + m, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}), signal: AbortSignal.timeout(8000) })
+    .then((r) => r.json()).catch((e) => ({ ok: false, description: String(e && e.message || e).slice(0, 100) }));
+  const set = await api('setWebhook', { url: want, secret_token: await tgHex(env), allowed_updates: ['message'] });
+  const info = (await api('getWebhookInfo')).result || {};
+  if (set.ok) {
+    try { await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run(); } catch (e) {}
+    await adminSet(env, 'tgwh', want);
+    try { await adminSend(env, '✅ Webhook aktif di ' + url.host + '. Kirim /stats untuk mengecek.'); } catch (e) {}
+  }
+  return json({ ok: !!set.ok, webhook: want, telegram: set.description || (set.ok ? 'Webhook was set' : 'gagal'), pending: info.pending_update_count || 0, last_error: info.last_error_message || null }, set.ok ? 200 : 502, H);
+}
+
 async function ensureWebhook(env) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return;
   const want = 'https://' + (hostOf(env.CUSTDOMAIN) || hostOf(env.DEFDOMAIN) || siteName(env)) + '/api/tg';
   try { await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run(); } catch (e) { return; }
-  if ((await adminGet(env, 'tgwh')) === want) return;
+  if (await adminGet(env, 'tgwh')) return;
   const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/setWebhook', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -1291,6 +1309,7 @@ export default {
     if (url.pathname.indexOf('/asset/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleAsset(request, env, ctx, url);
     if (url.pathname === '/api/share' && request.method === 'POST') return handleShareUpload(request, env, url);
     if (url.pathname.indexOf('/s/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleShareView(request, env, ctx, url);
+    if (url.pathname.replace(/\/+$/, '') === '/wh') return handleWh(request, env, url);
     if (url.pathname === '/api/tg') return handleTg(request, env, ctx);
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
 
