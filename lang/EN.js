@@ -378,5 +378,7 @@ export default {
     'Gambar siap dibagikan.': 'Your image is ready to share.',
     'Fee Bitcoin': 'Bitcoin Fee',
     'Mining Bitcoin': 'Bitcoin Mining',
+    'Lanjut': 'Next',
+    'Salin teks, tekan Lanjut, lalu tempel di kolom kiriman.': 'Copy the text, press Next, then paste it into your post.',
   },
 };

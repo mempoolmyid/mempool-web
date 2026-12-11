@@ -1214,8 +1214,8 @@ function admPage() {
   return new Response(ADM_HTML.split('nonce="N"').join('nonce="' + n + '"'), { headers: { ...SEC, ...NOSTORE, 'Content-Type': 'text/html; charset=utf-8', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + n + "'; style-src 'nonce-" + n + "'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" } });
 }
 
-const SHARE_MAX = 250000;
-const SHARE_DAY = 100;
+const SHARE_MAX = 500000;
+const SHARE_DAY = 80;
 const SHARE_TTL = 7 * 86400;
 const shareHits = new Map();
 
@@ -1287,7 +1287,7 @@ async function handleShareView(request, env, ctx, url) {
     '<title>' + title + '</title><meta name="description" content="' + desc + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="Mempool.my.id"><meta property="og:url" content="' + me + '">' +
     '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">' +
-    '<meta property="og:image" content="' + img + '"><meta property="og:image:secure_url" content="' + img + '"><meta name="twitter:image:alt" content="' + title + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">' +
+    '<meta property="og:image" content="' + img + '"><meta property="og:image:secure_url" content="' + img + '"><meta name="twitter:image:alt" content="' + title + '"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta property="og:image:type" content="image/jpeg">' +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bitcoin (BTC)"><meta name="twitter:description" content="' + desc + '"><meta name="twitter:image" content="' + img + '">' +
     '</head><body><a href="' + escAttr(row.path) + '">' + title + '</a>' +
     '<script nonce="' + nonce + '">location.replace(' + JSON.stringify(row.path) + ')</script></body></html>';
