@@ -1114,7 +1114,7 @@ function sitemapXml(base) {
 
 // === ADSMANAGER === (kode ada di src/adsmanager/, setting di src/adsmanager/README.md)
 const ADS = createAdsManager({ db, json, SEC, adminSend, hitLimited });
-const CHAT = createChat({ db, json, adminSend, hitLimited });
+const CHAT = createChat({ db, json, adminSend, hitLimited, verify: (token, ip, env, host) => verifyTurnstile(token, ip, env.TURNSTILE_SECRET, host) });
 
 const SHARE_MAX = 500000;
 const SHARE_DAY = 80;
@@ -1296,6 +1296,7 @@ export default {
     if (url.pathname.indexOf('/s/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleShareView(request, env, ctx, url);
     if (url.pathname === '/api/tg') return handleTg(request, env, ctx);
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
+    if (url.pathname === '/api/chat/start') return CHAT.start(request, env, url);
     if (url.pathname === '/api/chat/send') return CHAT.send(request, env, url);
     if (url.pathname === '/api/chat/poll') return CHAT.poll(request, env, url);
 
