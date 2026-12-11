@@ -1287,7 +1287,7 @@ async function handleShareView(request, env, ctx, url) {
     '<title>' + title + '</title><meta name="description" content="' + desc + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="Mempool.my.id"><meta property="og:url" content="' + me + '">' +
     '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">' +
-    '<meta property="og:image" content="' + img + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">' +
+    '<meta property="og:image" content="' + img + '"><meta property="og:image:secure_url" content="' + img + '"><meta name="twitter:image:alt" content="' + title + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">' +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '"><meta name="twitter:description" content="' + desc + '"><meta name="twitter:image" content="' + img + '">' +
     '</head><body><a href="' + escAttr(row.path) + '">' + title + '</a>' +
     '<script nonce="' + nonce + '">location.replace(' + JSON.stringify(row.path) + ')</script></body></html>';
@@ -1317,7 +1317,7 @@ export default {
     if (url.pathname === '/api/promo' && request.method === 'GET') return handlePromo(env, ctx, url);
 
     if (url.pathname === '/robots.txt') {
-      return new Response('User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ' + seoBase(env, url) + '/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });
+      return new Response('User-agent: Twitterbot\nDisallow:\n\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ' + seoBase(env, url) + '/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });
     }
 
     if (url.pathname === '/sitemap.xml' && (request.method === 'GET' || request.method === 'HEAD')) {

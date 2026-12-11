@@ -863,6 +863,17 @@ html[data-ws="1"] #tk::after{content:"\26A1  real-time";display:inline-block;mar
 .shb{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--ln);border-radius:6px;background:var(--th);color:var(--mu);cursor:pointer;transition:color .2s,border-color .2s}
 .shb svg{width:17px;height:17px}
 .shc,.shc *{animation:none!important;transition:none!important}.shc{opacity:1!important;transform:none!important}
+.shm{position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:16px;background:rgba(10,20,32,.62);backdrop-filter:blur(4px)}
+.shd{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg2);border:1px solid var(--ln);border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.shh{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--hdg);color:#fff}.shh h3{flex:1;margin:0;font-size:15.5px;font-weight:600;color:#fff}
+.shi{display:grid;width:18px;height:18px}.shi svg{width:18px;height:18px}
+.shx{width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.shp{display:grid;place-items:center;aspect-ratio:1200/630;margin:16px 16px 0;overflow:hidden;border:1px solid var(--ln);border-radius:10px;background:var(--th)}.shp img{display:block;width:100%;height:100%}
+.shsp{width:38px;height:38px;border:3px solid var(--ln);border-top-color:var(--ac);border-radius:50%;animation:shr .8s linear infinite}@keyframes shr{to{transform:rotate(360deg)}}
+.shs{margin:12px 16px 0;font-size:13px;font-weight:600;color:var(--hd);text-align:center}
+.sht{margin:10px 16px 0;padding:10px 12px;border-radius:8px;background:var(--th);color:var(--mu);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.sha{display:flex;gap:10px;padding:16px}.shc2,.shgo{flex:1;padding:11px 14px;border-radius:8px;font:600 13.5px/1.3 inherit;text-align:center;cursor:pointer}
+.shc2{border:1px solid var(--ln);background:transparent;color:var(--hd)}.sho{display:contents}.shgo{border:1px solid var(--ac);background:var(--ac);color:#fff;text-decoration:none}
 .shb:hover,.shb:focus-visible{color:var(--ac);border-color:var(--ac)}
 #sht{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:500;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:6px;background:var(--hd);color:var(--bg2);font-size:13px;line-height:1.5;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:.25s}
 #sht.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -1674,14 +1685,27 @@ g.textAlign='right';g.font='500 22px '+F;g.fillText(new Date().toLocaleString(LO
 function shBlob(c,type,q){return new Promise(ok=>c.toBlob(ok,type,q))}
 function shToast(m){let e=$('sht');if(!e){e=document.createElement('div');e.id='sht';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>{e.className=''},5000)}
 function shSave(b,i){if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mempool-'+(i.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'share')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-async function shUpload(s,i){const c=await shShot(s);let b=await shBlob(c,'image/jpeg',.86);if(b.size>250000)b=await shBlob(c,'image/jpeg',.65);
+async function shUpload(s,i,onShot){const c=await shShot(s);onShot(c);let b=await shBlob(c,'image/jpeg',.86);if(b.size>250000)b=await shBlob(c,'image/jpeg',.65);
 const res=await fetch('/api/share?'+new URLSearchParams({p:RPATH[cur]||'/',t:i.title,d:shDesc(i)}),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:b});
 if(!res.ok)throw new Error('share');return location.origin+'/s/'+(await res.json()).id}
+let SHM=null;
+function shClose(){if(!SHM)return;SHM.remove();SHM=null;removeEventListener('keydown',shKey)}
+function shKey(e){if(e.key==='Escape')shClose()}
+function shModal(k,name,tx){shClose();const m=document.createElement('div');m.className='shm';
+m.innerHTML='<div class="shd" role="dialog" aria-modal="true" aria-labelledby="shh"><div class="shh"><span class="shi">'+SHI[k]+'</span><h3 id="shh">Bagikan ke '+name+'</h3><button type="button" class="shx" aria-label="Tutup">&times;</button></div><div class="shp"><span class="shsp"></span></div><p class="shs" role="status">Menyiapkan gambar...</p><p class="sht"></p><div class="sha"><button type="button" class="shc2">Salin teks</button><span class="sho"></span></div></div>';
+m.querySelector('.sht').textContent=tx;m.querySelector('.shc2').setAttribute('data-copy',tx);
+m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.shx,.shgo'))setTimeout(shClose,0)});
+document.body.appendChild(m);addEventListener('keydown',shKey);SHM=m;m.querySelector('.shx').focus();return m}
 function shDo(k,s){const i=shInfo(s),tx=shText(i);
 if(k==='img'){shShot(s).then(c=>shBlob(c,'image/png')).then(b=>shSave(b,i)).catch(()=>shToast('Gambar gagal dibuat.'));return}
-if(k==='fb'&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(()=>shToast('Teks disalin. Tempel di kolom kiriman Facebook.')).catch(()=>{});
-const w=window.open('about:blank','_blank');if(w){w.opener=null;w.document.body.textContent=T('Menyiapkan gambar...')}
-shUpload(s,i).catch(()=>location.origin+(RPATH[cur]||'/')).then(u=>{const eu=encodeURIComponent,link={x:'https://twitter.com/intent/tweet?text='+eu(tx)+'&url='+eu(u),tg:'https://t.me/share/url?url='+eu(u)+'&text='+eu(tx),fb:'https://www.facebook.com/sharer/sharer.php?u='+eu(u)}[k];if(w&&!w.closed)w.location.replace(link);else location.assign(link)})}
+const name={x:'X',fb:'Facebook',tg:'Telegram'}[k],page=location.origin+(RPATH[cur]||'/');
+if(k==='fb'&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).catch(()=>{});
+const m=shModal(k,name,tx),st=m.querySelector('.shs');
+const finish=(u,ok)=>{if(!m.isConnected)return;const eu=encodeURIComponent,link={x:'https://twitter.com/intent/tweet?text='+eu(tx)+'&url='+eu(u),tg:'https://t.me/share/url?url='+eu(u)+'&text='+eu(tx),fb:'https://www.facebook.com/sharer/sharer.php?u='+eu(u)}[k];
+if(ok&&k!=='fb'){const w=window.open('','_blank');if(w){w.opener=null;w.location.replace(link);shClose();return}}
+m.classList.add('done');const a=document.createElement('a');a.className='shgo';a.href=link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Buka '+name;m.querySelector('.sho').appendChild(a);
+st.textContent=!ok?'Gambar gagal diunggah. Link halaman tetap bisa dibagikan.':k==='fb'?'Salin teks, buka Facebook, lalu tempel di kolom kiriman.':'Gambar siap dibagikan.'};
+shUpload(s,i,c=>{const v=new Image();v.alt='';v.src=c.toDataURL('image/jpeg',.8);m.querySelector('.shp').replaceChildren(v)}).then(u=>finish(u,true)).catch(()=>finish(page,false))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sh]');if(!b)return;e.preventDefault();const s=b.closest('.s');if(s)shDo(b.dataset.sh,s)});
 $('mb').onclick=()=>{const o=$('nv').classList.toggle('o');$('mb').setAttribute('aria-expanded',String(o))};
 (()=>{const dd=document.querySelector('.dd'),bt=dd.querySelector('button');

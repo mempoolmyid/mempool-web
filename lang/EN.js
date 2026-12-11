@@ -370,5 +370,11 @@ export default {
     'Menyiapkan gambar...': 'Preparing image...',
     'Gambar gagal dibuat.': 'Could not create the image.',
     'Teks disalin. Tempel di kolom kiriman Facebook.': 'Text copied. Paste it into your Facebook post.',
+    'Bagikan ke {0}': 'Share to {0}',
+    'Salin teks': 'Copy text',
+    'Buka {0}': 'Open {0}',
+    'Gambar gagal diunggah. Link halaman tetap bisa dibagikan.': 'Image upload failed. The page link can still be shared.',
+    'Salin teks, buka Facebook, lalu tempel di kolom kiriman.': 'Copy the text, open Facebook, then paste it into your post.',
+    'Gambar siap dibagikan.': 'Your image is ready to share.',
   },
 };
