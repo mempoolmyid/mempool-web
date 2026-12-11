@@ -68,7 +68,7 @@ function raceBases(path, check, rank) {
         if (done) return;
         timer = setTimeout(() => ctrl.abort(), 5000);
         const res = await fetch(b + path, { headers: { 'User-Agent': UA, Accept: 'application/json, text/plain' }, signal: ctrl.signal });
-        if (res.status === 404 || res.status === 400) { finish({ status: res.status }); return; }
+        if ((res.status === 404 || res.status === 400) && i === 0) { finish({ status: res.status }); return; }
         if (res.ok) {
           const body = await res.text();
           if (body.length <= 4000000 && (!check || check(body))) out = { status: 200, body, source: b.replace('https://', '') };

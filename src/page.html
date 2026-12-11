@@ -214,7 +214,7 @@ nav .sub a{height:40px;display:flex;align-items:center}
 #tk span:nth-child(3),#tk span:nth-child(4){display:none}
 #app{padding:0 14px 24px;gap:16px}
 .sh{padding:13px 16px}.sb{padding:16px}
-footer{padding-left:14px;padding-right:14px}
+footer{padding-left:14px;padding-right:14px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #up{right:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -1192,7 +1192,7 @@ function extLinks(kind,id){const u='?utm_source=mempool.my.id',a=(h,l,c)=>'<a cl
 return '<nav class="xl" aria-label="Cek di situs lain">'+(kind&&id?EXT.map(e=>a(e[1][kind]+encodeURIComponent(id)+u,'Check on '+e[0])).join(''):'')+a('https://www.coingecko.com/en/coins/bitcoin'+u,'Check Kurs','kurs')+'</nav>'}
 function extSec(kind,id){return '<section class="s"><div class="sb">'+extLinks(kind,id)+'</div></section>'}
 function txKv(x,tp,noId){const st=x.status||{},vb=Math.ceil((x.weight||0)/4)||1,cf=st.confirmed&&tp?tp-st.block_height+1:0;
-return '<dl class="kv bxkv">'+(noId?'':kvr('TXID','<span class="mono wb">'+esc(x.txid)+'</span>'))+kvr('Status',st.confirmed?'<span class="up">Confirmed</span>'+(cf>0?' · '+f(cf)+' konfirmasi':''):'<span class="dw">Unconfirmed</span>')+(st.confirmed?kvr('Block','<a class="lk" href="#block/'+esc(st.block_hash)+'">'+f(st.block_height)+'</a>')+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,2)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+'</dl>'}
+return '<dl class="kv bxkv">'+(noId?'':kvr('TXID','<span class="mono wb">'+esc(x.txid)+'</span>'))+kvr('Status',st.confirmed?'<span class="up">Confirmed</span>'+(cf>0?' · <span>'+f(cf)+' konfirmasi</span>':''):'<span class="dw">Unconfirmed</span>')+(st.confirmed?kvr('Block','<a class="lk" href="#block/'+esc(st.block_hash)+'">'+f(st.block_height)+'</a>')+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,2)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+'</dl>'}
 function cpBtn(t){return '<button type="button" class="cpb cpi" data-copy="'+esc(t)+'" aria-label="Salin" title="Salin"><svg class="cp1" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'}
 const dsel=k=>k.indexOf(CUR)>=0&&CUR!=='usd'?CUR:(k.indexOf('idr')>=0?'idr':'usd');
 function pxCards(px){return '<div class="nums pxn">'+px.map(([l,v],i)=>'<div class="pxf'+i+'"><b>'+v+'</b><span>'+l+'</span></div>').join('')+'<div id="pxs"><b></b><span></span></div><div id="pxc"><b></b><span></span></div></div>'}
@@ -1246,7 +1246,7 @@ if(Array.isArray(txs)&&txs.length){const tot=b?b.tx_count:0;th=txs.map(x=>txCard
 return head('Block'+(b?' '+f(b.height):''))+S('Detail',hd,'',['bi:'+id],`<div class="bxbar">${backButtonHtml()}${bnv}</div>`)+S('Transaksi',th,'',['bt:'+id+':'+BP])+extSec('block',id)};
 const txPage=()=>{const id=ARG,x=L('tx:'+id),tp=((Array.isArray(L('bl'))&&L('bl')[0])||{}).height,st=(x&&x.status)||{};let h='';
 if(x){const vb=Math.ceil((x.weight||0)/4)||1,cf=st.confirmed&&tp?tp-st.block_height+1:0;
-h=`<dl class="kv bxkv">`+kvr('TXID',`<span class="mono wb">${esc(x.txid)}</span>`)+kvr('Status',st.confirmed?'<span class="up">Confirmed</span>'+(cf>0?' · '+f(cf)+' konfirmasi':''):'<span class="dw">Unconfirmed</span>')+
+h=`<dl class="kv bxkv">`+kvr('TXID',`<span class="mono wb">${esc(x.txid)}</span>`)+kvr('Status',st.confirmed?'<span class="up">Confirmed</span>'+(cf>0?' · <span>'+f(cf)+' konfirmasi</span>':''):'<span class="dw">Unconfirmed</span>')+
 (st.confirmed?kvr('Block',`<a class="lk" href="#block/${esc(st.block_hash)}">${f(st.block_height)}</a>`)+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+
 kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,1)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+`</dl>`}
 return head('Transaksi')+S('Detail',h,'',['tx:'+id],backButtonHtml())+S('Input dan output',x?txCard(Object.assign({},x,{__os:L('os:'+id)}),true):'','',['tx:'+id])+extSec('tx',id)};
