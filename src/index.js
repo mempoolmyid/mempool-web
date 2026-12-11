@@ -1246,7 +1246,8 @@ async function handleTg(request, env, ctx) {
     if (!m || String(m.chat && m.chat.id) !== String(env.ADMINGRAM)) return ok;
     const cmd = String(m.text || '').trim().split(/\s+/)[0].split('@')[0].toLowerCase();
     if (cmd === '/stats') ctx.waitUntil(quotaReport(env, Date.now()).then((t) => adminSend(env, t)).catch(() => {}));
-    else if (cmd === '/start' || cmd === '/help') ctx.waitUntil(adminSend(env, 'Perintah:\n/stats - statistik kuota Worker, database, dan iklan saat ini.\n\nChat pengunjung: balas (reply) pesan 💬 dari pengunjung, atau tulis: #kode pesan').catch(() => {}));
+    else if (cmd === '/start' || cmd === '/help') ctx.waitUntil(adminSend(env, 'Perintah:\n/stats - statistik kuota Worker, database, dan iklan saat ini.\n\nChat pengunjung: balas (reply) pesan 💬 dari pengunjung, atau tulis: #kode pesan\n/clear - hapus sesi chat (reply pesan chat, atau /clear #kode)').catch(() => {}));
+    else if (cmd === '/clear') ctx.waitUntil(CHAT.clear(m, env).catch(() => {}));
     else if (m.text && cmd.charAt(0) !== '/') ctx.waitUntil(CHAT.admin(m, env).catch(() => {}));
   } catch (e) {}
   return ok;
@@ -1298,6 +1299,7 @@ export default {
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
     if (url.pathname === '/api/chat/start') return CHAT.start(request, env, url);
     if (url.pathname === '/api/chat/send') return CHAT.send(request, env, url);
+    if (url.pathname === '/api/chat/end') return CHAT.end(request, env, url);
     if (url.pathname === '/api/chat/poll') return CHAT.poll(request, env, url);
 
     if (url.pathname.indexOf('/api/') === 0) {
