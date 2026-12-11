@@ -1214,6 +1214,92 @@ function admPage() {
   return new Response(ADM_HTML.split('nonce="N"').join('nonce="' + n + '"'), { headers: { ...SEC, ...NOSTORE, 'Content-Type': 'text/html; charset=utf-8', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + n + "'; style-src 'nonce-" + n + "'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" } });
 }
 
+const SHARE_MAX = 250000;
+const SHARE_DAY = 100;
+const SHARE_TTL = 7 * 86400;
+const shareHits = new Map();
+
+function shareLimited(ip) {
+  const now = Date.now();
+  if (shareHits.size > 2000) shareHits.clear();
+  const list = (shareHits.get(ip) || []).filter((t) => now - t < 60000);
+  list.push(now);
+  shareHits.set(ip, list);
+  return list.length > 6;
+}
+
+function shareClean(v, n) {
+  return String(v || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
+}
+
+async function handleShareUpload(request, env, url) {
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'forbidden' }, 403);
+  if (shareLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) return json({ error: 'rate_limited' }, 429, RL_HEADERS);
+  if (Number(request.headers.get('Content-Length') || 0) > SHARE_MAX) return json({ error: 'too_large' }, 413);
+  const buf = new Uint8Array(await request.arrayBuffer());
+  if (buf.length > SHARE_MAX) return json({ error: 'too_large' }, 413);
+  if (buf.length < 100 || buf[0] !== 0xff || buf[1] !== 0xd8 || buf[2] !== 0xff) return json({ error: 'bad_image' }, 400);
+  const path = url.searchParams.get('p');
+  if (!Object.prototype.hasOwnProperty.call(SEO_PAGES, path)) return json({ error: 'bad_page' }, 400);
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  const id = Array.from(hash.slice(0, 10), (b) => b.toString(16).padStart(2, '0')).join('');
+  const now = Math.floor(Date.now() / 1000);
+  try {
+    const d = db(env);
+    await d.prepare('CREATE TABLE IF NOT EXISTS share_card (id TEXT PRIMARY KEY, path TEXT, title TEXT, descr TEXT, img BLOB, exp INTEGER)').run();
+    const used = await d.prepare('SELECT COUNT(*) AS n FROM share_card WHERE exp > ?').bind(now + SHARE_TTL - 86400).first();
+    if (used && used.n >= SHARE_DAY) return json({ error: 'daily_limit' }, 429);
+    await d.prepare('INSERT OR IGNORE INTO share_card (id, path, title, descr, img, exp) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(id, path, shareClean(url.searchParams.get('t'), 80), shareClean(url.searchParams.get('d'), 200), buf, now + SHARE_TTL).run();
+  } catch (e) {
+    return json({ error: 'db' }, 500);
+  }
+  return json({ id }, 200, { 'Cache-Control': 'no-store' });
+}
+
+async function handleShareView(request, env, ctx, url) {
+  const m = /^\/s\/([0-9a-f]{20})(\.jpg)?$/.exec(url.pathname);
+  const home = () => Response.redirect(url.origin + '/', 302);
+  if (!m) return home();
+  const cache = caches.default;
+  const ckey = new Request(url.origin + url.pathname);
+  if (m[2]) {
+    const hit = await cache.match(ckey);
+    if (hit) return hit;
+  }
+  let row = null;
+  try {
+    row = await db(env).prepare(m[2] ? 'SELECT img FROM share_card WHERE id = ?' : 'SELECT path, title, descr FROM share_card WHERE id = ?').bind(m[1]).first();
+  } catch (e) {}
+  if (!row) return home();
+  if (m[2]) {
+    const res = new Response(new Uint8Array(row.img), { headers: { ...SEC, 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' } });
+    ctx.waitUntil(cache.put(ckey, res.clone()));
+    return res;
+  }
+  const base = seoBase(env, url);
+  const me = escAttr(base + '/s/' + m[1]);
+  const img = escAttr(base + '/s/' + m[1] + '.jpg');
+  const title = escAttr('Bitcoin (BTC) · ' + row.title);
+  const desc = escAttr(row.descr);
+  const nonce = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
+  const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">' +
+    '<title>' + title + '</title><meta name="description" content="' + desc + '">' +
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="Mempool.my.id"><meta property="og:url" content="' + me + '">' +
+    '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">' +
+    '<meta property="og:image" content="' + img + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">' +
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '"><meta name="twitter:description" content="' + desc + '"><meta name="twitter:image" content="' + img + '">' +
+    '</head><body><a href="' + escAttr(row.path) + '">' + title + '</a>' +
+    '<script nonce="' + nonce + '">location.replace(' + JSON.stringify(row.path) + ')</script></body></html>';
+  return new Response(html, { headers: { ...SEC, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "'" } });
+}
+
+async function pruneShare(env) {
+  try {
+    await db(env).prepare('DELETE FROM share_card WHERE exp < ?').bind(Math.floor(Date.now() / 1000)).run();
+  } catch (e) {}
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -1239,6 +1325,8 @@ export default {
     }
 
     if (url.pathname.indexOf('/asset/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleAsset(request, env, ctx, url);
+    if (url.pathname === '/api/share' && request.method === 'POST') return handleShareUpload(request, env, url);
+    if (url.pathname.indexOf('/s/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleShareView(request, env, ctx, url);
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
 
     if (url.pathname.indexOf('/api/') === 0) {
@@ -1273,6 +1361,7 @@ export default {
       await refreshFees(env);
       if (min % 5 === 0) await refreshRates(env);
       if (min === 0) await pruneHistory(env, Math.floor(Date.now() / 1000));
+      if (min === 0) await pruneShare(env);
     })());
     if (new Date(event.scheduledTime).getUTCMinutes() % 10 === 0) ctx.waitUntil(monitorQuota(env, event.scheduledTime).catch(() => {}));
   },

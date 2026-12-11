@@ -366,5 +366,9 @@ export default {
     'Pembuat': 'Creator',
     'Terima kasih kepada': 'Thanks to',
     'Seluruh anggota Bitcointalk.org': 'All Bitcointalk.org members',
+    'Data jaringan Bitcoin (BTC) terkini.': 'Latest Bitcoin (BTC) network data.',
+    'Menyiapkan gambar...': 'Preparing image...',
+    'Gambar gagal dibuat.': 'Could not create the image.',
+    'Teks disalin. Tempel di kolom kiriman Facebook.': 'Text copied. Paste it into your Facebook post.',
   },
 };
