@@ -3,6 +3,7 @@ import LANGS from '../lang/index.js';
 import KB_EN from '../lang/Knowledge_Base_EN.js';
 import KB_ID from '../lang/Knowledge_Base_ID.js';
 import { createAdsManager } from './adsmanager/api.js';
+import { createChat } from './chat.js';
 
 const db = (env) => env.stagingconnect || env.connecttodb;
 
@@ -1113,6 +1114,7 @@ function sitemapXml(base) {
 
 // === ADSMANAGER === (kode ada di src/adsmanager/, setting di src/adsmanager/README.md)
 const ADS = createAdsManager({ db, json, SEC, adminSend, hitLimited });
+const CHAT = createChat({ db, json, adminSend, hitLimited });
 
 const SHARE_MAX = 500000;
 const SHARE_DAY = 80;
@@ -1244,27 +1246,10 @@ async function handleTg(request, env, ctx) {
     if (!m || String(m.chat && m.chat.id) !== String(env.ADMINGRAM)) return ok;
     const cmd = String(m.text || '').trim().split(/\s+/)[0].split('@')[0].toLowerCase();
     if (cmd === '/stats') ctx.waitUntil(quotaReport(env, Date.now()).then((t) => adminSend(env, t)).catch(() => {}));
-    else if (cmd === '/start' || cmd === '/help') ctx.waitUntil(adminSend(env, 'Perintah:\n/stats - statistik kuota Worker, database, dan iklan saat ini.').catch(() => {}));
+    else if (cmd === '/start' || cmd === '/help') ctx.waitUntil(adminSend(env, 'Perintah:\n/stats - statistik kuota Worker, database, dan iklan saat ini.\n\nChat pengunjung: balas (reply) pesan 💬 dari pengunjung, atau tulis: #kode pesan').catch(() => {}));
+    else if (m.text && cmd.charAt(0) !== '/') ctx.waitUntil(CHAT.admin(m, env).catch(() => {}));
   } catch (e) {}
   return ok;
-}
-
-async function handleWh(request, env, url) {
-  const H = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
-  if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'method' }, 405, H);
-  if (hitLimited(apiHits, 'wh:' + (request.headers.get('CF-Connecting-IP') || 'x'), 60000, 6)) return json({ ok: false, error: 'Terlalu sering, tunggu semenit' }, 429, H);
-  if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return json({ ok: false, error: 'TELEGRAM_BOT_TOKEN atau ADMINGRAM belum di-set' }, 500, H);
-  const want = url.origin + '/api/tg';
-  const api = (m, b) => fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/' + m, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}), signal: AbortSignal.timeout(8000) })
-    .then((r) => r.json()).catch((e) => ({ ok: false, description: String(e && e.message || e).slice(0, 100) }));
-  const set = await api('setWebhook', { url: want, secret_token: await tgHex(env), allowed_updates: ['message'] });
-  const info = (await api('getWebhookInfo')).result || {};
-  if (set.ok) {
-    try { await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run(); } catch (e) {}
-    await adminSet(env, 'tgwh', want);
-    try { await adminSend(env, '✅ Webhook aktif di ' + url.host + '. Kirim /stats untuk mengecek.'); } catch (e) {}
-  }
-  return json({ ok: !!set.ok, webhook: want, telegram: set.description || (set.ok ? 'Webhook was set' : 'gagal'), pending: info.pending_update_count || 0, last_error: info.last_error_message || null }, set.ok ? 200 : 502, H);
 }
 
 async function ensureWebhook(env) {
@@ -1309,9 +1294,10 @@ export default {
     if (url.pathname.indexOf('/asset/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleAsset(request, env, ctx, url);
     if (url.pathname === '/api/share' && request.method === 'POST') return handleShareUpload(request, env, url);
     if (url.pathname.indexOf('/s/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleShareView(request, env, ctx, url);
-    if (url.pathname.replace(/\/+$/, '') === '/wh') return handleWh(request, env, url);
     if (url.pathname === '/api/tg') return handleTg(request, env, ctx);
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
+    if (url.pathname === '/api/chat/send') return CHAT.send(request, env, url);
+    if (url.pathname === '/api/chat/poll') return CHAT.poll(request, env, url);
 
     if (url.pathname.indexOf('/api/') === 0) {
       if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'method_not_allowed' }, 405);

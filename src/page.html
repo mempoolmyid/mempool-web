@@ -1814,4 +1814,60 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 <script nonce="__NONCE__">
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lall]');if(b)document.querySelectorAll('.lcat details').forEach(d=>{d.open=b.dataset.lall==='1';});});
 </script>
+<style>
+.cwb{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--ac);color:#fff;font:600 14px/1 inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.cwb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cwp{position:fixed;left:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:61;width:340px;max-width:calc(100vw - 32px);height:460px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.25);overflow:hidden}
+.cwp[hidden]{display:none}
+.cwh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--ac);color:#fff}
+.cwh b{display:block;font-size:15px}.cwh small{opacity:.85;font-size:12px}
+.cwh button{width:auto;border:0;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
+.cwm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.cwm div{max-width:82%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.cwm .cwa{align-self:flex-start;background:var(--bg2);border:1px solid var(--ln)}
+.cwm .cwu{align-self:flex-end;background:var(--ac);color:#fff}
+.cwm .cwn{align-self:center;max-width:100%;background:none;color:var(--mu);font-size:12px;text-align:center}
+.cwm time{display:block;font-size:10px;opacity:.65;margin-top:2px}
+.cwf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln);background:var(--bg2)}
+.cwf textarea{flex:1;width:auto;resize:none;height:40px;max-height:96px;font-size:14px}
+.cwf button{height:40px;padding:0 14px;border:0;border-radius:4px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}.cwf button:disabled{opacity:.6}
+@media(max-width:480px){.cwb span{display:none}.cwb{width:48px;height:48px;padding:0;justify-content:center}.cwp{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+</style>
+<button type="button" id="cwb" class="cwb" aria-expanded="false" aria-controls="cwp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span id="cwl"></span></button>
+<section id="cwp" class="cwp" role="dialog" aria-labelledby="cwt" hidden><div class="cwh"><div><b id="cwt"></b><small id="cws"></small></div><button type="button" id="cwx"></button></div><div id="cwm" class="cwm" aria-live="polite"></div><form id="cwf" class="cwf"><textarea id="cwi" maxlength="500" rows="1"></textarea><button id="cwg"></button></form></section>
+<script nonce="__NONCE__">
+(()=>{
+const ID=!(window.__L&&window.__L.code==='EN');
+const L=ID?{t:'Chat dengan kami',s:'Biasanya dibalas dalam beberapa menit.',p:'Tulis pesan\u2026',g:'Kirim',h:'Halo! Ada yang bisa kami bantu?',e:'Pesan gagal terkirim. Coba lagi.',w:'Terlalu banyak pesan. Tunggu sebentar.',c:'Tutup'}:{t:'Chat with us',s:'We usually reply within a few minutes.',p:'Type your message\u2026',g:'Send',h:'Hi! How can we help?',e:'Message could not be sent. Please try again.',w:'Too many messages. Please wait a moment.',c:'Close'};
+const $=i=>document.getElementById(i),KS='bl1:csid',sl=ms=>new Promise(r=>setTimeout(r,ms));
+const lsOk=()=>{try{const o=JSON.parse(localStorage.getItem('bl1:ck')||'null');return !(o&&o.a===0)}catch(e){return false}};
+let sid='',last=0,lt=0,open=false,busy=false,act=0,run=0,ctl=null;const seen=new Set();
+try{if(lsOk())sid=localStorage.getItem(KS)||''}catch(e){}
+if(!/^[0-9a-f]{16}$/.test(sid))sid='';
+$('cwl').textContent=L.t;$('cwb').setAttribute('aria-label',L.t);$('cwt').textContent=L.t;$('cws').textContent=L.s;$('cwi').placeholder=L.p;$('cwg').textContent=L.g;$('cwx').textContent='\u00d7';$('cwx').setAttribute('aria-label',L.c);
+const box=$('cwm');
+const put=(c,t,s)=>{const d=document.createElement('div');d.className=c;d.textContent=t;if(s){const m=document.createElement('time');m.textContent=new Date(s*1e3).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});d.appendChild(m)}box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
+const add=m=>{if(seen.has(m.i))return;seen.add(m.i);if(m.i>last)last=m.i;if(m.s*1e3>lt)lt=m.s*1e3;put(m.r==='a'?'cwa':'cwu',m.t,m.s)};
+const note=t=>{const d=put('cwn',t);setTimeout(()=>d.remove(),5000)};
+const poll=async w=>{ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),w?30000:10000);try{const r=await fetch('/api/chat/poll?sid='+sid+'&after='+last+(w?'&wait=1':''),{signal:ctl.signal,cache:'no-store'});if(r.status===429)return 1;if(!r.ok)throw 0;const j=await r.json();(j.m||[]).forEach(add);return 0}finally{clearTimeout(to)}};
+const loop=async()=>{if(run||!sid)return;run=1;let er=0;try{while(open&&!document.hidden&&Date.now()-Math.max(act,lt)<9e5){try{const s=await poll(1);er=0;if(s)await sl(15000)}catch(e){if(!open)break;er++;await sl(Math.min(3e4,2e3*Math.pow(2,er)))}}}finally{run=0}};
+const show=async v=>{open=v;$('cwp').hidden=!v;$('cwb').setAttribute('aria-expanded',String(v));
+if(!v){if(ctl)ctl.abort();return}
+if(!box.childNodes.length)put('cwa',L.h);
+act=Date.now();$('cwi').focus();
+if(sid){try{await poll(0)}catch(e){}loop()}};
+$('cwb').onclick=()=>show(!open);$('cwx').onclick=()=>show(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open)show(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&open)loop()});
+const f=$('cwf'),i=$('cwi'),g=$('cwg');
+i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit()}});
+f.onsubmit=async e=>{e.preventDefault();const t=i.value.trim();if(!t||busy)return;busy=true;g.disabled=true;
+try{const r=await fetch('/api/chat/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:sid,text:t})});
+if(r.status===429){note(L.w);return}
+const j=await r.json().catch(()=>({}));if(!r.ok||!j.sid)throw 0;
+if(!sid){sid=j.sid;try{if(lsOk())localStorage.setItem(KS,sid)}catch(x){}}
+i.value='';add({i:j.id,r:'u',t:t,s:Math.floor(Date.now()/1e3)});act=Date.now();loop()}
+catch(x){note(L.e)}finally{busy=false;g.disabled=false;i.focus()}};
+})();
+</script>
 </body></html>
