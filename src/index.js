@@ -294,7 +294,7 @@ async function handleProxy(request, ctx, url, env) {
   };
 
   if (!rule.ttl) return produce();
-  return swr(ctx, new Request(url.origin + '/api/m' + path), rule.ttl, produce, rule.maxStale);
+  return swr(ctx, new Request(url.origin + '/api/m' + path + (rule.ln ? '?lnv=2' : '')), rule.ttl, produce, rule.maxStale);
 }
 
 async function fetchFees() {
