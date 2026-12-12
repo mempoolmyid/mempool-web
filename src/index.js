@@ -60,7 +60,7 @@ function raceBases(path, check, rank, ms, dbg) {
       resolve(v);
     };
     BASES.forEach(async (b, i) => {
-      let out = null, timer, t0 = 0, st = null;
+      let out = null, timer, t0 = 0, st = null, bd = '';
       const ctrl = new AbortController();
       ctrls.push(ctrl);
       try {
@@ -68,14 +68,14 @@ function raceBases(path, check, rank, ms, dbg) {
         if (done) return;
         t0 = Date.now(); timer = setTimeout(() => ctrl.abort(), ms || 5000);
         const res = await fetch(b + path, { headers: { 'User-Agent': UA, Accept: 'application/json, text/plain' }, signal: ctrl.signal });
-        st = res.status; if ((res.status === 404 || res.status === 400) && i === 0) { finish({ status: res.status }); return; }
+        st = res.status; if (!res.ok && i === 0 && res.status !== 404 && res.status !== 400) { try { bd = (await res.clone().text()).slice(0, 100); } catch (e) {} } if ((res.status === 404 || res.status === 400) && i === 0) { finish({ status: res.status }); return; }
         if (res.ok) {
           const body = await res.text();
           if (body.length <= 4000000 && (!check || check(body))) out = { status: 200, body, source: b.replace('https://', '') };
         }
       } catch (e) {
       } finally {
-        clearTimeout(timer); if (dbg) dbg.push({ b: b.replace('https://', ''), s: st !== null ? st : (ctrl.signal.aborted ? 'timeout' : 'error'), ms: t0 ? Date.now() - t0 : 0 });
+        clearTimeout(timer); if (dbg) dbg.push({ b: b.replace('https://', ''), s: st !== null ? st : (ctrl.signal.aborted ? 'timeout' : 'error'), ms: t0 ? Date.now() - t0 : 0, body: bd });
       }
       if (done) return;
       if (out) offer(out, i);
@@ -189,7 +189,54 @@ async function swr(ctx, key, ttl, produce, maxKeep) {
   return res;
 }
 
-async function handleProxy(request, ctx, url) {
+const LN_PROBE = ['/v1/lightning/statistics/3m', '/v1/lightning/statistics/latest', '/v1/lightning/nodes/isp-ranking', '/v1/lightning/nodes/countries'];
+
+// Debug Lightning: dikirim SEKALI ke admin Telegram saat data Lightning gagal. Kirim /lndebug ke bot untuk mengaktifkan lagi.
+async function lnDebug(env, request, path, tried) {
+  try {
+    if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return;
+    await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run();
+    const claim = await db(env).prepare('INSERT OR IGNORE INTO admin_state (k, v) VALUES (?, ?)').bind('lndebug', String(Date.now())).run();
+    if (!claim || !claim.meta || !claim.meta.changes) return;
+    let sent = false;
+    try {
+      const probe = async (p) => {
+        const t = Date.now(), nm = p.replace('/v1/lightning/', '');
+        try {
+          const r = await fetch(BASES[0] + '/api' + p, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+          const b = await r.text();
+          return nm + ': ' + r.status + ', ' + (Date.now() - t) + ' ms, ' + Math.round(b.length / 1024) + ' KB' + (r.ok ? '' : ' | ' + b.slice(0, 80).replace(/\s+/g, ' '));
+        } catch (e) {
+          return nm + ': ' + (e && e.name === 'TimeoutError' ? 'timeout' : 'error') + ', ' + (Date.now() - t) + ' ms';
+        }
+      };
+      const probes = await Promise.all(LN_PROBE.map(probe));
+      const cf = request.cf || {};
+      const lines = [
+        '\u{1F527} Debug Lightning (dikirim sekali)',
+        'Waktu: ' + new Date(Date.now() + WIB).toISOString().slice(0, 16).replace('T', ' ') + ' WIB',
+        'Situs: ' + new URL(request.url).host + ' | Colo: ' + (cf.colo || '-') + ' | Negara: ' + (cf.country || '-'),
+        'Gagal: ' + path,
+        'Hasil server (tried):',
+      ].concat(
+        (tried || []).map((t) => '- ' + t.b + ': ' + t.s + ' (' + t.ms + ' ms)' + (t.body ? ' | ' + String(t.body).replace(/\s+/g, ' ') : '')),
+        ['', 'Tes langsung ke mempool.space:'],
+        probes.map((r) => '- ' + r),
+        ['', 'Pesan ini tidak dikirim lagi. Kirim /lndebug ke bot ini untuk mengaktifkannya kembali.']
+      );
+      sent = await adminSend(env, lines.join('\n'));
+    } catch (e) {}
+    if (!sent) await db(env).prepare('DELETE FROM admin_state WHERE k = ?').bind('lndebug').run();
+  } catch (e) {}
+}
+
+async function lnDebugArm(env) {
+  await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run();
+  await db(env).prepare('DELETE FROM admin_state WHERE k = ?').bind('lndebug').run();
+  await adminSend(env, '\u{1F527} Debug Lightning aktif lagi. Debug berikutnya akan dikirim sekali saat data Lightning gagal.');
+}
+
+async function handleProxy(request, ctx, url, env) {
   const path = url.pathname.slice('/api/m'.length);
   const rule = ROUTES.find((r) => r.re.test(path));
   if (!rule) return json({ error: 'not_found' }, 404);
@@ -202,7 +249,7 @@ async function handleProxy(request, ctx, url) {
   const produce = async () => {
     const dbg = []; const r = await raceBases('/api' + path, rule.text ? null : isJson, rule.rank, rule.ms, dbg);
     if (r && r.status === 404) return json({ error: 'not_found' }, 404, { 'Cache-Control': 'no-store' });
-    if (!r || r.status !== 200) return json({ error: 'upstream_unavailable', tried: dbg }, 502, { 'Cache-Control': 'no-store' });
+    if (!r || r.status !== 200) { if (env && path.indexOf('/v1/lightning/') === 0) ctx.waitUntil(lnDebug(env, request, path, dbg)); return json({ error: 'upstream_unavailable', tried: dbg }, 502, { 'Cache-Control': 'no-store' }); }
     return new Response(r.body, {
       status: 200,
       headers: {
@@ -1254,7 +1301,7 @@ async function handleTg(request, env, ctx) {
     if (cmd === '/stats') ctx.waitUntil(quotaReport(env, Date.now()).then((t) => adminSend(env, t)).catch(() => {}));
     else if (cmd === '/start' || cmd === '/help') ctx.waitUntil(adminSend(env, 'Perintah:\n/stats - statistik kuota Worker, database, dan iklan saat ini.\n\nChat pengunjung: balas (reply) pesan 💬 dari pengunjung, atau tulis: #kode pesan\n/clear - hapus sesi chat (reply pesan chat, atau /clear #kode)\n/chatsetting - atur chat Online/Offline').catch(() => {}));
     else if (cmd === '/clear') ctx.waitUntil(CHAT.clear(m, env).catch(() => {}));
-    else if (cmd === '/chatsetting' || cmd === '/setting') ctx.waitUntil(CHAT.menu(env).catch(() => {}));
+    else if (cmd === '/lndebug') ctx.waitUntil(lnDebugArm(env).catch(() => {})); else if (cmd === '/chatsetting' || cmd === '/setting') ctx.waitUntil(CHAT.menu(env).catch(() => {}));
     else if (m.text && cmd.charAt(0) !== '/') ctx.waitUntil(CHAT.admin(m, env).catch(() => {}));
   } catch (e) {}
   return ok;
@@ -1313,7 +1360,7 @@ export default {
     if (url.pathname.indexOf('/api/') === 0) {
       if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'method_not_allowed' }, 405);
       if (apiLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) return json({ error: 'rate_limited' }, 429, RL_HEADERS);
-      if (url.pathname.indexOf('/api/m/') === 0) return handleProxy(request, ctx, url);
+      if (url.pathname.indexOf('/api/m/') === 0) return handleProxy(request, ctx, url, env);
       if (url.pathname === '/api/time') return json({ t: Date.now() }, 200, { 'Cache-Control': 'no-store' });
       if (url.pathname === '/api/all') return handleAll(request, env, ctx, url);
       if (url.pathname === '/api/history') return handleHistory(request, env, ctx, url);
