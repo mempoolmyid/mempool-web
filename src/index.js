@@ -1448,7 +1448,7 @@ export default {
     if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(SEO_PAGES, seoPath(url.pathname))) {
       if (seoPath(url.pathname) !== url.pathname) return Response.redirect(url.origin + seoPath(url.pathname) + url.search, 301);
       const lg = pickLang(request, url);
-      const [bd, co] = await Promise.all([bootData(env), CHAT.online(env)]);
+      const [bd, co] = await Promise.all([bootData(env), Promise.race([CHAT.online(env), sleep(300).then(() => true)])]);
       const res = pageResponse(env, bd, lg, url.pathname, seoBase(env, url), request.cf && request.cf.country, co);
       if (url.searchParams.get('lang')) res.headers.append('Set-Cookie', 'lang=' + lg + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
       return res;

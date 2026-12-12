@@ -45,6 +45,8 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
     d.prepare('CREATE INDEX IF NOT EXISTS chat_sid ON chat_msg (sid, id)'),
     d.prepare('CREATE TABLE IF NOT EXISTS chat_sess (sid TEXT PRIMARY KEY, name TEXT NOT NULL, tg TEXT NOT NULL, ts INTEGER NOT NULL)'),
     d.prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)'),
+    d.prepare('CREATE TABLE IF NOT EXISTS chat_tg (sid TEXT NOT NULL, mid INTEGER NOT NULL)'),
+    d.prepare('CREATE INDEX IF NOT EXISTS chat_tg_sid ON chat_tg (sid)'),
   ]).catch((e) => { ready = null; throw e; }));
   const ipOf = (r) => r.headers.get('CF-Connecting-IP') || 'x';
   const readBody = async (request) => { const raw = await request.text(); if (raw.length > 3000) return null; return JSON.parse(raw) || {}; };
@@ -59,6 +61,22 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
     } catch (e) { return {}; }
   }
   const tgSend = async (env, text, extra) => !!(await tg(env, 'sendMessage', { chat_id: env.ADMINGRAM, text, parse_mode: 'HTML', disable_web_page_preview: true, ...(extra || {}) })).ok;
+
+  // Kirim ke admin dan kembalikan message_id (0 jika gagal). Id dicatat agar pesan bisa dihapus saat chat diakhiri.
+  const tgSendId = async (env, text, extra) => {
+    const r = await tg(env, 'sendMessage', { chat_id: env.ADMINGRAM, text, parse_mode: 'HTML', disable_web_page_preview: true, ...(extra || {}) });
+    return r && r.ok && r.result ? r.result.message_id || 0 : 0;
+  };
+  const track = async (d, sid, mid) => { if (mid) { try { await d.prepare('INSERT INTO chat_tg (sid, mid) VALUES (?, ?)').bind(sid, mid).run(); } catch (e) {} } };
+  // Hapus semua pesan Telegram milik sesi ini (Telegram: hanya pesan < 48 jam; yang lain dilewati).
+  async function purgeTg(env, d, sid, extraIds) {
+    try {
+      const rs = (await d.prepare('SELECT mid FROM chat_tg WHERE sid = ?').bind(sid).all()).results || [];
+      const ids = rs.map((r) => r.mid).concat(extraIds || []);
+      for (let i = 0; i < ids.length; i += 100) await tg(env, 'deleteMessages', { chat_id: env.ADMINGRAM, message_ids: ids.slice(i, i + 100) });
+      await d.prepare('DELETE FROM chat_tg WHERE sid = ?').bind(sid).run();
+    } catch (e) {}
+  }
 
   // ---- Status Online / Offline ----
   // manual 'chat_on' ('0' = offline). Malam 00:00-09:00 WIB otomatis offline, kecuali admin menekan Online (override sampai pagi).
@@ -196,12 +214,15 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
       if (Math.random() < 0.01) {
         await d.prepare('DELETE FROM chat_msg WHERE ts < ?').bind(t - 7 * 86400).run();
         await d.prepare('DELETE FROM chat_sess WHERE ts < ? AND sid NOT IN (SELECT DISTINCT sid FROM chat_msg)').bind(t - 7 * 86400).run();
+        await d.prepare('DELETE FROM chat_tg WHERE sid NOT IN (SELECT sid FROM chat_sess)').run();
       }
       let ok = false;
       try {
         const dn = defang(s.name), dt = defang(text);
         const warn = dn.n + dt.n ? '\n<blockquote>\u{1F6A8}\u{1F534} <b>AWAS, JANGAN ASAL BUKA LINK!</b>\nPesan ini berisi tautan yang belum tentu aman. Tautan sengaja dibuat mono (tap untuk salin), jangan langsung dibuka. Cek dulu di <a href="https://www.virustotal.com/gui/home/url">VirusTotal</a> sebelum dikunjungi.</blockquote>' : '';
-        ok = await tgSend(env, '\u{1F4AC} <b>Pesan Baru Diterima</b>\nNama: ' + dn.html + '\nTelegram: ' + esc(s.tg || '-') + '\nID Chat: <code>#' + sid.slice(0, 8) + '</code>\nIsi Pesan:\n<blockquote>' + dt.html + '</blockquote>' + warn);
+        const mid = await tgSendId(env, '\u{1F4AC} <b>Pesan Baru Diterima</b>\nNama: ' + dn.html + '\nTelegram: ' + esc(s.tg || '-') + '\nID Chat: <code>#' + sid.slice(0, 8) + '</code>\nIsi Pesan:\n<blockquote>' + dt.html + '</blockquote>' + warn);
+        ok = !!mid;
+        await track(d, sid, mid);
       } catch (e) {}
       if (!ok) return reply({ error: 'tg' }, 502);
       return reply({ sid, id: row.id });
@@ -246,9 +267,10 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
     try {
       await init(d);
       const s = await d.prepare('SELECT name FROM chat_sess WHERE sid = ?').bind(sid).first();
+      await purgeTg(env, d, sid);
       await wipe(d, sid);
       if (!s) return reply({ error: 'sess' }, 401);
-      try { await tgSend(env, '\u{1F9F9} <b>Chat Diakhiri</b>\nNama: ' + esc(s.name) + '\nID Chat: <code>#' + sid.slice(0, 8) + '</code>\nSemua data sesi dihapus.'); } catch (e) {}
+      try { await tgSend(env, '\u{1F9F9} <b>Chat Diakhiri</b>\nNama: ' + esc(s.name) + '\nID Chat: <code>#' + sid.slice(0, 8) + '</code>\nSemua data sesi dan pesan chat dihapus.'); } catch (e) {}
       return reply({ ok: 1 });
     } catch (e) { return reply({ error: 'db' }, 500); }
   }
@@ -266,7 +288,8 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
     const row = await d.prepare('SELECT sid, name FROM chat_sess WHERE sid >= ?1 AND sid < ?2 LIMIT 1').bind(tag, tag + 'g').first();
     if (!row) return tgSend(env, 'Sesi <code>#' + tag + '</code> tidak ditemukan atau sudah kedaluwarsa (disimpan 7 hari).');
     await d.prepare("INSERT INTO chat_msg (sid, role, body, ts) VALUES (?, 'a', ?, ?)").bind(row.sid, clean(body, 1000), now()).run();
-    return tgSend(env, '\u2705 <b>Balasan terkirim</b>\nNama: ' + esc(row.name) + '\nID Chat: <code>#' + tag + '</code>');
+    await track(d, row.sid, m.message_id);
+    await track(d, row.sid, await tgSendId(env, '\u2705 <b>Balasan terkirim</b>\nNama: ' + esc(row.name) + '\nID Chat: <code>#' + tag + '</code>'));
   }
 
   // /clear (reply pesan chat) atau /clear #kode -> hapus sesi itu.
@@ -279,6 +302,7 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
     await init(d);
     const row = await d.prepare('SELECT sid FROM chat_sess WHERE sid >= ?1 AND sid < ?2 LIMIT 1').bind(tag, tag + 'g').first();
     if (!row) return tgSend(env, 'Sesi <code>#' + tag + '</code> tidak ditemukan atau sudah dihapus.');
+    await purgeTg(env, d, row.sid, m.message_id ? [m.message_id] : []);
     await wipe(d, row.sid);
     return tgSend(env, '\u{1F9F9} Sesi <code>#' + tag + '</code> dihapus. Jika pengunjung chat lagi, harus mulai dari awal.');
   }

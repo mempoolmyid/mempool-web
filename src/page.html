@@ -580,6 +580,15 @@ select option:checked,select option:hover{background:#299cdb linear-gradient(#29
 :root[data-theme=light] #ff,:root[data-theme=light] #ft{color-scheme:light}
 :root[data-theme=dark] #ff,:root[data-theme=dark] #ft{color-scheme:dark}
 #ff option,#ft option,#ff option:checked,#ft option:checked,#ff option:hover,#ft option:hover{background:revert;color:revert}
+@supports(appearance:base-select){
+#cp,#cp::picker(select){appearance:base-select}
+#cp{cursor:pointer}
+#cp::picker(select){margin-top:4px;padding:4px;border:1px solid var(--ln);border-radius:6px;background:var(--bg2);box-shadow:0 12px 28px -10px rgba(15,18,22,.4)}
+#cp option{display:flex;align-items:center;padding:8px 12px;border-radius:4px;color:var(--hd);background:var(--bg2);cursor:pointer}
+#cp option::checkmark{display:none}
+#cp option:checked{background:var(--chip);color:var(--at)}
+#cp option:hover,#cp option:focus-visible{background:var(--ac);color:#fff}
+}
 
 .row .seg{display:inline-flex;border:1px solid var(--ln);border-radius:4px;overflow:hidden}
 .row .seg label{position:relative;margin:0;padding:9px 16px;border-right:1px solid var(--ln);color:var(--mu);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s,color .2s}
@@ -1006,8 +1015,9 @@ const TXV=140,CORD=['usd','idr','eur','jpy','gbp','sgd'];
 const GEOCUR={AD:'eur',AE:'aed',AF:'afn',AG:'xcd',AL:'all',AM:'amd',AO:'aoa',AR:'ars',AT:'eur',AU:'aud',AZ:'azn',BA:'bam',BB:'bbd',BD:'bdt',BE:'eur',BF:'xof',BG:'bgn',BH:'bhd',BI:'bif',BJ:'xof',BN:'bnd',BO:'bob',BR:'brl',BS:'bsd',BT:'btn',BW:'bwp',BY:'byn',BZ:'bzd',CA:'cad',CD:'cdf',CF:'xaf',CG:'xaf',CH:'chf',CI:'xof',CL:'clp',CM:'xaf',CN:'cny',CO:'cop',CR:'crc',CU:'cup',CV:'cve',CY:'eur',CZ:'czk',DE:'eur',DJ:'djf',DK:'dkk',DO:'dop',DZ:'dzd',EC:'usd',EE:'eur',EG:'egp',ES:'eur',ET:'etb',FI:'eur',FJ:'fjd',FR:'eur',GA:'xaf',GB:'gbp',GE:'gel',GH:'ghs',GR:'eur',GT:'gtq',GY:'gyd',HK:'hkd',HN:'hnl',HR:'eur',HT:'htg',HU:'huf',ID:'idr',IE:'eur',IL:'ils',IN:'inr',IQ:'iqd',IR:'irr',IS:'isk',IT:'eur',JM:'jmd',JO:'jod',JP:'jpy',KE:'kes',KG:'kgs',KH:'khr',KR:'krw',KW:'kwd',KZ:'kzt',LA:'lak',LB:'lbp',LK:'lkr',LR:'lrd',LT:'eur',LU:'eur',LV:'eur',LY:'lyd',MA:'mad',MD:'mdl',ME:'eur',MG:'mga',MK:'mkd',ML:'xof',MM:'mmk',MN:'mnt',MO:'mop',MT:'eur',MU:'mur',MV:'mvr',MW:'mwk',MX:'mxn',MY:'myr',MZ:'mzn',NA:'nad',NE:'xof',NG:'ngn',NI:'nio',NL:'eur',NO:'nok',NP:'npr',NZ:'nzd',OM:'omr',PA:'usd',PE:'pen',PG:'pgk',PH:'php',PK:'pkr',PL:'pln',PT:'eur',PY:'pyg',QA:'qar',RO:'ron',RS:'rsd',RU:'rub',RW:'rwf',SA:'sar',SE:'sek',SG:'sgd',SI:'eur',SK:'eur',SN:'xof',SO:'sos',SV:'usd',TH:'thb',TJ:'tjs',TM:'tmt',TN:'tnd',TR:'try',TT:'ttd',TW:'twd',TZ:'tzs',UA:'uah',UG:'ugx',US:'usd',UY:'uyu',UZ:'uzs',VE:'ves',VN:'vnd',YE:'yer',ZA:'zar',ZM:'zmw',ZW:'usd'};let CUR=GEOCUR[window.__GEO]||'usd';try{CUR=localStorage.getItem('cur')||CUR}catch(e){}
 const curSync=()=>{const sel=$('cu');if(!sel)return;const d=L('rates'),r=d&&d.rates;if(!r)return;
 const ks=CORD.filter(k=>r[k]).concat(Object.keys(r).filter(k=>CORD.indexOf(k)<0).sort()),sig=ks.join();
-if(sel.dataset.k!==sig){sel.dataset.k=sig;sel.innerHTML=ks.map(k=>`<option value="${esc(k)}">${esc(k.toUpperCase())}</option>`).join('')}
+if(sel.dataset.k!==sig&&!(document.activeElement===sel&&sel.options.length>1)){sel.dataset.k=sig;sel.innerHTML=ks.map(k=>`<option value="${esc(k)}">${esc(k.toUpperCase())}</option>`).join('')}
 if(!r[CUR])CUR=r.usd?'usd':ks[0];sel.value=CUR};
+(()=>{const s=$('cu');if(!s||s.options.length>1)return;const ks=CORD.concat([...new Set(Object.values(GEOCUR))].filter(k=>CORD.indexOf(k)<0).sort());s.innerHTML=ks.map(k=>'<option value="'+k+'">'+k.toUpperCase()+'</option>').join('');s.value=CUR})();
 const mny=(v,c)=>{const dg=v>=100?0:v>=1?2:v>=.01?3:4;
 if(c==='usd')return '$'+v.toLocaleString(LOC,{minimumFractionDigits:v>=1?2:dg,maximumFractionDigits:v>=1?2:dg});
 try{return new Intl.NumberFormat(LOC,{style:'currency',currency:c.toUpperCase(),minimumFractionDigits:dg,maximumFractionDigits:dg}).format(v)}catch(e){return f2(v,dg)+' '+c.toUpperCase()}};
