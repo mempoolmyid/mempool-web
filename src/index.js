@@ -3,7 +3,7 @@ import LANGS from '../lang/index.js';
 import KB_EN from '../lang/Knowledge_Base_EN.js';
 import KB_ID from '../lang/Knowledge_Base_ID.js';
 import { createAdsManager } from './adsmanager/api.js';
-import { createChat } from './chat.js';
+import { createChat, defang, esc } from './chat.js';
 
 const db = (env) => env.stagingconnect || env.connecttodb;
 
@@ -656,12 +656,17 @@ async function handleContact(request, env, url) {
   if (!(await verifyTurnstile(token, ip, env.TURNSTILE_SECRET, url.hostname.toLowerCase()))) return json({ error: 'captcha_failed' }, 400);
 
   const site = siteName(env);
-  const text = 'Pesan baru dari ' + site + '\n\nNama : ' + name + '\nEmail: ' + email + '\n\n' + message;
+  // URL dinetralkan seperti chat: dibungkus <code> (mono, tap untuk salin), tidak bisa diklik di Telegram.
+  let msg = message, dm = defang(msg);
+  const dn = defang(name);
+  while (dm.html.length > 3200 && msg.length > 50) { msg = msg.slice(0, Math.floor(msg.length * 0.8)); dm = defang(msg); }
+  const warn = dn.n + dm.n ? '\n\n<blockquote>\u{1F6A8}\u{1F534} <b>AWAS, JANGAN ASAL BUKA LINK!</b>\nPesan ini berisi tautan yang belum tentu aman. Tautan sengaja dibuat mono (tap untuk salin), jangan langsung dibuka. Cek dulu di <a href="https://www.virustotal.com/gui/home/url">VirusTotal</a> sebelum dikunjungi.</blockquote>' : '';
+  const text = 'Pesan baru dari ' + esc(site) + '\n\nNama : ' + dn.html + '\nEmail: <code>' + esc(email) + '</code>\n\n' + dm.html + (msg.length < message.length ? '\n… (dipotong)' : '') + warn;
   try {
     const res = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/sendMessage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true }),
       signal: AbortSignal.timeout(8000),
     });
     const data = await res.json().catch(() => ({}));

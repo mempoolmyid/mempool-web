@@ -288,3 +288,6 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
 
   return { start, send, poll, end, status: statusApi, online, admin, clear, menu, callback, remind };
 }
+
+// Dipakai juga oleh form Contact (index.js) untuk menetralkan URL.
+export { defang, esc };
