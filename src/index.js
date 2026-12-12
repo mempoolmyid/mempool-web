@@ -1091,6 +1091,16 @@ async function adminSet(env, k, v) {
   } catch (e) {}
 }
 
+// Peringatan dini: variabel Turnstile kosong (mis. hilang saat deploy). Kode ini hanya MEMBACA variabel; tidak pernah menghapus/mengubahnya.
+async function watchSitekey(env) {
+  const miss = ['TURNSTILE_SITEKEY', 'TURNSTILE_SECRET'].filter((k) => !String(env[k] || '').trim());
+  if (!miss.length || !env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return;
+  const last = Number(await adminGet(env, 'sitekey_t')) || 0;
+  if (Date.now() - last < 6 * 3600 * 1000) return;
+  const ok = await adminSend(env, '\u26A0\uFE0F Captcha Turnstile akan error: variabel ' + miss.join(', ') + ' kosong di Worker ' + (env.SITE_NAME || 'mempool.my.id') + '. Biasanya terhapus saat deploy. Isi lagi di Cloudflare > Workers > Settings > Variables, dan pastikan keep_vars = true di wrangler config.');
+  if (ok) await adminSet(env, 'sitekey_t', String(Date.now()));
+}
+
 async function monitorQuota(env, now) {
   if (!env.ADMINGRAM || !env.CF_API_TOKEN || !env.CF_ACCOUNT_ID || !env.TELEGRAM_BOT_TOKEN) return;
   const limit = Number(env.CF_REQ_LIMIT) || 100000;
@@ -1428,6 +1438,7 @@ export default {
       ctx.waitUntil(monitorQuota(env, event.scheduledTime).catch(() => {}));
       ctx.waitUntil(ensureWebhook(env).catch(() => {}));
       ctx.waitUntil(CHAT.remind(env).catch(() => {}));
+      ctx.waitUntil(watchSitekey(env).catch(() => {}));
     }
   },
 };

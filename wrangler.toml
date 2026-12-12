@@ -3,6 +3,7 @@ main = "src/index.js"
 compatibility_date = "2025-01-01"
 rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 d1_databases = [{ binding = "stagingconnect", database_name = "btcfee", database_id = "c04e57ed-2aaa-46c8-a923-e09ef7b6098e" }]
+keep_vars = true
 
 [triggers]
 crons = ["* * * * *"]
