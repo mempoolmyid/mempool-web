@@ -40,7 +40,7 @@ async function getJson(url) {
 
 const MIRROR_STAGGER_MS = 900;
 
-function raceBases(path, check, rank, ms) {
+function raceBases(path, check, rank, ms, dbg) {
   return new Promise((resolve) => {
     let left = BASES.length, done = false, best = null, grace = null;
     const ctrls = [];
@@ -60,22 +60,22 @@ function raceBases(path, check, rank, ms) {
       resolve(v);
     };
     BASES.forEach(async (b, i) => {
-      let out = null, timer;
+      let out = null, timer, t0 = 0, st = null;
       const ctrl = new AbortController();
       ctrls.push(ctrl);
       try {
         if (i > 0) await sleep(i * MIRROR_STAGGER_MS);
         if (done) return;
-        timer = setTimeout(() => ctrl.abort(), ms || 5000);
+        t0 = Date.now(); timer = setTimeout(() => ctrl.abort(), ms || 5000);
         const res = await fetch(b + path, { headers: { 'User-Agent': UA, Accept: 'application/json, text/plain' }, signal: ctrl.signal });
-        if ((res.status === 404 || res.status === 400) && i === 0) { finish({ status: res.status }); return; }
+        st = res.status; if ((res.status === 404 || res.status === 400) && i === 0) { finish({ status: res.status }); return; }
         if (res.ok) {
           const body = await res.text();
           if (body.length <= 4000000 && (!check || check(body))) out = { status: 200, body, source: b.replace('https://', '') };
         }
       } catch (e) {
       } finally {
-        clearTimeout(timer);
+        clearTimeout(timer); if (dbg) dbg.push({ b: b.replace('https://', ''), s: st !== null ? st : (ctrl.signal.aborted ? 'timeout' : 'error'), ms: t0 ? Date.now() - t0 : 0 });
       }
       if (done) return;
       if (out) offer(out, i);
@@ -118,8 +118,8 @@ const ROUTES = [
   { re: /^\/v1\/mining\/blocks\/fee-rates\/1m$/, ttl: 900 },
   { re: /^\/v1\/mining\/blocks\/sizes-weights\/1m$/, ttl: 900 },
   { re: /^\/v1\/mining\/blocks\/predictions\/1m$/, ttl: 900 },
-  { re: /^\/v1\/lightning\/statistics\/3m$/, ttl: 900 },
-  { re: /^\/v1\/lightning\/statistics\/latest$/, ttl: 600 },
+  { re: /^\/v1\/lightning\/statistics\/3m$/, ttl: 900, ms: 15000, maxStale: 86400 },
+  { re: /^\/v1\/lightning\/statistics\/latest$/, ttl: 600, ms: 15000, maxStale: 86400 },
   { re: /^\/v1\/lightning\/nodes\/isp-ranking$/, ttl: 1800, ms: 15000, maxStale: 86400 },
   { re: /^\/v1\/lightning\/nodes\/countries$/, ttl: 1800, ms: 15000, maxStale: 86400 },
   { re: new RegExp('^/address/' + ADDR + '$'), lookup: true },
@@ -200,9 +200,9 @@ async function handleProxy(request, ctx, url) {
   }
 
   const produce = async () => {
-    const r = await raceBases('/api' + path, rule.text ? null : isJson, rule.rank, rule.ms);
+    const dbg = []; const r = await raceBases('/api' + path, rule.text ? null : isJson, rule.rank, rule.ms, dbg);
     if (r && r.status === 404) return json({ error: 'not_found' }, 404, { 'Cache-Control': 'no-store' });
-    if (!r || r.status !== 200) return json({ error: 'upstream_unavailable' }, 502, { 'Cache-Control': 'no-store' });
+    if (!r || r.status !== 200) return json({ error: 'upstream_unavailable', tried: dbg }, 502, { 'Cache-Control': 'no-store' });
     return new Response(r.body, {
       status: 200,
       headers: {
