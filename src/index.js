@@ -40,7 +40,7 @@ async function getJson(url) {
 
 const MIRROR_STAGGER_MS = 900;
 
-function raceBases(path, check, rank, ms, dbg) {
+function raceBases(path, check, rank, ms, dbg, ln) {
   return new Promise((resolve) => {
     let left = BASES.length, done = false, best = null, grace = null;
     const ctrls = [];
@@ -68,10 +68,10 @@ function raceBases(path, check, rank, ms, dbg) {
         if (done) return;
         t0 = Date.now(); timer = setTimeout(() => ctrl.abort(), ms || 5000);
         const res = await fetch(b + path, { headers: { 'User-Agent': UA, Accept: 'application/json, text/plain' }, signal: ctrl.signal });
-        st = res.status; if (!res.ok && i === 0 && res.status !== 404 && res.status !== 400) { try { bd = (await res.clone().text()).slice(0, 100); } catch (e) {} } if ((res.status === 404 || res.status === 400) && i === 0) { finish({ status: res.status }); return; }
+        st = res.status; if (!res.ok && (ln || (i === 0 && res.status !== 404 && res.status !== 400))) { try { bd = (await res.clone().text()).slice(0, 100); } catch (e) {} } if ((res.status === 404 || res.status === 400) && i === 0 && !ln) { finish({ status: res.status }); return; }
         if (res.ok) {
           const body = await res.text();
-          if (body.length <= 4000000 && (!check || check(body))) out = { status: 200, body, source: b.replace('https://', '') };
+          if (body.length <= 4000000 && (!check || check(body))) out = { status: 200, body, source: b.replace('https://', '') }; else bd = 'data tidak valid: ' + body.slice(0, 80);
         }
       } catch (e) {
       } finally {
@@ -97,6 +97,16 @@ async function upJson(path, check) {
 const ADDR = '(?:bc1[ac-hj-np-z02-9]{8,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,39})';
 const HEX64 = '[a-fA-F0-9]{64}';
 const blocksTip = (b) => { const a = JSON.parse(b); return Array.isArray(a) && a[0] ? a[0].height : 0; };
+// Validasi bentuk data Lightning: balasan JSON error/kosong dari satu sumber tidak boleh menang atau tersimpan di cache.
+const lnOk = (f) => (b) => { try { return !!f(JSON.parse(b)); } catch (e) { return false; } };
+const LN_SHAPE = {
+  '/v1/lightning/statistics/3m': lnOk((o) => Array.isArray(o) && o.length > 1 && o[0] && o[0].added),
+  '/v1/lightning/statistics/latest': lnOk((o) => o && typeof o === 'object' && o.latest && typeof o.latest === 'object'),
+  '/v1/lightning/nodes/isp-ranking': lnOk((o) => { const a = Array.isArray(o) ? o : o && o.ispRanking; return Array.isArray(a) && a.length > 0; }),
+  '/v1/lightning/nodes/countries': lnOk((o) => Array.isArray(o) && o.length > 0),
+};
+const lnFail = new Map();
+const LN_NEG_MS = 45000;
 const ROUTES = [
   { re: /^\/mempool$/, ttl: 15 },
   { re: /^\/mempool\/recent$/, ttl: 10 },
@@ -118,10 +128,10 @@ const ROUTES = [
   { re: /^\/v1\/mining\/blocks\/fee-rates\/1m$/, ttl: 900 },
   { re: /^\/v1\/mining\/blocks\/sizes-weights\/1m$/, ttl: 900 },
   { re: /^\/v1\/mining\/blocks\/predictions\/1m$/, ttl: 900 },
-  { re: /^\/v1\/lightning\/statistics\/3m$/, ttl: 900, ms: 15000, maxStale: 86400 },
-  { re: /^\/v1\/lightning\/statistics\/latest$/, ttl: 600, ms: 15000, maxStale: 86400 },
-  { re: /^\/v1\/lightning\/nodes\/isp-ranking$/, ttl: 1800, ms: 15000, maxStale: 86400 },
-  { re: /^\/v1\/lightning\/nodes\/countries$/, ttl: 1800, ms: 15000, maxStale: 86400 },
+  { re: /^\/v1\/lightning\/statistics\/3m$/, ttl: 900, ms: 15000, maxStale: 86400, ln: LN_SHAPE['/v1/lightning/statistics/3m'] },
+  { re: /^\/v1\/lightning\/statistics\/latest$/, ttl: 600, ms: 15000, maxStale: 86400, ln: LN_SHAPE['/v1/lightning/statistics/latest'] },
+  { re: /^\/v1\/lightning\/nodes\/isp-ranking$/, ttl: 1800, ms: 15000, maxStale: 86400, ln: LN_SHAPE['/v1/lightning/nodes/isp-ranking'] },
+  { re: /^\/v1\/lightning\/nodes\/countries$/, ttl: 1800, ms: 15000, maxStale: 86400, ln: LN_SHAPE['/v1/lightning/nodes/countries'] },
   { re: new RegExp('^/address/' + ADDR + '$'), lookup: true },
   { re: new RegExp('^/address/' + ADDR + '/txs$'), lookup: true },
   { re: new RegExp('^/tx/' + HEX64 + '$'), lookup: true },
@@ -190,50 +200,70 @@ async function swr(ctx, key, ttl, produce, maxKeep) {
 }
 
 const LN_PROBE = ['/v1/lightning/statistics/3m', '/v1/lightning/statistics/latest', '/v1/lightning/nodes/isp-ranking', '/v1/lightning/nodes/countries'];
+const LN_COOLDOWN = 30 * 60 * 1000;
 
-// Debug Lightning: dikirim SEKALI ke admin Telegram saat data Lightning gagal. Kirim /lndebug ke bot untuk mengaktifkan lagi.
-async function lnDebug(env, request, path, tried) {
+// Laporan Lightning ke admin Telegram: maksimal 1x per 30 menit (cooldown di D1). /lndebug = tes manual sekarang.
+async function lnReport(env, info, force) {
   try {
-    if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return;
+    if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return false;
     await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run();
-    const claim = await db(env).prepare('INSERT OR IGNORE INTO admin_state (k, v) VALUES (?, ?)').bind('lndebug', String(Date.now())).run();
-    if (!claim || !claim.meta || !claim.meta.changes) return;
+    const now = Date.now();
+    const claim = await db(env).prepare("INSERT INTO admin_state (k, v) VALUES ('lndebug_t', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v WHERE CAST(admin_state.v AS INTEGER) < ?")
+      .bind(String(now), force ? now + 1 : now - LN_COOLDOWN).run();
+    if (!claim || !claim.meta || !claim.meta.changes) return false;
     let sent = false;
     try {
-      const probe = async (p) => {
-        const t = Date.now(), nm = p.replace('/v1/lightning/', '');
+      const probe = async (b, p) => {
+        const t = Date.now(), tag = b.replace('https://', '').replace('mempool.', '') + ' ' + p.replace('/v1/lightning/', '');
         try {
-          const r = await fetch(BASES[0] + '/api' + p, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
-          const b = await r.text();
-          return nm + ': ' + r.status + ', ' + (Date.now() - t) + ' ms, ' + Math.round(b.length / 1024) + ' KB' + (r.ok ? '' : ' | ' + b.slice(0, 80).replace(/\s+/g, ' '));
+          const r = await fetch(b + '/api' + p, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(12000) });
+          const body = await r.text();
+          const cut = body.slice(0, 60).replace(/\s+/g, ' ');
+          const good = r.ok && (!LN_SHAPE[p] || LN_SHAPE[p](body));
+          return tag + ': ' + r.status + (good ? ' OK' : r.ok ? ' DATA TIDAK VALID | ' + cut : ' | ' + cut) + ', ' + (Date.now() - t) + ' ms, ' + Math.round(body.length / 1024) + ' KB';
         } catch (e) {
-          return nm + ': ' + (e && e.name === 'TimeoutError' ? 'timeout' : 'error') + ', ' + (Date.now() - t) + ' ms';
+          return tag + ': ' + (e && e.name === 'TimeoutError' ? 'timeout' : 'error') + ', ' + (Date.now() - t) + ' ms';
         }
       };
-      const probes = await Promise.all(LN_PROBE.map(probe));
-      const cf = request.cf || {};
+      const probes = await Promise.all([].concat(...BASES.map((b) => LN_PROBE.map((p) => probe(b, p)))));
       const lines = [
-        '\u{1F527} Debug Lightning (dikirim sekali)',
-        'Waktu: ' + new Date(Date.now() + WIB).toISOString().slice(0, 16).replace('T', ' ') + ' WIB',
-        'Situs: ' + new URL(request.url).host + ' | Colo: ' + (cf.colo || '-') + ' | Negara: ' + (cf.country || '-'),
-        'Gagal: ' + path,
-        'Hasil server (tried):',
+        '\u{1F527} Laporan Lightning' + (force ? ' (tes manual)' : ''),
+        'Waktu: ' + new Date(now + WIB).toISOString().slice(0, 16).replace('T', ' ') + ' WIB',
+        'Situs: ' + (info.host || '-') + ' | Colo: ' + (info.colo || '-') + ' | Negara: ' + (info.country || '-'),
+        'Gagal: ' + (info.path || '-'),
       ].concat(
-        (tried || []).map((t) => '- ' + t.b + ': ' + t.s + ' (' + t.ms + ' ms)' + (t.body ? ' | ' + String(t.body).replace(/\s+/g, ' ') : '')),
-        ['', 'Tes langsung ke mempool.space:'],
+        (info.tried || []).length ? ['Hasil Worker saat gagal:'] : [],
+        (info.tried || []).map((t) => '- ' + t.b + ': ' + t.s + (t.ms ? ' (' + t.ms + ' ms)' : '') + (t.body ? ' | ' + String(t.body).replace(/\s+/g, ' ') : '')),
+        ['', 'Tes langsung dari Worker ke semua sumber:'],
         probes.map((r) => '- ' + r),
-        ['', 'Pesan ini tidak dikirim lagi. Kirim /lndebug ke bot ini untuk mengaktifkannya kembali.']
+        ['', 'Laporan berikutnya paling cepat 30 menit lagi. Kirim /lndebug untuk tes sekarang.']
       );
-      sent = await adminSend(env, lines.join('\n'));
+      sent = await adminSend(env, lines.join('\n').slice(0, 3900));
     } catch (e) {}
-    if (!sent) await db(env).prepare('DELETE FROM admin_state WHERE k = ?').bind('lndebug').run();
-  } catch (e) {}
+    if (!sent) await db(env).prepare("DELETE FROM admin_state WHERE k = 'lndebug_t'").run();
+    return sent;
+  } catch (e) { return false; }
 }
 
-async function lnDebugArm(env) {
-  await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run();
-  await db(env).prepare('DELETE FROM admin_state WHERE k = ?').bind('lndebug').run();
-  await adminSend(env, '\u{1F527} Debug Lightning aktif lagi. Debug berikutnya akan dikirim sekali saat data Lightning gagal.');
+function lnDebug(env, request, path, tried) {
+  const cf = request.cf || {};
+  return lnReport(env, { host: new URL(request.url).host, colo: cf.colo, country: cf.country, path, tried }, false);
+}
+
+function lnDebugArm(env) {
+  return lnReport(env, { host: siteName(env), path: 'tes manual (/lndebug)', tried: [] }, true);
+}
+
+// Laporan dari browser: dikirim halaman setelah data Lightning gagal 3x berturut-turut.
+async function handleLnFail(request, env, ctx) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (apiLimited(ip)) return json({ error: 'rate_limited' }, 429, RL_HEADERS);
+  let txt = '';
+  try { txt = (await request.text()).slice(0, 200); } catch (e) {}
+  const parts = txt.split('|');
+  const path = LN_PROBE.indexOf(parts[0]) >= 0 ? parts[0] : '/v1/lightning/?';
+  ctx.waitUntil(lnDebug(env, request, path, [{ b: 'browser pengunjung', s: 'gagal 3x', ms: 0, body: parts.slice(2).join('|').slice(0, 80) }]));
+  return json({ ok: true }, 200, { 'Cache-Control': 'no-store' });
 }
 
 async function handleProxy(request, ctx, url, env) {
@@ -247,9 +277,11 @@ async function handleProxy(request, ctx, url, env) {
   }
 
   const produce = async () => {
-    const dbg = []; const r = await raceBases('/api' + path, rule.text ? null : isJson, rule.rank, rule.ms, dbg);
+    if (rule.ln) { const f = lnFail.get(path); if (f && Date.now() - f.t < LN_NEG_MS) return json({ error: 'upstream_unavailable', tried: f.tried, neg: 1 }, 502, { 'Cache-Control': 'no-store' }); }
+    const dbg = []; const r = await raceBases('/api' + path, rule.text ? null : (rule.ln || isJson), rule.rank, rule.ms, dbg, !!rule.ln);
+    if (rule.ln && r && r.status === 200) lnFail.delete(path);
     if (r && r.status === 404) return json({ error: 'not_found' }, 404, { 'Cache-Control': 'no-store' });
-    if (!r || r.status !== 200) { if (env && path.indexOf('/v1/lightning/') === 0) ctx.waitUntil(lnDebug(env, request, path, dbg)); return json({ error: 'upstream_unavailable', tried: dbg }, 502, { 'Cache-Control': 'no-store' }); }
+    if (!r || r.status !== 200) { if (rule.ln) lnFail.set(path, { t: Date.now(), tried: dbg }); if (env && path.indexOf('/v1/lightning/') === 0) ctx.waitUntil(lnDebug(env, request, path, dbg)); return json({ error: 'upstream_unavailable', tried: dbg }, 502, { 'Cache-Control': 'no-store' }); }
     return new Response(r.body, {
       status: 200,
       headers: {
@@ -985,7 +1017,7 @@ function pageResponse(env, boot, lang, pth, base, cc) {
     "script-src 'self' 'nonce-" + nonce + "' https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
-    "connect-src 'self' https://api.exchange.coinbase.com wss://mempool.space",
+    "connect-src 'self' https://api.exchange.coinbase.com wss://mempool.space wss://mempool.emzy.de wss://mempool.bitmixlist.org",
     'frame-src https://challenges.cloudflare.com',
     "object-src 'none'",
     "base-uri 'none'",
@@ -1350,6 +1382,7 @@ export default {
     if (url.pathname === '/api/share' && request.method === 'POST') return handleShareUpload(request, env, url);
     if (url.pathname.indexOf('/s/') === 0 && (request.method === 'GET' || request.method === 'HEAD')) return handleShareView(request, env, ctx, url);
     if (url.pathname === '/api/tg') return handleTg(request, env, ctx);
+    if (url.pathname === '/api/lnfail' && request.method === 'POST') return handleLnFail(request, env, ctx);
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
     if (url.pathname === '/api/chat/start') return CHAT.start(request, env, url);
     if (url.pathname === '/api/chat/send') return CHAT.send(request, env, url);
