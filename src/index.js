@@ -742,6 +742,11 @@ const SEO_PAGES = {
     title: 'Bitcoin Explorer – Search BTC Transactions, Blocks & Addresses',
     desc: 'Explore the Bitcoin blockchain with a powerful BTC explorer. Search Bitcoin addresses, transaction IDs (TXID), and block hashes to inspect transaction details, balances, confirmations, and block data.',
   },
+  '/opreturn': {
+    k: 'opreturn',
+    title: 'Bitcoin OP_RETURN Viewer – Find & Decode OP_RETURN Data',
+    desc: 'Find and read Bitcoin OP_RETURN data. Decode any transaction or scan a whole block for OP_RETURN outputs, view the content as text or hex, and spot protocols such as Runes and Omni Layer.',
+  },
   '/converter': {
     k: 'konverter',
     title: 'Bitcoin Converter – BTC to Fiat, Exchange Rates & Calculator',
@@ -1190,6 +1195,7 @@ const SITEMAP_META = {
   'stats-ln': ['daily', '0.8', 1],
   explorer: ['weekly', '0.8', 0],
   konverter: ['weekly', '0.7', 0],
+  opreturn: ['weekly', '0.7', 0],
   about: ['monthly', '0.5', 0],
   source: ['monthly', '0.5', 0],
   learn: ['monthly', '0.6', 0],
