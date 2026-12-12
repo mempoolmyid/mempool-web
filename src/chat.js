@@ -283,5 +283,8 @@ export function createChat({ db, json, hitLimited, verify, getState, setState })
     return tgSend(env, '\u{1F9F9} Sesi <code>#' + tag + '</code> dihapus. Jika pengunjung chat lagi, harus mulai dari awal.');
   }
 
-  return { start, send, poll, end, status: statusApi, admin, clear, menu, callback, remind };
+  // Status untuk dipasang server di HTML awal (true = online). Gagal baca = anggap online.
+  async function online(env) { try { return !!(await status(env)).on; } catch (e) { return true; } }
+
+  return { start, send, poll, end, status: statusApi, online, admin, clear, menu, callback, remind };
 }

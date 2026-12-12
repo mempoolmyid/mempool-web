@@ -971,9 +971,9 @@ const PAGE_MIN = (() => {
     return PAGE;
   }
 })();
-const SUB_RE = /__(?:LANG|SEO_MAP|SEO_LD|SEO_TITLE|SEO_DESC|SEO_URL|SEO_IMG|HTML_LANG|NONCE|BOOT|SITE_NAME|SITEKEY|REPO_LINK|GEO)__/g;
+const SUB_RE = /__(?:LANG|SEO_MAP|SEO_LD|SEO_TITLE|SEO_DESC|SEO_URL|SEO_IMG|HTML_LANG|NONCE|BOOT|SITE_NAME|SITEKEY|REPO_LINK|GEO|CO)__/g;
 
-function pageResponse(env, boot, lang, pth, base, cc) {
+function pageResponse(env, boot, lang, pth, base, cc, co) {
   const nonce = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
   const subs = {};
   const name = siteName(env);
@@ -1004,6 +1004,7 @@ function pageResponse(env, boot, lang, pth, base, cc) {
   subs.__HTML_LANG__ = escAttr(String(LD.meta.code).toLowerCase());
   subs.__NONCE__ = nonce;
   subs.__BOOT__ = JSON.stringify(boot || null).replace(/</g, '\\u003c');
+  subs.__CO__ = co === false ? '0' : '1';
   subs.__SITE_NAME__ = escAttr(name);
   subs.__SITEKEY__ = key;
   subs.__GEO__ = String(cc || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
@@ -1349,11 +1350,33 @@ async function handleTg(request, env, ctx) {
   return ok;
 }
 
+// Daftar command yang muncul saat admin mengetik "/" di Telegram (hanya untuk chat admin).
+const TG_COMMANDS = [
+  { command: 'stats', description: 'Statistik kuota Worker, database, dan iklan' },
+  { command: 'chatsetting', description: 'Atur chat Online / Offline' },
+  { command: 'clear', description: 'Hapus sesi chat (reply pesan atau /clear #kode)' },
+  { command: 'lndebug', description: 'Tes laporan error Lightning' },
+  { command: 'help', description: 'Daftar perintah' },
+];
+async function ensureCommands(env) {
+  try {
+    const sig = JSON.stringify(TG_COMMANDS);
+    if ((await adminGet(env, 'tgcmd1')) === sig) return;
+    const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/setMyCommands', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ commands: TG_COMMANDS, scope: { type: 'chat', chat_id: env.ADMINGRAM } }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (r.ok) await adminSet(env, 'tgcmd1', sig);
+  } catch (e) {}
+}
+
 async function ensureWebhook(env) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.ADMINGRAM) return;
   const want = 'https://' + (hostOf(env.CUSTDOMAIN) || hostOf(env.DEFDOMAIN) || siteName(env)) + '/api/tg';
   try { await db(env).prepare('CREATE TABLE IF NOT EXISTS admin_state (k TEXT PRIMARY KEY, v TEXT)').run(); } catch (e) { return; }
-  if (await adminGet(env, 'tgwh2')) return;
+  if (await adminGet(env, 'tgwh2')) return ensureCommands(env);
   const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/setWebhook', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -1361,6 +1384,7 @@ async function ensureWebhook(env) {
     signal: AbortSignal.timeout(8000),
   });
   if (r.ok) await adminSet(env, 'tgwh2', want);
+  await ensureCommands(env);
 }
 
 export default {
@@ -1419,7 +1443,8 @@ export default {
     if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(SEO_PAGES, seoPath(url.pathname))) {
       if (seoPath(url.pathname) !== url.pathname) return Response.redirect(url.origin + seoPath(url.pathname) + url.search, 301);
       const lg = pickLang(request, url);
-      const res = pageResponse(env, await bootData(env), lg, url.pathname, seoBase(env, url), request.cf && request.cf.country);
+      const [bd, co] = await Promise.all([bootData(env), CHAT.online(env)]);
+      const res = pageResponse(env, bd, lg, url.pathname, seoBase(env, url), request.cf && request.cf.country, co);
       if (url.searchParams.get('lang')) res.headers.append('Set-Cookie', 'lang=' + lg + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
       return res;
     }
