@@ -123,16 +123,13 @@
 .rf-vt h3{margin:2px 0 0;font-size:24px;line-height:1.25;overflow-wrap:anywhere}
 .rf-vin textarea{width:100%;box-sizing:border-box}
 .rf-vin .rf-main{margin-top:10px}
-/*rf14*/
 .rf-ck{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:22px;align-items:start}
-/*rf17*/
 .rf-ckx{display:flex;align-items:center;justify-content:center;min-height:260px;padding:24px;border:1px dashed var(--ln);border-radius:10px;color:var(--mu);font-size:14px;text-align:center}
 .rf-ckr:has(#rfvo:not(:empty),#rfro:not(:empty)) .rf-ckx{display:none}
 .rf-ckl .rf-cd+.rf-cd{margin-top:16px}
 .rf-ckl .rf-main{margin-top:12px}
 .rf-ckr .rf-out{margin-top:0}.rf-ckr .rf-out+.rf-out{margin-top:22px}
 .rf-ckr .rf-vd{padding:12px 16px}
-/*rf20*/
 .rf-vd .rf-bkc{flex:none;margin-left:auto;display:grid;justify-items:center;text-align:center;line-height:1.2}
 .rf-bkc b{display:block;margin:0;font-size:26px;line-height:1.1;color:var(--hd);white-space:nowrap}
 .rf-bkc span{display:block;margin-top:3px;font-size:10.5px;color:var(--mu);white-space:nowrap}
@@ -150,7 +147,7 @@
 .rf-gl{margin-left:8px;font-size:12px;white-space:nowrap}
 .rf-pq td .rf-hp{display:block;margin:2px 0 0}
 .rf-pb{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--chip);color:var(--at);font-size:12px;font-weight:700;white-space:nowrap}
-/*rf29*/.rf-pq td{vertical-align:middle}.rf-pq th:nth-child(n+3),.rf-pq td:nth-child(n+3){text-align:center}
+.rf-pq td{vertical-align:middle}.rf-pq th:nth-child(n+3),.rf-pq td:nth-child(n+3){text-align:center}
 .rf-pb.ok{background:var(--ok);color:#fff}.rf-pb.na{background:var(--am);color:#3b2a06}.rf-pb.bad{background:var(--bad);color:#fff}
 #rfsr{margin-top:14px}#rfsr:empty{display:none}
 #rfsr .rf-hl{margin:8px 0 0}
@@ -209,7 +206,6 @@
 @keyframes rfhxp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 @container (max-width:720px){.rf-xw{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.rf-hxd{animation:none}}
-/*rf15*/
 .rf-vc{display:flex;margin:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
 .rf-vc.ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
 .rf-vc.na{border-color:color-mix(in srgb,var(--am) 55%,transparent)}
@@ -222,7 +218,6 @@
 .rf-wn .rf-wl{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .rf-pr select{flex:none;width:auto;min-width:0;max-width:140px}
 .rf-fm{margin-top:16px}.rf-fm .rf-pre{max-height:240px}
-/*rf18*/
 .rf-wr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 12px}
 .rf-wc{display:block;min-width:0}
 .rf-wc[hidden]{display:none}
@@ -275,7 +270,6 @@
 @keyframes rfph{0%{opacity:0;transform:translateY(10px)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-10px)}}
 .rf-ckx .rf-hp{margin:0}
 @media(prefers-reduced-motion:reduce){.rf-wl2 svg{animation:none}.rf-ca span{animation:none}.rf-ca span:first-child{opacity:1}}
-/*rf19*/
 .rf-ckx{min-height:540px;gap:14px}
 .rf-ckx .rf-wl2{width:300px;max-width:100%;height:auto}
 .rf-ckx .rf-wl2 svg{width:100%;height:auto;margin-top:16px;transform:rotate(337.5deg);animation:rfspin2 28s infinite}
@@ -300,10 +294,9 @@
 @media(max-width:1000px){.rf-vc{display:block}.rf-vc .rf-vd,.rf-ckr .rf-vc .rf-vd{flex:none}.rf-vc .rf-wn{border-left:0;border-top:1px solid var(--ln)}}
 </style>
 <script>
-/*rf2*/
 /* ===== Fair Raffle Manager (/raffle) ===== */
 const RF={step:1,parts:[],canon:'',hash:'',ann:null,proof:null,tip:0,busy:false,ds:0,vs:0,tm:0,es:0,rs:0,locked:false,ev:null,shot:null};
-/*rf22*/const RF_TG='https://t.me/raffleann',RF_MOD=1n<<256n,RF_MAX=20000,RF_PMAX=10,RF_VER='fair-raffle-v2',RF_TAG='46524d31';
+const RF_TG='https://t.me/raffleann',RF_MOD=1n<<256n,RF_MAX=20000,RF_PMAX=10,RF_VER='fair-raffle-v2',RF_TAG='46524d31';
 const RF_SAMPLE='Alice\nBob\nCarol\nDave\nEve\nFrank\nGrace\nHeidi';
 const RF_IC={ok:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',x:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',na:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',clock:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',plus:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'};
 const RFT=RFL[(window.__L&&window.__L.code)||'EN']||RFL.EN;
@@ -758,7 +751,6 @@ o.innerHTML=(top||'')+(px?'<div class="rf-xc"><div class="rf-xw"><div class="rf-
 +(retry?'<div class="opd-ac"><button type="button" class="btn" data-rf="verify">'+RFT.checkAgain+'</button></div>':'')
 +(rest||'')}
 
-/*rf21*/
 /* Checks the latest block every 20 seconds and runs the check again once the draw block is mined. It draws nothing while it waits */
 function rfPendWatch(alive,dh){
 clearTimeout(RF.pw);
@@ -770,7 +762,6 @@ if(!alive()||!$('rfvo'))return;
 if(t&&t.height>=dh){if($('rfv'))rfVerify();return}
 rfPendWatch(alive,dh)},20000)}
 
-/*rf20*/
 /* rf20 hemat kuota: cek post maksimal 5 per kunjungan, hasil disimpan 30 menit di browser, daftar dimuat ulang tiap 5 menit dan berhenti saat tab tersembunyi. */
 /* Raffles that still wait for their winner block. The Worker reads them from the public GitHub archive. A row leaves the list once its block is mined. */
 const RF_PQCHK=5;
@@ -784,7 +775,7 @@ function rfPqDraw(){
 const box=$('rfpq'),d=RF.pq;if(!box||!d)return;
 const g='https://github.com/'+RF_GH+'/',rows=d.list.filter(x=>x.block>d.tip),now=Math.floor(Date.now()/1000),hd='<div class="rf-h">'+esc(RFT.pqTitle)+'</div>';
 if(!rows.length&&!d.more){box.innerHTML=hd+'<div class="rf-nt">'+esc(RFT.pqNone)+'</div>'+rfPqSrc();return}
-/*rf24*/const tr=rows.map(x=>{
+const tr=rows.map(x=>{
 const st=rfPqSt(x.postUrl?((RF.pqj||{})[x.id]||((RF.pqn||0)>=RF_PQCHK?'LATER':'')):'NONE'),bd='<span class="rf-pb '+st[0]+'">'+esc(st[1])+'</span>',n=x.block-d.tip;
 return '<tr><td><a class="lk" href="'+esc(location.pathname)+'?verify='+x.id+'&amp;b='+x.block+'">'+esc(x.title||x.id.slice(0,12))+'</a></td>'
 +'<td><b class="mono">#'+f(x.block)+'</b><span class="rf-hp">'+esc(RFT.estimated+' '+rfTime(now+n*600)+' - '+rff('pqLeft',f(n)))+'</span></td>'
@@ -992,7 +983,6 @@ const fq=[[RFT.howDoesThisProve,RFT.theListIsLocked],
 const faq='<section class="s"><div class="sh"><h2>'+RFT.aboutTheFairRaffle+'</h2></div><div class="sb opd-fq">'+fq.map(x=>'<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>').join('')+'</div></section>';
 return hero+tool+steps+method+faq}
 
-/*rf3*/
 /* ===== MMID1 raffle code, evidence, local history (rf3) ===== */
 const RF_CODE='MMID1.',RF_CMAX=400000,RF_DMAX=4194304,RF_NMAX=1000,RF_LISTMAX=300,RF_HK='mmid.rf.history',RF_HMAX=20,RF_LAG=1800,RF_TOL=0,RF_ZMAX=31457280,RF_ZN=12,RF_UMAX=400;
 const RF_PLAT=['bitcointalk','altcoinstalks','welifecrypto','telegram'],RF_TZB=['attr','explicit','configured'],RF_STS=['VERIFIED','FAILED','NEEDS REVIEW'];
@@ -1084,7 +1074,7 @@ function rfTime(t){return Number.isFinite(t)&&t>0&&t<4e9?new Date(t*1000).toISOS
 /* Builds a text of block time details for the contents list */
 function rfBlkLine(h,hash,time,est,warn){return '<a class="lk mono" href="/block/'+esc(hash)+'">#'+f(h)+'</a> '+(time?'<span class="rf-hp">'+(est?RFT.estimated+' ':'')+esc(rfTime(time))+'</span>':'')+(warn?' <span class="rf-hp">'+RFT.annBlockDiffers+'</span>':'')}
 
-/*rf20*/const RF_HXD={};let RF_HXN=0,RF_HXO=null;
+const RF_HXD={};let RF_HXN=0,RF_HXO=null;
 
 /* Returns the live hash panel that sits at the right of the raffle contents */
 function rfHxPanel(a,bi){
@@ -1719,7 +1709,6 @@ if(alive())o.innerHTML=rfStBanner(cfgBad?'FAILED':st,esc(cfgBad?RFT.revSubCfg:rf
 }catch(e){if(alive())o.innerHTML='<div class="xer">'+esc(rfErrText(e))+'</div>'}
 finally{RF.busy=false}}
 
-/*rf4*/
 /* ===== Raffle title, announcement post inside the raffle code, verify page and proof bot (rf4) ===== */
 
 /* Finds a block number inside a post text, with or without thousands separators */
@@ -1748,7 +1737,6 @@ h.innerHTML='<div class="rf-h">'+RFT.pfTitle+'</div>'+rfStBanner(ev.status,esc(r
 +(post.ok?'<div class="rf-h">'+RFT.shotHead+'</div><div id="rfvs" class="rf-sh"></div>':'');
 if(post.ok){const sp=$('rfvs');if(sp){const cv=rfDrawEvidence(ev,a);cv.className='rf-cv';sp.appendChild(cv)}}}
 
-/*rf8*/
 /* Reads the announcement post so that it can be drawn into the picture. The check that is already on screen is reused when it belongs to this raffle. */
 async function rfPostEv(a){
 if(!a||!a.postUrl)return null;
@@ -1847,8 +1835,6 @@ s=j&&j.ok?'ok':j&&j.code==='bot_off'?rfBotOffKind(j.missing):'fail'
 }catch(e){}
 if(RF.ann&&RF.ann.commit===a.commit){RF.bot={id:a.commit,s:s};rfBotView()}}
 
-/*rf5*/
-/*rf6*/
 /* Tells which Worker variable is missing, so the notice can say what still has to be filled in */
 function rfBotOffKind(m){
 const a=Array.isArray(m)?m:[];
@@ -1868,8 +1854,6 @@ o.innerHTML=b.s==='sending'?'<div class="xld"><span class="xspn"></span>'+esc(RF
 :b.s==='offuser'?'<div class="rf-nt">'+RFT.botOffUser+'</div>'
 :'<div class="xer">'+RFT.botFail+' <button type="button" class="obt" data-rf="botretry">'+RFT.botRetry+'</button></div>'}
 
-/*rf7*/
-/*rf9*/
 /* Asks the Worker to send the winner message to the proof bot. The Worker reads the draw block and draws the winners again by itself, so nothing sent from this page can change who is named. It tries again by itself when the Worker cannot send yet. */
 async function rfWinSend(a,n){
 if(!a||!a.code)return;
@@ -1903,7 +1887,7 @@ o.innerHTML=b.s==='sending'?'<div class="xld"><span class="xspn"></span>'+esc(RF
 :'<div class="xer">'+RFT.winFail+' <button type="button" class="obt" data-rf="winretry">'+RFT.botRetry+'</button></div>'}
 
 /* Searches raffles by draw block or Announcement ID, in the saved raffles of this browser and in the server queue */
-/*rf23*/async function rfVerifyId(id,bn){
+async function rfVerifyId(id,bn){
 const o=$('rfvo'),tv=$('rfv'),si=$('rfsi');
 if(si)si.value=id;
 if(o&&tv){

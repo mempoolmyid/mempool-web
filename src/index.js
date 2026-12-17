@@ -1323,7 +1323,7 @@ async function handleShareUpload(request, env, url) {
   if (request.headers.get('Origin') !== url.origin) return json({ error: 'forbidden' }, 403);
   if (shareLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) return json({ error: 'rate_limited' }, 429, RL_HEADERS);
   if (Number(request.headers.get('Content-Length') || 0) > SHARE_MAX) return json({ error: 'too_large' }, 413);
-  /*sec1*/ if (!/^image\/jpeg\b/i.test(request.headers.get('Content-Type') || '')) return json({ error: 'unsupported_media_type' }, 415);
+   if (!/^image\/jpeg\b/i.test(request.headers.get('Content-Type') || '')) return json({ error: 'unsupported_media_type' }, 415);
   if (!env.TURNSTILE_SECRET) return json({ error: 'not_configured' }, 500);
   if (!(await verifyTurnstile(String(request.headers.get('X-TS-Token') || '').slice(0, 2048), request.headers.get('CF-Connecting-IP') || 'unknown', env.TURNSTILE_SECRET, url.hostname.toLowerCase()))) return json({ error: 'captcha_failed' }, 400);
   const buf = new Uint8Array(await request.arrayBuffer());
