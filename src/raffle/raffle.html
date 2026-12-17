@@ -1,0 +1,1985 @@
+<!-- Halaman /raffle (Fair Raffle Manager). Gaya dan kode ada di sini, teks ada di lang/Raffle_EN.js dan lang/Raffle_ID.js.
+     Server menyisipkan isi style dan script ini ke src/page.html lewat src/raffle/index.js. -->
+<style>
+#app[data-p=raffle] .s{grid-column:1/-1}
+.rf-pn[hidden],.rf-pb[hidden],#rfpb[hidden],#rfpm[hidden]{display:none}
+.rf-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rf-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 28px;padding:0;list-style:none}
+.rf-sp[hidden]{display:none}
+.rf-tr{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 24px;margin:0 0 20px;border-bottom:1px solid var(--ln)}
+.rf-tb{display:flex;gap:4px;flex:none}
+.rf-tb button{margin:0 0 -1px;padding:11px 20px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--mu);cursor:pointer}
+.rf-tb button:hover{color:var(--hd)}
+.rf-tb button.on{color:var(--hd);border-bottom-color:var(--ac)}
+@media(max-width:600px){.rf-tb button{flex:1 1 0;padding:11px 8px}}
+.rf-sp li{position:relative;display:flex;justify-content:center}
+.rf-sp li+li::before{content:"";position:absolute;top:18px;left:calc(-50% + 28px);right:calc(50% + 28px);height:2px;background:var(--ln);transition:background .3s}
+.rf-sp li.on::before,.rf-sp li.dn::before{background:var(--ac)}
+.rf-sp button{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;padding:0 4px;border:0;background:none;font:inherit;color:var(--mu);cursor:pointer}
+.rf-sp button:disabled{cursor:default;opacity:.55}
+.rf-sn{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border:2px solid var(--ln);border-radius:50%;background:var(--bg2);font-size:14px;font-weight:700;color:var(--mu);transition:background .2s,border-color .2s,color .2s}
+.rf-sp .on .rf-sn{border-color:var(--ac);background:var(--ac);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 20%,transparent)}
+.rf-sp .dn .rf-sn{border-color:var(--ok);background:var(--ok);color:#fff}
+.rf-sl{font-size:13px;font-weight:600;line-height:1.3;text-align:center}
+.rf-sp .on .rf-sl{color:var(--hd)}.rf-sp .dn .rf-sl{color:var(--tx)}
+.rf-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.rf-cd{padding:16px 18px;border:1px solid var(--ln);border-radius:8px;background:var(--bg2)}
+.rf-cd+.rf-cd{margin-top:16px}
+.rf-cd h3{margin:0 0 4px;font-size:14.5px;font-weight:700;color:var(--hd)}
+.rf-cd p{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:var(--tx)}
+.rf-hp{margin:0 0 12px;font-size:12.5px;line-height:1.65;color:var(--mu)}
+.rf-cd .rf-hp{margin:6px 0 12px}
+.rf-tp{margin:8px 0 0!important}
+.rf-lt{display:block;margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--hd)}
+.rf-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.rf-chips .obt{padding:5px 12px}
+.rf-sw{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--hd);cursor:pointer}
+.opd-ac .rf-sw{margin:0 8px 0 0}
+.rf-sw input{width:16px;height:16px;padding:0;margin:0;accent-color:var(--ac);box-shadow:none}
+.rf-pz{display:grid;gap:8px}
+.rf-pr{display:flex;align-items:center;gap:8px}
+.rf-pr b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--at);font-size:12.5px}
+.rf-pr input{flex:1 1 auto;min-width:0}
+.rf-x{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--ln);border-radius:4px;background:none;color:var(--mu);cursor:pointer}
+.rf-x:hover{color:var(--bad);border-color:var(--bad)}
+#rfpa{display:inline-flex;align-items:center;gap:6px}#rfpa:disabled{opacity:.45;cursor:default}
+.rf-main{margin-top:22px}
+.rf-out{margin-top:22px}.rf-out:empty{display:none}
+.rf-nt{padding:12px 16px;border:1px solid color-mix(in srgb,var(--am) 55%,transparent);border-radius:6px;background:color-mix(in srgb,var(--am) 14%,transparent);color:var(--hd);font-size:13.5px}
+.rf-tx{margin:0 0 16px;font-size:14px;line-height:1.7;color:var(--tx)}
+.rf-h{margin:26px 0 10px;font-size:15px;font-weight:700;color:var(--hd)}
+.rf-sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rf-tl{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--th)}
+.rf-tl span{font-size:12.5px;font-weight:600;color:var(--mu)}
+.rf-tl b{font-size:24px;line-height:1.2;color:var(--hd)}
+.rf-tl.hl{border-color:color-mix(in srgb,var(--ac) 45%,transparent);background:var(--chip)}.rf-tl.hl b{color:var(--at)}
+.rf-box{margin:14px 0 0;padding:2px 16px;border:1px solid var(--ln);border-radius:8px}
+.rf-kv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px dashed var(--ln)}
+.rf-box>.rf-kv:first-child,.rf-cd .rf-kv:first-of-type{border-top:0}
+.rf-kv>span{flex:0 0 150px;color:var(--mu);font-size:12.5px;font-weight:600}
+.rf-kv>code,.rf-kv>a{flex:1 1 240px;min-width:0;overflow-wrap:anywhere;word-break:break-all}
+.rf-pre{margin:8px 0 0;padding:12px 14px;max-height:340px;overflow:auto;border:1px solid var(--ln);border-radius:6px;background:var(--th);color:var(--tx);font:12.5px/1.6 var(--mo);white-space:pre-wrap;overflow-wrap:anywhere}
+.rf-pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.rf-pf .rf-cd+.rf-cd{margin-top:0}
+.rf-bd{display:inline-grid;place-items:center;width:26px;height:26px;margin:0 0 10px;border-radius:50%;background:var(--ac);color:#fff;font-size:12.5px;font-weight:700}
+.rf-dt{margin:14px 0 0;padding:0 14px;border:1px solid var(--ln);border-radius:6px}
+.rf-dt summary{padding:11px 0;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--hd)}
+.rf-dt[open] summary{margin-bottom:6px;border-bottom:1px solid var(--ln)}
+.rf-dt[open]{padding-bottom:14px}
+.rf-dt .rf-pre{margin-bottom:14px}
+.rf-bk{padding:18px 20px;border:1px solid var(--ln);border-radius:8px;background:var(--th)}
+.rf-bk.ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.rf-bt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.rf-lb{display:block;font-size:12.5px;font-weight:600;color:var(--mu)}
+.rf-bn{font-size:30px;line-height:1.2;font-weight:700;color:var(--hd)}
+.rf-bs{padding:4px 14px;border-radius:99px;background:var(--am);color:#3b2a06;font-size:12.5px;font-weight:700}
+.rf-bs.ok{background:var(--ok);color:#fff}
+.rf-pg{height:8px;margin:16px 0 10px;border-radius:99px;background:var(--ln);overflow:hidden}
+.rf-pg i{display:block;height:100%;border-radius:99px;background:var(--ac);transition:width .5s}
+.rf-bk.ok .rf-pg i{background:var(--ok)}
+.rf-bm{margin:0;font-size:13.5px;color:var(--tx)}
+.rf-em{padding:22px;border:1px dashed var(--ln);border-radius:8px;text-align:center}
+.rf-em p{margin:0 0 14px;color:var(--tx);font-size:14px}
+.rf-done,.rf-vd{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--ln);border-radius:8px;color:var(--hd)}
+.rf-done b,.rf-vd b{display:block;font-size:16px}
+.rf-done p,.rf-vd p{margin:2px 0 0;font-size:13.5px;line-height:1.6;color:var(--tx)}
+.rf-done{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.rf-vd.ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.rf-vd.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.rf-vd.na{border-color:color-mix(in srgb,var(--am) 55%,transparent);background:color-mix(in srgb,var(--am) 14%,transparent)}
+.rf-vi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mu);color:#fff}
+.rf-vi .rf-ic{width:22px;height:22px}
+.rf-done .rf-vi,.rf-vd.ok .rf-vi{background:var(--ok)}.rf-vd.bad .rf-vi{background:var(--bad)}.rf-vd.na .rf-vi{background:var(--am);color:#3b2a06}
+.rf-wl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.rf-wl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:11px 14px;border:1px solid var(--ln);border-radius:8px;background:var(--bg2)}
+.rf-wl li:first-child{border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.rf-n{flex:none;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:var(--ok);color:#fff;font-size:13px;font-weight:700}
+.rf-w{flex:1 1 140px;min-width:0;font-weight:600;color:var(--hd);overflow-wrap:anywhere}
+.rf-pc{margin-left:auto;padding:3px 12px;border-radius:99px;background:var(--chip);color:var(--at);font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.rf-gt{margin:22px 0 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.rf-ct{margin:0;padding:0;list-style:none}
+.rf-ct li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--ln)}
+.rf-ct li:first-child{border-top:0}
+.rf-ct b{display:block;font-size:13.5px;color:var(--hd)}
+.rf-ct p{margin:2px 0 0;font-size:13px;line-height:1.6;color:var(--tx);overflow-wrap:anywhere}
+.rf-ci{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mu);color:#fff}
+.rf-ci .rf-ic{width:14px;height:14px}
+.rf-ci.ok{background:var(--ok)}.rf-ci.bad{background:var(--bad)}.rf-ci.na{background:var(--am);color:#3b2a06}
+@media(max-width:860px){.rf-g{grid-template-columns:1fr}.rf-pf{grid-template-columns:1fr}}
+@media(max-width:600px){.rf-sm{grid-template-columns:1fr}.rf-kv>span{flex:1 1 100%}.rf-sl{font-size:11.5px}.rf-sp li+li::before{left:calc(-50% + 24px);right:calc(50% + 24px)}.rf-pc{margin-left:0}}
+.rf-uc{display:flex;gap:8px;align-items:center}
+.rf-uc input{flex:1 1 auto;min-width:0}
+.rf-ev{margin-top:22px}
+.rf-sh{margin:14px 0 0;overflow-x:auto}
+.rf-cv{display:block;max-width:100%;height:auto;border:1px solid var(--ln);border-radius:6px}
+.rf-hl{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.rf-hl li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;border:1px solid var(--ln);border-radius:8px}
+.rf-hl b{display:block}
+.rf-hb{display:flex;gap:8px;align-items:center}
+.rf-ci.in{background:var(--mu)}
+@media(max-width:600px){.rf-uc{flex-direction:column;align-items:stretch}}
+.rf-vt{margin:0 0 14px}
+.rf-vt span{display:block;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.rf-vt h3{margin:2px 0 0;font-size:24px;line-height:1.25;overflow-wrap:anywhere}
+.rf-vin textarea{width:100%;box-sizing:border-box}
+.rf-vin .rf-main{margin-top:10px}
+/*rf14*/
+.rf-ck{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:22px;align-items:start}
+/*rf17*/
+.rf-ckx{display:flex;align-items:center;justify-content:center;min-height:260px;padding:24px;border:1px dashed var(--ln);border-radius:10px;color:var(--mu);font-size:14px;text-align:center}
+.rf-ckr:has(#rfvo:not(:empty),#rfro:not(:empty)) .rf-ckx{display:none}
+.rf-ckl .rf-cd+.rf-cd{margin-top:16px}
+.rf-ckl .rf-main{margin-top:12px}
+.rf-ckr .rf-out{margin-top:0}.rf-ckr .rf-out+.rf-out{margin-top:22px}
+.rf-ckr .rf-vd{padding:12px 16px}
+/*rf20*/
+.rf-vd .rf-bkc{flex:none;margin-left:auto;display:grid;justify-items:center;text-align:center;line-height:1.2}
+.rf-bkc b{display:block;margin:0;font-size:26px;line-height:1.1;color:var(--hd);white-space:nowrap}
+.rf-bkc span{display:block;margin-top:3px;font-size:10.5px;color:var(--mu);white-space:nowrap}
+.rf-bkc span i{font-style:normal;font-weight:700;color:var(--tx)}
+@media(max-width:520px){.rf-vd.na:has(.rf-bkc){flex-wrap:wrap}.rf-vd .rf-bkc{margin-left:54px}}
+.rf-pq{width:100%;margin-top:22px;text-align:left}
+.rf-pq:empty{display:none}
+.rf-pq .rf-hp{margin:8px 0 0}
+.rf-pqw{overflow-x:auto;border:1px solid var(--ln);border-radius:8px}
+.rf-pq table{width:100%;border-collapse:collapse;font-size:13px}
+.rf-pq th{padding:9px 12px;text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);background:var(--bg2);border-bottom:1px solid var(--ln);white-space:nowrap}
+.rf-pq td{padding:10px 12px;border-top:1px solid var(--ln);vertical-align:top;color:var(--tx);overflow-wrap:anywhere}
+.rf-pq tbody tr:first-child td{border-top:0}
+.rf-pq td b{display:block;color:var(--hd)}
+.rf-gl{margin-left:8px;font-size:12px;white-space:nowrap}
+.rf-pq td .rf-hp{display:block;margin:2px 0 0}
+.rf-pb{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--chip);color:var(--at);font-size:12px;font-weight:700;white-space:nowrap}
+/*rf29*/.rf-pq td{vertical-align:middle}.rf-pq th:nth-child(n+3),.rf-pq td:nth-child(n+3){text-align:center}
+.rf-pb.ok{background:var(--ok);color:#fff}.rf-pb.na{background:var(--am);color:#3b2a06}.rf-pb.bad{background:var(--bad);color:#fff}
+#rfsr{margin-top:14px}#rfsr:empty{display:none}
+#rfsr .rf-hl{margin:8px 0 0}
+.rf-wn{margin:16px 0 0;padding:16px 18px;border:2px solid color-mix(in srgb,var(--ok) 55%,transparent);border-radius:10px;background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.rf-wh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:var(--hd);font-size:16px}
+.rf-wh span{padding:2px 12px;border-radius:99px;background:var(--ok);color:#fff;font-size:12.5px;font-weight:700}
+.rf-wn .rf-wl{max-height:460px;overflow:auto}
+.rf-wn .rf-w{font-size:17px}
+.rf-fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rf-fc .rf-tl b{font-size:18px;overflow-wrap:anywhere}
+.rf-fc .rf-hp{display:block;margin:2px 0 0;font-weight:400}
+.rf-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
+.rf-gc .rf-gt{margin-top:8px}
+@media(max-width:860px){.rf-ck{grid-template-columns:minmax(0,1fr)}.rf-ckx{display:none}}
+@media(max-width:600px){.rf-fc{grid-template-columns:1fr}}
+.rf-xc{container-type:inline-size}
+.rf-xw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:stretch}
+.rf-xl{min-width:0}
+.rf-xl .rf-fc{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+.rf-xl .rf-tl{padding:9px 11px;gap:2px}
+.rf-xl .rf-tl span{font-size:11.5px}
+.rf-xl .rf-fc .rf-tl b{font-size:14px}
+.rf-xl .rf-box{margin-top:8px;padding:0 12px}
+.rf-xl .rf-kv{padding:7px 0;gap:4px 10px}
+.rf-xl .rf-kv>span{flex:0 0 112px;font-size:11.5px}
+.rf-xl .rf-kv>code,.rf-xl .rf-kv>a{flex:1 1 150px;font-size:11.5px}
+.rf-hx{display:flex;flex-direction:column;min-width:0;padding:12px 14px;border:1px solid var(--ln);border-radius:8px;background:var(--th)}
+.rf-hxh{display:flex;align-items:center;gap:8px}
+.rf-hxh b{font-size:13px;color:var(--hd)}
+.rf-hxs{margin-left:auto;font-size:11px;font-weight:700;color:var(--at)}
+.rf-hxd{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac);animation:rfhxp 1.3s ease-in-out infinite}
+.rf-hxd.w{background:#d99a1c}
+.rf-hxl{margin:12px 0 4px;font-size:11px;font-weight:600;color:var(--mu)}
+.rf-hx code{display:block;padding:0;background:none;font:11.5px/1.55 var(--mo);color:var(--tx);overflow-wrap:anywhere;word-break:break-all}
+.rf-hx code.rf-hxo{min-height:3.1em;color:var(--at)}
+.rf-hx code a{color:var(--at);text-decoration:underline;text-underline-offset:2px}
+.rf-hx code a:hover{text-decoration-thickness:2px}
+.rf-hxr{display:flex;flex:1 1 auto;flex-direction:column;justify-content:flex-end;min-height:9.9em;overflow:hidden;font:11px/1.4 var(--mo);white-space:pre;color:var(--mu)}
+.rf-hxr span{display:block;opacity:.6}
+.rf-hxr span.on{opacity:1;color:var(--at)}
+.rf-hx .rf-hp{margin:10px 0 0;font-size:11.5px;line-height:1.55}
+.rf-tg{margin:0 0 10px;max-width:520px;font-size:12.5px;line-height:1.55;color:var(--mu);text-align:right}
+@media(max-width:860px){.rf-tr{display:block;border-bottom:0}.rf-tb{width:100%;border-bottom:1px solid var(--ln)}.rf-tg{max-width:none;margin:10px 0 0;text-align:left}}
+.rf-an{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin:0 0 24px;padding:14px 18px;border:1px solid var(--ln);border-radius:8px;background:color-mix(in srgb,var(--ac) 7%,var(--bg2))}
+.rf-at{flex:1 1 260px;min-width:0}
+.rf-at b{display:block;font-size:14.5px;color:var(--hd)}
+.rf-at span{display:block;margin-top:2px;font-size:13px;line-height:1.6;color:var(--tx)}
+.rf-al{display:flex;flex-wrap:wrap;gap:10px}
+.rf-bl{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg2);color:var(--hd);text-decoration:none}
+.rf-bl:hover,.rf-bl:focus-visible{border-color:var(--ac)}
+.rf-bl b{display:block;font-size:13.5px;line-height:1.3}
+.rf-bl i{display:block;font-style:normal;font-size:12px;line-height:1.3;color:var(--mu)}
+.rf-bi{width:28px;height:28px;flex:none;fill:currentColor}
+.rf-bl.tg .rf-bi{color:#229ed9}
+@media(max-width:600px){.rf-al{width:100%}.rf-bl{flex:1 1 150px}}
+@keyframes rfhxp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@container (max-width:720px){.rf-xw{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.rf-hxd{animation:none}}
+/*rf15*/
+.rf-vc{display:flex;margin:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.rf-vc.ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.rf-vc.na{border-color:color-mix(in srgb,var(--am) 55%,transparent)}
+.rf-vc.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+.rf-vc .rf-vd,.rf-ckr .rf-vc .rf-vd{flex:0 0 270px;gap:12px;padding:14px 16px;border:0;border-radius:0}
+.rf-vc .rf-vi{width:30px;height:30px}.rf-vc .rf-vi .rf-ic{width:17px;height:17px}
+.rf-vc .rf-vd b{font-size:15px}.rf-vc .rf-vd p{font-size:13px}
+.rf-vc .rf-wn{flex:1 1 0;min-width:0;margin:0;padding:14px 16px;border:0;border-left:1px solid var(--ln);border-radius:0;background:var(--bg2)}
+.rf-vc .rf-wh{margin:0 0 10px;font-size:14px}
+.rf-wn .rf-wl{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.rf-pr select{flex:none;width:auto;min-width:0;max-width:140px}
+.rf-fm{margin-top:16px}.rf-fm .rf-pre{max-height:240px}
+/*rf18*/
+.rf-wr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 12px}
+.rf-wc{display:block;min-width:0}
+.rf-wc[hidden]{display:none}
+.rf-wc input,.rf-wc select{box-sizing:border-box;max-width:100%}
+.rf-cd select option{background:var(--bg2);color:var(--hd)}
+.rf-cd select option:checked,.rf-cd select option:hover{background:color-mix(in srgb,var(--ac) 25%,var(--bg2));color:var(--hd)}
+.rf-gs{list-style:none;margin:14px 0 0;padding:0}
+.rf-gs li{position:relative;display:flex;gap:12px;padding:0 0 16px}
+.rf-gs li:last-child{padding-bottom:0}
+.rf-gs li:not(:last-child)::before,.rf-gs li:not(:last-child)::after{content:'';position:absolute;left:13px;top:32px;bottom:4px;width:2px;border-radius:1px}
+.rf-gs li:not(:last-child)::before{background:var(--ln)}
+.rf-gs li:not(:last-child)::after{background:var(--ac);transform-origin:top;transform:scaleY(0);animation:14s ease-in-out infinite}
+.rf-gn{flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:2px solid var(--ln);border-radius:50%;background:var(--bg2);font-size:13px;font-weight:700;color:var(--hd);animation:14s ease-in-out infinite}
+.rf-gs b{display:block;margin-top:3px;font-size:14px;color:var(--hd)}
+.rf-gs p{margin:2px 0 0;font-size:13px;line-height:1.6;color:var(--mu)}
+.rf-gw{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);border-radius:6px;background:color-mix(in srgb,var(--ok) 10%,transparent);font-size:12.5px;line-height:1.6;color:var(--tx)}
+.rf-gw .rf-ic{margin-top:3px;color:var(--ok)}
+@keyframes rfgn0{0%,4%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}7%,16%{background:color-mix(in srgb,var(--ac) 30%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,transparent);transform:scale(1.1)}20%,94%{background:color-mix(in srgb,var(--ac) 14%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 0 transparent;transform:scale(1)}98%,100%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}}
+@keyframes rfgl0{0%,12%{transform:scaleY(0)}20%,94%{transform:scaleY(1)}98%,100%{transform:scaleY(0)}}
+.rf-gs li:nth-child(1) .rf-gn{animation-name:rfgn0}.rf-gs li:nth-child(1)::after{animation-name:rfgl0}
+@keyframes rfgn1{0%,20%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}23%,32%{background:color-mix(in srgb,var(--ac) 30%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,transparent);transform:scale(1.1)}36%,94%{background:color-mix(in srgb,var(--ac) 14%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 0 transparent;transform:scale(1)}98%,100%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}}
+@keyframes rfgl1{0%,28%{transform:scaleY(0)}36%,94%{transform:scaleY(1)}98%,100%{transform:scaleY(0)}}
+.rf-gs li:nth-child(2) .rf-gn{animation-name:rfgn1}.rf-gs li:nth-child(2)::after{animation-name:rfgl1}
+@keyframes rfgn2{0%,36%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}39%,48%{background:color-mix(in srgb,var(--ac) 30%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,transparent);transform:scale(1.1)}52%,94%{background:color-mix(in srgb,var(--ac) 14%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 0 transparent;transform:scale(1)}98%,100%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}}
+@keyframes rfgl2{0%,44%{transform:scaleY(0)}52%,94%{transform:scaleY(1)}98%,100%{transform:scaleY(0)}}
+.rf-gs li:nth-child(3) .rf-gn{animation-name:rfgn2}.rf-gs li:nth-child(3)::after{animation-name:rfgl2}
+@keyframes rfgn3{0%,52%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}55%,64%{background:color-mix(in srgb,var(--ac) 30%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,transparent);transform:scale(1.1)}68%,94%{background:color-mix(in srgb,var(--ac) 14%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 0 transparent;transform:scale(1)}98%,100%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}}
+@keyframes rfgl3{0%,60%{transform:scaleY(0)}68%,94%{transform:scaleY(1)}98%,100%{transform:scaleY(0)}}
+.rf-gs li:nth-child(4) .rf-gn{animation-name:rfgn3}.rf-gs li:nth-child(4)::after{animation-name:rfgl3}
+@keyframes rfgn4{0%,68%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}71%,80%{background:color-mix(in srgb,var(--ac) 30%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,transparent);transform:scale(1.1)}84%,94%{background:color-mix(in srgb,var(--ac) 14%,var(--bg2));border-color:var(--ac);box-shadow:0 0 0 0 transparent;transform:scale(1)}98%,100%{background:var(--bg2);border-color:var(--ln);box-shadow:0 0 0 0 transparent;transform:scale(1)}}
+@keyframes rfgl4{0%,76%{transform:scaleY(0)}84%,94%{transform:scaleY(1)}98%,100%{transform:scaleY(0)}}
+.rf-gs li:nth-child(5) .rf-gn{animation-name:rfgn4}.rf-gs li:nth-child(5)::after{animation-name:rfgl4}
+@media(prefers-reduced-motion:reduce){.rf-gn,.rf-gs li::after{animation:none!important}.rf-gn{border-color:var(--ac)}}
+#rfw{width:96px}
+#rfwu{width:auto;min-width:150px}
+.rf-pr input.rf-pu{flex:none;width:136px}
+.rf-pr input.rf-pu[readonly]{opacity:.8;cursor:default}
+@media(max-width:600px){.rf-pr input.rf-pu{width:104px}}
+.rf-ckx{flex-direction:column;gap:16px}
+.rf-wl2{position:relative;width:132px;height:142px}
+.rf-wl2 svg{display:block;width:132px;height:132px;margin-top:10px;animation:rfspin 7s infinite}
+.rf-wl2 .rf-pt{position:absolute;top:0;left:50%;margin-left:-8px;width:0;height:0;border:8px solid transparent;border-top:16px solid var(--hd)}
+.rf-wl2 path{stroke:var(--bg2);stroke-width:1.5;opacity:.9}
+.rf-s0{fill:var(--ac)}.rf-s1{fill:var(--ok)}.rf-s2{fill:var(--am)}.rf-s3{fill:var(--bad)}
+.rf-hb2{fill:var(--bg2);stroke:var(--ln);stroke-width:2}
+@keyframes rfspin{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.12,.7,.2,1)}60%{transform:rotate(1050deg)}74%{transform:rotate(1050deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:rotate(1440deg)}}
+.rf-ca{position:relative;width:100%;min-height:2.9em;margin:0;font-size:17px;font-weight:700;line-height:1.4;color:var(--hd)}
+.rf-ca span{position:absolute;left:0;right:0;top:0;opacity:0;animation:rfph 12s infinite both}
+.rf-ca span:nth-child(2){animation-delay:3s}.rf-ca span:nth-child(3){animation-delay:6s}.rf-ca span:nth-child(4){animation-delay:9s}
+@keyframes rfph{0%{opacity:0;transform:translateY(10px)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-10px)}}
+.rf-ckx .rf-hp{margin:0}
+@media(prefers-reduced-motion:reduce){.rf-wl2 svg{animation:none}.rf-ca span{animation:none}.rf-ca span:first-child{opacity:1}}
+/*rf19*/
+.rf-ckx{min-height:540px;gap:14px}
+.rf-ckx .rf-wl2{width:300px;max-width:100%;height:auto}
+.rf-ckx .rf-wl2 svg{width:100%;height:auto;margin-top:16px;transform:rotate(337.5deg);animation:rfspin2 28s infinite}
+.rf-ckx .rf-wl2 .rf-pt{margin-left:-10px;border-width:10px;border-top-width:20px}
+.rf-wt{fill:#fff;font-size:6.6px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:1.1px}
+.rf-wn2{position:relative;width:100%;height:30px;margin:0;font-size:18px;color:var(--hd)}
+.rf-wn2 span{position:absolute;left:0;right:0;top:0;opacity:0;animation:rfwn 28s infinite both}
+.rf-wn2 span:nth-child(2){animation-delay:7s}.rf-wn2 span:nth-child(3){animation-delay:14s}.rf-wn2 span:nth-child(4){animation-delay:21s}
+.rf-wn2 b{color:var(--ok)}
+@keyframes rfspin2{0%{transform:rotate(337.5deg);animation-timing-function:cubic-bezier(.1,.55,.1,1)}16%{transform:rotate(1687.5deg)}25%{transform:rotate(1687.5deg);animation-timing-function:cubic-bezier(.1,.55,.1,1)}41%{transform:rotate(2992.5deg)}50%{transform:rotate(2992.5deg);animation-timing-function:cubic-bezier(.1,.55,.1,1)}66%{transform:rotate(4342.5deg)}75%{transform:rotate(4342.5deg);animation-timing-function:cubic-bezier(.1,.55,.1,1)}91%{transform:rotate(5737.5deg)}100%{transform:rotate(5737.5deg)}}
+@keyframes rfwn{0%,17%{opacity:0;transform:scale(.85)}19%,24%{opacity:1;transform:scale(1)}25%,100%{opacity:0}}
+.rf-ca{font-size:19px}
+.rf-cs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.rf-cs li{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--ln);border-radius:99px;background:var(--bg2);color:var(--tx);font-size:12.5px}
+.rf-cs i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;font-size:11.5px;font-weight:700}
+.rf-bk.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.rf-bs.bad{background:var(--bad);color:#fff}
+.rf-bk.bad .rf-pg i{background:var(--bad)}
+.rf-3p{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.8}
+.rf-3p li+li{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.rf-ckx .rf-wl2 svg,.rf-wn2 span{animation:none}.rf-wn2 span:nth-child(4){opacity:1}}
+@media(max-width:1000px){.rf-vc{display:block}.rf-vc .rf-vd,.rf-ckr .rf-vc .rf-vd{flex:none}.rf-vc .rf-wn{border-left:0;border-top:1px solid var(--ln)}}
+</style>
+<script>
+/*rf2*/
+/* ===== Fair Raffle Manager (/raffle) ===== */
+const RF={step:1,parts:[],canon:'',hash:'',ann:null,proof:null,tip:0,busy:false,ds:0,vs:0,tm:0,es:0,rs:0,locked:false,ev:null,shot:null};
+/*rf22*/const RF_TG='https://t.me/raffleann',RF_MOD=1n<<256n,RF_MAX=20000,RF_PMAX=10,RF_VER='fair-raffle-v2',RF_TAG='46524d31';
+const RF_SAMPLE='Alice\nBob\nCarol\nDave\nEve\nFrank\nGrace\nHeidi';
+const RF_IC={ok:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',x:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',na:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',clock:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',plus:'<svg class="rf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'};
+const RFT=RFL[(window.__L&&window.__L.code)||'EN']||RFL.EN;
+function rff(k){const a=arguments;return String(RFT[k]).replace(/\{(\d+)\}/g,(m,i)=>a[+i+1])}
+
+/* Converts bytes to a lowercase hex string */
+function rfHex(b){let s='';for(let i=0;i<b.length;i++)s+=(b[i]<16?'0':'')+b[i].toString(16);return s}
+
+/* Returns the SHA-256 hex digest of a text */
+async function rfSha(t){return rfHex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t))))}
+
+/* Cleans raw participant text into a canonical list */
+function rfNormalize(txt,dedupe){
+const t=String(txt||'').trim();let list=null;
+if(t.charAt(0)==='['){try{const j=JSON.parse(t);if(Array.isArray(j))list=j.map(x=>x==null?'':typeof x==='object'?JSON.stringify(x):String(x))}catch(e){}}
+if(!list)list=t.split(/\r?\n/);
+const all=list.map(x=>x.normalize('NFC').trim().replace(/^\d{1,6}\s*[.)\-\u2013\u2014]\s+/,'').trim()).filter(x=>x.length),seen=new Set(),out=[];let dup=0;
+for(const x of all){if(dedupe){if(seen.has(x)){dup++;continue}seen.add(x)}out.push(x)}
+return {list:out,dup:dup,blank:list.length-all.length,canon:JSON.stringify(out)}}
+
+/* Builds the final seed from the draw block hash and the participants hash */
+async function rfSeed(blockHash,pHash){return rfSha(blockHash+'|'+pHash)}
+
+/* Draws an unbiased integer below n from the SHA-256 chain with rejection sampling */
+async function rfRand(seed,st,n){
+const N=BigInt(n),lim=RF_MOD-RF_MOD%N;
+for(;;){const v=BigInt('0x'+await rfSha(seed+':'+st.s));st.s++;if(v<lim)return Number(v%N)}}
+
+/* Shuffles a list with Fisher-Yates driven by the seed */
+async function rfShuffle(list,seed){
+const a=list.slice(),st={s:0};
+for(let i=a.length-1;i>0;i--){const j=await rfRand(seed,st,i+1),t=a[i];a[i]=a[j];a[j]=t}
+return {order:a,steps:st.s}}
+
+/* Encodes text as unpadded base64url */
+function rfB64(s){const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+
+/* Decodes unpadded base64url back to text */
+function rfUnb64(s){let t=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const r=atob(t),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return new TextDecoder().decode(b)}
+
+/* Returns the announcement fields that the Announcement ID covers */
+function rfCfg(a){const c={v:RF_VER,participantsHash:a.participantsHash,winnersCount:a.winnersCount,prizes:a.prizes,drawBlockHeight:a.drawBlockHeight,announcedAtHeight:a.announcedAtHeight,announcedAtHash:a.announcedAtHash};if(a.title)c.title=a.title;if(a.postUrl)c.postUrl=a.postUrl;return c}
+
+/* Returns the Announcement ID, the SHA-256 of the fixed announcement fields */
+async function rfCommit(a){return rfSha(JSON.stringify(rfCfg(a)))}
+
+/* Returns the machine readable announcement data */
+function rfAnnData(a){const o={v:RF_VER,participants:a.participants,participantsHash:a.participantsHash,winnersCount:a.winnersCount,prizes:a.prizes,drawBlockHeight:a.drawBlockHeight,announcedAtHeight:a.announcedAtHeight,announcedAtHash:a.announcedAtHash,commit:a.commit};if(a.title)o.title=a.title;if(a.postUrl)o.postUrl=a.postUrl;return o}
+
+/* Builds the shareable check link for an announcement */
+const RF_SITE=/\.workers\.dev$/i.test(location.hostname)?'https://mempool.my.id':location.origin;
+function rfAnnLink(a){return RF_SITE+'/raffle?verify='+(a.code||rfB64(JSON.stringify(rfAnnData(a))))}
+
+/* Builds the shareable check link for a finished draw */
+function rfLink(p){if(RF.ann&&RF.ann.commit===p.commit&&RF.ann.code)return rfAnnLink(RF.ann);const c=Object.assign(rfAnnData(p),{drawBlockHash:p.drawBlockHash,finalSeed:p.finalSeed,winners:p.winners});return RF_SITE+'/raffle?verify='+rfB64(JSON.stringify(c))}
+
+/* Returns the public method text in the visitor language */
+function rfMethod(){return RFT.method}
+
+/* Builds the public announcement post with the draw block number */
+function rfAnnBody(a){
+const L=[RFT.anTitle];
+if(a.title)L.push(RFT.titleLbl+': '+a.title);
+L.push('','Announcement ID: '+a.commit,RFT.winnerBlock+': #'+a.drawBlockHeight,RFT.createdAfterBlock+': #'+a.announcedAtHeight+' '+a.announcedAtHash);
+if(a.postUrl)L.push(RFT.announcementPostLbl+': '+a.postUrl);
+L.push('');
+if(a.prizes.length){L.push(RFT.prizes+' ('+a.prizes.length+')');a.prizes.forEach((x,i)=>L.push((i+1)+'. '+x))}
+else L.push(RFT.numberOfWinners+': '+a.winnersCount);
+L.push('',RFT.participants2+' ('+a.participants.length+')');a.participants.forEach((x,i)=>L.push((i+1)+'. '+x));
+return L.join('\n')}
+
+/* Builds the public announcement post. The first part is exactly what the raffle code decodes to. */
+function rfAnnText(a){
+return rfAnnBody(a)+'\n\nparticipantsHash: '+a.participantsHash+'\n'+RFT.configurationHash+': '+a.cfgHash+'\n\n'+RFT.checkResult+': '+rfAnnLink(a)+'\n\n'+RFT.raffleCode+': '+a.code}
+
+/* Builds the public result report to post under the announcement */
+function rfReport(p){
+const L=[RFT.rpTitle];
+if(p.title)L.push(RFT.titleLbl+': '+p.title);
+L.push('','Announcement ID: '+p.commit,RFT.winnerBlock+': #'+p.drawBlockHeight+' '+p.drawBlockHash,'',RFT.winners+' ('+p.winners.length+')');
+p.winners.forEach((w,i)=>L.push((i+1)+'. '+w+(p.prizes.length?' - '+p.prizes[i]:'')));
+L.push('',RFT.participants2+': '+p.participants.length,'participantsHash: '+p.participantsHash,'finalSeed: '+p.finalSeed,'',RFT.checkResult+': '+rfLink(p));
+return L.join('\n')}
+
+/* Copies text and flashes the button label */
+function rfCopy(t,btn){
+const done=()=>{if(!btn)return;if(!btn.dataset.l)btn.dataset.l=btn.textContent;btn.textContent=RFT.copied;setTimeout(()=>{btn.textContent=btn.dataset.l},1600)};
+const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(fb);else fb()}
+
+/* Downloads the proof of the last draw as a JSON file */
+function rfDownload(){
+const p=RF.proof;if(!p)return;
+const b=new Blob([JSON.stringify(RF.ann&&RF.ann.commit===p.commit?rfProofObj():p,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
+a.href=u;a.download='raffle-proof-block-'+p.drawBlockHeight+'.json';document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(u),2000)}
+
+/* Reads the latest confirmed block */
+async function rfTip(){
+const bl=await gj('/v1/blocks'),b=Array.isArray(bl)?bl[0]:null;
+if(!b||!hex64(b.id)||!(b.height>=0))throw new Error('rf_block');
+RF.tip=b.height;return {height:b.height,hash:String(b.id).toLowerCase(),time:b.timestamp||0}}
+
+/* Reads the hash of the block at a height from the best chain */
+async function rfBlockInfo(h){
+const hs=String(await gtx('/block-height/'+h)).trim().toLowerCase();
+if(!hex64(hs))throw new Error('rf_block');
+const b=await gj('/block/'+hs);
+if(!b||b.height!==h)throw new Error('rf_block');
+return {hash:hs,height:h,time:b.timestamp||0}}
+
+/* Retries a network task with a short wait and a single status line */
+async function rfRetry(task,alive,say,tries){
+let last;
+for(let i=1;i<=tries;i++){
+if(!alive())throw new Error('rf_stop');
+try{return await task()}catch(e){
+last=e;
+if(e&&(e.status===404||e.status===400||e.status===429))break;
+if(i<tries){for(let s=i*3;s>0;s--){if(!alive())throw new Error('rf_stop');say(rff('retry',s,i+1,tries));await new Promise(r=>setTimeout(r,1000))}}}}
+throw last}
+
+/* Turns a network error into a short message */
+function rfErrText(e){
+if(e&&e.status===404)return RFT.thisBlockIsNot;
+if(e&&e.status===429)return RFT.tooManyRequestsWait;
+if(e&&e.message==='rf_block')return RFT.theBlockDataLooked;
+return RFT.couldNotReachThe}
+
+/* Returns a rough waiting time for a number of blocks */
+function rfEta(n){const m=Math.max(1,n)*10;return m<90?rff('etaMin',m):m<2880?rff('etaHr',Math.round(m/60)):rff('etaDay',Math.round(m/1440))}
+
+/* Returns the list of non empty prize names. A prize is the amount followed by its unit. */
+const RF_UNITS=['USD in BTC','USD in USDT','BTC','USDT','USDC'];
+const RF_UNITRE=/^(\d[\d.,]*) (USD in BTC|USD in USDT|BTC|USDT|USDC)$/;
+const rfNorm=s=>String(s==null?'':s).normalize('NFC').trim().replace(/\s+/g,' ');
+function rfCuGet(){try{return rfNorm(localStorage.getItem('rfcu')).slice(0,24)}catch(e){return ''}}
+function rfCuSet(v){try{localStorage.setItem('rfcu',rfNorm(v).slice(0,24))}catch(e){}}
+function rfAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function rfPrizes(){const b=$('rfpl');if(!b)return [];return [...b.querySelectorAll('.rf-pr')].map(r=>{const i=r.querySelector('.rf-pa'),u=r.querySelector('.rf-pu'),v=rfNorm(i.value);if(!v)return '';const n=u?rfNorm(u.value):'';return n?v+' '+n:v}).filter(x=>x.length)}
+
+/* True when a prize with a chosen unit has an amount that is not a number */
+function rfPzBad(){const b=$('rfpl'),s=$('rfwu');if(!b||!s||s.value==='CUSTOM')return false;return [...b.querySelectorAll('.rf-pa')].some(i=>{const v=i.value.trim();return !!v&&!/^\d[\d.,]*$/.test(v)})}
+
+/* Builds one prize row, amount, unit and the remove button. The unit follows the unit chosen next to the winner count, CUSTOM is typed by hand. */
+function rfPzRow(){const s=$('rfwu'),c=!s||s.value==='CUSTOM',uv=c?rfCuGet():s.value;return '<div class="rf-pr"><b></b><input class="rf-pa" type="text" inputmode="'+(c?'text':'decimal')+'" maxlength="'+(c?80:30)+'" placeholder="'+(c?RFT.example100000Sat:RFT.pzAmount)+'" autocomplete="off" aria-label="'+RFT.prizeName+'"><input class="rf-pu" type="text" maxlength="24" value="'+rfAttr(uv)+'"'+(c?' placeholder="'+RFT.pzUnitPh+'"':' readonly tabindex="-1" placeholder=""')+' autocomplete="off" aria-label="'+RFT.pzUnit+'"><button type="button" class="rf-x" data-rf="pzdel" aria-label="'+RFT.removePrize+'" title="'+RFT.removePrize+'">'+RF_IC.x+'</button></div>'}
+
+/* Locks the unit field of a row for a chosen unit and frees it for CUSTOM */
+function rfPzLock(r){const s=$('rfwu'),i=r.querySelector('.rf-pa'),u=r.querySelector('.rf-pu');if(!s||!i||!u)return;const c=s.value==='CUSTOM';u.readOnly=!c;u.tabIndex=c?0:-1;u.placeholder=c?RFT.pzUnitPh:'';i.maxLength=c?80:30;i.placeholder=c?RFT.example100000Sat:RFT.pzAmount;i.setAttribute('inputmode',c?'text':'decimal')}
+
+/* The unit next to the winner count changed. A chosen unit fills every row, CUSTOM brings back the last custom unit that was typed and saved. */
+function rfWuChange(){const s=$('rfwu'),b=$('rfpl');if(!s||!b)return;[...b.querySelectorAll('.rf-pr')].forEach(r=>{const u=r.querySelector('.rf-pu');if(!u)return;if(s.value!=='CUSTOM')u.value=s.value;else if(RF_UNITS.indexOf(u.value)>=0)u.value=rfCuGet();rfPzLock(r)})}
+
+/* After prizes are put back, one shared unit is selected again, mixed units become CUSTOM so nothing is lost */
+function rfWuDetect(){const s=$('rfwu'),b=$('rfpl');if(!s||!b)return;const us=[...b.querySelectorAll('.rf-pu')].map(u=>u.value);s.value=us.length&&RF_UNITS.indexOf(us[0])>=0&&us.every(x=>x===us[0])?us[0]:'CUSTOM';[...b.querySelectorAll('.rf-pr')].forEach(rfPzLock)}
+
+/* Puts a saved prize text back into a prize row */
+function rfPzSet(r,v){const i=r.querySelector('.rf-pa'),u=r.querySelector('.rf-pu'),m=RF_UNITRE.exec(String(v||''));if(m){i.value=m[1];if(u)u.value=m[2]}else{i.value=String(v||'');if(u)u.value=''}}
+
+/* Empty state of the Check tab, a big demo wheel that lands on sample names, animated lines and three steps. The names are samples only. */
+const RF_WN=['Alice','Dave','Mia','Noah','Liam','Eva','Zoe','Omar'];
+function rfWheel(){const n=8,c=60,r=58,P=[],X=[];for(let k=0;k<n;k++){const a0=k*2*Math.PI/n-Math.PI/2,a1=(k+1)*2*Math.PI/n-Math.PI/2;P.push('<path class="rf-s'+(k%4)+'" d="M60 60L'+(c+r*Math.cos(a0)).toFixed(2)+' '+(c+r*Math.sin(a0)).toFixed(2)+'A'+r+' '+r+' 0 0 1 '+(c+r*Math.cos(a1)).toFixed(2)+' '+(c+r*Math.sin(a1)).toFixed(2)+'Z"/>');X.push('<text class="rf-wt" transform="rotate('+(k*45+22.5-90)+' 60 60)" x="108" y="62.4" text-anchor="end">'+RF_WN[k]+'</text>')}return '<div class="rf-wl2" aria-hidden="true"><i class="rf-pt"></i><svg viewBox="0 0 120 120">'+P.join('')+X.join('')+'<circle class="rf-hb2" cx="60" cy="60" r="9"/></svg></div>'}
+function rfCkEmpty(){return rfWheel()+'<p class="rf-wn2" aria-hidden="true">'+[2,5,7,0].map(k=>'<span>'+RFT.ckWin+' <b>'+RF_WN[k]+'</b></span>').join('')+'</p><p class="rf-ca">'+[RFT.ckA1,RFT.ckA2,RFT.ckA3,RFT.ckA4].map(t=>'<span>'+t+'</span>').join('')+'</p><ul class="rf-cs">'+[RFT.ckS1,RFT.ckS2,RFT.ckS3].map((t,i)=>'<li><i>'+(i+1)+'</i>'+t+'</li>').join('')+'</ul><p class="rf-hp">'+RFT.ckDemo+' '+RFT.ckEmpty+'</p><div class="rf-pq" id="rfpq"></div>'}
+
+/* A raffle is only drawn soon after its block. Later than RF_GRACE blocks it is cancelled, so an announcement cannot be picked after the result is known. */
+const RF_GRACE=6,RF_GH='mempoolmyid/raffle';
+function rfExp(a){return !RF.proof&&RF.tip>0&&RF.tip-a.drawBlockHeight>RF_GRACE}
+
+/* Marks saved raffles that can no longer be drawn */
+let rfHfT=0;
+async function rfHistFlag(){
+const l=rfHistGet();if(!l||!l.length)return;
+const need=l.filter(x=>!x.proof);if(!need.length)return;
+let tip=RF.tip;
+if(!tip||Date.now()-rfHfT>30000){try{tip=(await rfTip()).height;rfHfT=Date.now()}catch(e){if(!tip)return}}
+for(const x of need){
+try{
+let d=x.d;if(!(d>0))d=(await rfDecode(x.code)).drawBlockHeight;
+if(tip-d<=RF_GRACE)continue;
+const bt=document.querySelector('#rfhl [data-hid="'+x.id+'"]'),li=bt&&bt.closest('li'),sp=li&&li.querySelector('.rf-hp');
+if(sp&&sp.textContent.indexOf(RFT.cxBadge)<0)sp.textContent+=' - '+RFT.cxBadge
+}catch(e){}}}
+
+/* What the check proves and what it does not, plus ways to check outside this site */
+const RF_PY=`import base64, hashlib, json, sys, urllib.request, zlib
+
+def sha(s): return hashlib.sha256(s.encode("utf-8")).hexdigest()
+def dump(x): return json.dumps(x, separators=(",", ":"), ensure_ascii=False)
+
+# python verify.py FILE_OR_RAFFLE_CODE [DRAW_BLOCK_HASH]
+src = sys.argv[1]
+code = src if src.startswith("MMID1.") else json.load(open(src, encoding="utf-8"))["raffleCode"]
+b = code[6:]
+b += "=" * (-len(b) % 4)
+j = json.loads(zlib.decompress(base64.urlsafe_b64decode(b), -15).decode("utf-8"))
+p = j["p"]
+ph = sha(dump(p))
+cfg = {"v": j["v"], "participantsHash": ph, "winnersCount": j["w"], "prizes": j["z"], "drawBlockHeight": j["d"], "announcedAtHeight": j["a"], "announcedAtHash": j["h"]}
+if j.get("t"): cfg["title"] = j["t"]
+if j.get("u"): cfg["postUrl"] = j["u"]
+print("Announcement ID", sha(dump(cfg)))
+if len(sys.argv) > 2:
+    bh = sys.argv[2]
+else:
+    req = urllib.request.Request("https://mempool.space/api/block-height/%d" % j["d"], headers={"User-Agent": "raffle-verify"})
+    bh = urllib.request.urlopen(req).read().decode()
+bh = bh.strip().lower()
+seed = sha(bh + "|" + ph)
+MOD = 1 << 256
+a, st = p[:], 0
+for i in range(len(a) - 1, 0, -1):
+    n = i + 1
+    lim = MOD - MOD % n
+    while True:
+        v = int(sha(seed + ":" + str(st)), 16)
+        st += 1
+        if v < lim: break
+    k = v % n
+    a[i], a[k] = a[k], a[i]
+print("Draw block hash", bh)
+print("finalSeed", seed)
+for n, w in enumerate(a[:j["w"]], 1): print(n, w, j["z"][n - 1] if j["z"] else "")`;
+function rfTrust(){return '<div class="rf-cd"><h3>'+RFT.limTitle+'</h3><ul class="rf-3p"><li>'+RFT.limOk+'</li><li>'+RFT.limNo1+'</li><li>'+RFT.limNo2+'</li><li>'+RFT.limNo3+'</li></ul></div>'
++'<div class="rf-cd"><h3>'+RFT.tpTitle+'</h3><p class="rf-hp">'+RFT.tpHelp+'</p><details class="rf-dt"><summary>'+RFT.tpScript+'</summary><p class="rf-hp">'+RFT.tpScriptHelp+'</p><pre class="rf-pre">'+esc(RF_PY)+'</pre></details></div>'}
+
+/* Links to check one finished draw at third parties */
+function rf3p(p){const g='https://github.com/'+RF_GH+'/',pa='raffles/'+p.drawBlockHeight+'/'+p.commit+'.json',L=(u,t)=>'<li><a class="lk" href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a></li>';
+return '<div class="rf-h">'+RFT.tpTitle+'</div><p class="rf-hp">'+RFT.tpHelp+'</p><ul class="rf-3p">'+L('https://mempool.space/block/'+p.drawBlockHash,RFT.tpBlock)+L('https://blockstream.info/block/'+p.drawBlockHash,RFT.tpBlock2)+L(g+'blob/main/'+pa,RFT.tpGh)+L(g+'commits/main/'+pa,RFT.tpHist)+'</ul>'}
+
+/* Renumbers the prize rows and limits them to the maximum */
+function rfPzNum(){
+const b=$('rfpl');if(!b)return;
+[...b.children].forEach((r,i)=>{r.querySelector('b').textContent=i+1});
+const a=$('rfpa');if(a)a.disabled=b.children.length>=RF_PMAX;
+const m=$('rfpm');if(m)m.hidden=b.children.length<RF_PMAX}
+
+/* Keeps the winner count in step with the prize list */
+function rfWinSync(){const z=$('rfpz'),w=$('rfw');if(!z||!w)return;const ub=$('rfwub');if(ub)ub.hidden=!z.checked;w.disabled=z.checked;if(z.checked)w.value=Math.max(1,rfPrizes().length);rfFmt()}
+
+/* Builds the post format with the draw block, the prizes or the winner count. The system finds the block number in the post. */
+function rfFmt(){
+const p=$('rffm'),c=$('rffc');if(!p)return;
+const bn=parseInt(($('rfb')||{}).value,10),ok=bn>=1&&bn<=9999999,ttl=String(($('rft')||{}).value||'').normalize('NFC').trim().replace(/\s+/g,' ');
+const z=$('rfpz'),pr=z&&z.checked?rfPrizes():[],wn=pr.length||parseInt(($('rfw')||{}).value,10)||1;
+const L=[RFT.anTitle];if(ttl)L.push(RFT.titleLbl+': '+ttl);
+L.push('',RFT.winnerBlock+': #'+(ok?bn:'...'));
+if(pr.length){L.push(RFT.prizes+' ('+pr.length+')');pr.forEach((x,i)=>L.push((i+1)+'. '+x))}else L.push(RFT.numberOfWinners+': '+wn);
+L.push('',rff('fmLine',RF_SITE+'/raffle'));
+RF.fm=L.join('\n');p.textContent=RF.fm;if(c)c.disabled=!ok}
+
+/* Turns the optional prize list on or off */
+function rfPzToggle(){
+const z=$('rfpz'),b=$('rfpb'),l=$('rfpl');if(!z||!b||!l)return;
+b.hidden=!z.checked;
+if(z.checked&&!l.children.length){l.insertAdjacentHTML('beforeend',rfPzRow());rfPzNum()}
+rfWinSync();rfDirty()}
+
+/* Shows the entry counter above the participant box */
+function rfKind(){
+const t=$('rfp'),k=$('rfk'),d=$('rfd');if(!t||!k)return;
+const r=rfNormalize(t.value,!!(d&&d.checked)),n=r.list.length;
+k.textContent=n?(r.dup?rff('cntDup',f(n),f(r.dup)):n===1?RFT.cnt1:rff('cnt',f(n))):RFT.noEntriesYet;
+k.className='opd-k'+(n?' on':'')}
+
+/* Loads the latest block height and fills a default draw block */
+async function rfTipLoad(){
+const el=$('rftp');if(!el)return;
+try{
+const t=await rfTip(),e=$('rftp'),b=$('rfb');if(!e)return;
+e.innerHTML=''+RFT.latestBlockRightNow+' <b class="mono">#'+f(t.height)+'</b>';
+if(b&&!b.value){b.value=t.height+6;rfDirty()}
+}catch(e){const x=$('rftp');if(x)x.textContent=RFT.theLatestBlockCould}}
+
+/* Marks the announcement as outdated when the settings change after locking */
+function rfDirty(){
+if(!RF.ann||RF.locked)return;
+RF.es++;RF.ev=null;RF.shot=null;
+RF.ann=null;RF.proof=null;RF.hash='';
+clearInterval(RF.tm);RF.tm=0;
+const a=$('rfao'),d=$('rfdo'),o=$('rflo');
+if(a)a.innerHTML='';if(d)d.innerHTML='';
+if(o)o.innerHTML='<div class="rf-nt">'+RFT.settingsChangedLockAgain+'</div>';
+rfSteps()}
+
+/* Updates the progress steps */
+function rfSteps(){
+document.querySelectorAll('.rf-tb button').forEach(b=>{const on=(b.dataset.t==='check')===(RF.step===4);b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+const sp=$('rfst');if(sp)sp.hidden=RF.step===4;
+document.querySelectorAll('.rf-sp li').forEach(li=>{
+const n=+li.dataset.rs,dn=n===1?!!RF.ann:n===2?!!RF.ann&&(RF.step>2||!!RF.proof):n===3?!!RF.proof:false,on=n===RF.step,b=li.querySelector('button');
+li.classList.toggle('on',on);li.classList.toggle('dn',dn&&!on);
+b.disabled=(n===2||n===3)&&!RF.ann;
+b.setAttribute('aria-current',on?'step':'false');
+b.querySelector('.rf-sn').innerHTML=dn&&!on?RF_IC.ok:String(n)})}
+
+/* Opens one step of the manager */
+function rfGo(n,quiet){
+if((n===2||n===3)&&!RF.ann)n=1;
+RF.step=n;if(n<4)RF.cs=n;
+document.querySelectorAll('.rf-pn').forEach(p=>{p.hidden=+p.dataset.rs!==n});
+rfSteps();
+if(n===3)rfDrawView();else{clearInterval(RF.tm);RF.tm=0}
+if(n===1)rfTipLoad();
+if(n===4){rfPqLoad();rfPqTick()}
+const h=$('rftb');if(!quiet&&h&&h.scrollIntoView)h.scrollIntoView({block:'start',behavior:'smooth'})}
+
+/* Locks the list and the draw block, then shows the public announcement */
+async function rfLock(){
+const ta=$('rfp'),o=$('rflo'),bt=$('rflk');if(!ta||!o||!bt||RF.busy)return;
+const dd=$('rfd').checked,r=rfNormalize(ta.value,dd),pz=$('rfpz').checked,pr=pz?rfPrizes():[],wn=pz?pr.length:parseInt($('rfw').value,10),T=parseInt($('rfb').value,10);
+const ttl=($('rft')?$('rft').value:'').normalize('NFC').trim().replace(/\s+/g,' '),pu=($('rfu')?$('rfu').value:'').trim();
+const er=m=>{o.innerHTML='<div class="xer">'+m+'</div>'};
+if(!r.list.length)return er(RFT.addAtLeastOne);
+if(r.list.length>RF_MAX)return er(rff('tooMany',f(RF_MAX)));
+if(pz&&rfPzBad())return er(RFT.pzBad);
+if(pz&&!pr.length)return er(RFT.fillInAtLeast);
+if(!(wn>=1)||wn>r.list.length)return er(rff('badWin',f(r.list.length)));
+if(!(T>=1)||T>9999999)return er(RFT.enterAValidDraw);
+if(ttl.length>80)return er(RFT.titleTooLong);
+if(pu&&!/^https:\/\/(www\.)?(bitcointalk\.org|altcoinstalks\.com|welifecrypto\.com|t\.me|telegram\.me)\/[^\s<>"']{2,280}$/i.test(pu))return er(RFT.pfBadUrl);
+const say=t=>{o.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(t)+'</div>'};
+RF.busy=true;bt.disabled=true;say(RFT.readingTheLatestBlock);
+try{
+const tip=await rfRetry(rfTip,()=>true,say,3);
+if(T<=tip.height){er(rff('pastBlock',f(T),f(tip.height)));return}
+const cj={f:'MMID1',v:RF_VER,p:r.list,w:wn,z:pr,d:T,a:tip.height,h:tip.hash};
+if(ttl)cj.t=ttl;if(pu)cj.u=pu;
+if(!rfValid(cj)){er(RFT.mmLockBad);return}
+const a=await rfBuild(cj),h=a.participantsHash;
+if(a.code.length-RF_CODE.length>RF_CMAX||new TextEncoder().encode(JSON.stringify(rfCanon(a))).length>RF_DMAX){er(RFT.mmLockBig);return}
+RF.parts=r.list;RF.canon=r.canon;RF.hash=h;RF.ann=a;RF.proof=null;RF.ev=null;RF.shot=null;
+rfHistSave(a);
+o.innerHTML='';rfAnnView();rfGo(2);rfBotSend(a)
+}catch(e){er(esc(rfErrText(e)))}
+finally{RF.busy=false;bt.disabled=false}}
+
+/* Shows the announcement, the post text and the ways to prove it */
+function rfAnnView(){
+const a=RF.ann,o=$('rfao');if(!o||!a)return;
+const link=rfAnnLink(a),pay=RF_TAG+a.commit,kv=(k,v,h)=>'<div class="rf-kv"><span>'+k+'</span>'+(h||'<code class="mono">'+esc(v)+'</code>')+cpBtn(v)+'</div>';
+o.innerHTML=(a.title?'<div class="rf-vt"><span>'+RFT.raffleTitleLbl+'</span><h3>'+esc(a.title)+'</h3></div>':'')+'<div class="rf-sm"><div class="rf-tl"><span>'+RFT.participants2+'</span><b>'+f(a.participants.length)+'</b></div><div class="rf-tl"><span>'+(a.prizes.length?RFT.prizes:RFT.winners)+'</span><b>'+f(a.winnersCount)+'</b></div><div class="rf-tl hl"><span>'+RFT.winnerBlock+'</span><b class="mono">#'+f(a.drawBlockHeight)+'</b></div></div>'
++'<div class="rf-box">'+kv(RFT.announcementId,a.commit)+kv(RFT.configurationHash,a.cfgHash)+kv('participantsHash',a.participantsHash)
++'<div class="rf-kv"><span>'+RFT.createdAfterBlock+'</span><a class="lk mono" href="/block/'+esc(a.announcedAtHash)+'">#'+f(a.announcedAtHeight)+'</a></div></div>'
++(a.prizes.length?'<div class="rf-h">'+RFT.prizeList+'</div><ol class="rf-wl">'+a.prizes.map((x,i)=>'<li><span class="rf-n">'+(i+1)+'</span><span class="rf-w">'+esc(x)+'</span></li>').join('')+'</ol>':'')
++'<div id="rfbot" class="rf-out" aria-live="polite"></div>'+'<div class="rf-h">'+RFT.announcementText+'</div><p class="rf-hp">'+RFT.copyThisTextAnd+'</p>'
++'<div class="opd-ac"><button type="button" class="btn" data-rf="cpann">'+RFT.copyAnnouncement+'</button><button type="button" class="obt" data-rf="cpcode">'+RFT.copyRaffleCode+'</button><button type="button" class="obt" data-rf="cplink">'+RFT.copyCheckLink+'</button></div>'
++(link.length>8000?'<p class="rf-hp">'+RFT.theCheckLinkIs+'</p>':'')
++'<pre class="rf-pre">'+esc(rfAnnText(a))+'</pre>'
++'<div class="rf-h">'+RFT.announcementProof+'</div><p class="rf-hp">'+RFT.toMakeTheAnnouncement+'</p>'
++'<div class="rf-pf"><div class="rf-cd"><span class="rf-bd">1</span><h3>'+RFT.postInAPublic+'</h3><p>'+RFT.postTheAnnouncementText2+'</p></div>'
++'<div class="rf-cd"><span class="rf-bd">2</span><h3>'+RFT.anchorInBitcoin+'</h3><p>'+RFT.optionalAndTheStrongest+'</p>'+kv(RFT.opReturnDataHex,pay)+'<p class="rf-hp">'+RFT.itHoldsTheTag+' <a class="lk" href="/opreturn">OP_RETURN Decoder</a>.</p></div>'
++'<div class="rf-cd"><span class="rf-bd">3</span><h3>'+RFT.witnesses+'</h3><p>'+RFT.askOneOrTwo+'</p></div></div>'
++'<div id="rfev" class="rf-ev"></div>'+'<div class="opd-ac"><button type="button" class="btn" data-rf="step" data-rs="3">'+RFT.continueToTheDraw+'</button><button type="button" class="obt" data-rf="step" data-rs="1">'+RFT.changeSettings+'</button></div>';rfEvView();rfBotView()}
+
+/* Builds the block status card for the draw step */
+function rfBlockCard(){
+const a=RF.ann,T=a.drawBlockHeight,tip=RF.tip,rdy=tip>=T,ex=rfExp(a),rem=T-tip,span=Math.max(1,T-a.announcedAtHeight),pc=Math.max(0,Math.min(100,Math.round((tip-a.announcedAtHeight)/span*100))),st=ex?' bad':rdy?' ok':'';
+return '<div class="rf-bk'+st+'"><div class="rf-bt"><div><span class="rf-lb">'+RFT.drawBlock+'</span><b class="rf-bn mono">#'+f(T)+'</b></div><span class="rf-bs'+st+'">'+(ex?RFT.cxBadge:rdy?RFT.mined:RFT.waitingForBlock)+'</span></div>'
++'<div class="rf-pg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div>'
++'<p class="rf-bm">'+(tip>0?(ex?rff('cxText',f(T),f(RF_GRACE))+' '+RFT.cxHint:rdy?rff('bmReady',f(tip)):rff('bmWait',f(tip),f(rem),rfEta(rem))):RFT.readingTheLatestBlock)+'</p></div>'}
+
+/* Refreshes the block card and the draw button */
+function rfBlockUp(){
+const el=$('rfbk'),b=$('rfrun');if(!el||!RF.ann)return;
+el.innerHTML=rfBlockCard();
+if(b&&!RF.busy)b.disabled=RF.tip<RF.ann.drawBlockHeight||rfExp(RF.ann)}
+
+/* Polls the latest block while the draw step is open */
+async function rfTick(){
+if(!$('rfbk')||RF.step!==3||!RF.ann){clearInterval(RF.tm);RF.tm=0;return}
+try{await rfTip()}catch(e){return}
+rfBlockUp()}
+
+/* Builds the draw step */
+function rfDrawView(){
+const o=$('rfdo');if(!o)return;
+if(!RF.ann){o.innerHTML='<div class="rf-em"><p>'+RFT.theParticipantListIs+'</p><button type="button" class="btn" data-rf="step" data-rs="1">'+RFT.backToSetup+'</button></div>';return}
+o.innerHTML='<p class="rf-tx">'+RFT.theDrawUsesThe+'</p><div id="rfbk">'+rfBlockCard()+'</div>'
++'<div class="opd-ac"><button type="button" class="btn" id="rfrun" data-rf="draw"'+(RF.tip>=RF.ann.drawBlockHeight&&!rfExp(RF.ann)?'':' disabled')+'>'+RFT.runTheDraw+'</button><button type="button" class="obt" data-rf="step" data-rs="2">'+RFT.viewAnnouncement+'</button></div>'
++'<div id="rfdr" class="rf-out" aria-live="polite">'+(RF.proof?rfResult(RF.proof)+'<div id="rfwbot" class="rf-out" aria-live="polite"></div>':'')+'</div>';
+rfWinView();
+clearInterval(RF.tm);RF.tm=setInterval(rfTick,20000);rfTick()}
+
+/* Builds the winner list, with prizes when they are set */
+function rfWinList(w,pz){return '<ol class="rf-wl">'+w.map((x,i)=>'<li><span class="rf-n">'+(i+1)+'</span><span class="rf-w">'+esc(x)+'</span>'+(pz&&pz[i]?'<span class="rf-pc">'+esc(pz[i])+'</span>':'')+'</li>').join('')+'</ol>'}
+
+/* Builds the result view with winners and the audit package */
+function rfResult(p){
+const link=rfLink(p),full=p.shuffledParticipants.map((w,i)=>(i+1)+'. '+w).join('\n');
+const kv=(k,v,h)=>'<div class="rf-kv"><span>'+k+'</span>'+(h||'<code class="mono">'+esc(v)+'</code>')+cpBtn(v)+'</div>';
+const bl='<a class="lk mono" href="/block/'+esc(p.drawBlockHash)+'">';
+return '<div class="rf-vc ok"><div class="rf-vd ok"><span class="rf-vi">'+RF_IC.ok+'</span><div><b>'+RFT.drawComplete+'</b><p>'+rff('doneSub',f(p.drawBlockHeight))+'</p></div></div>'+rfWinCard(p.winners,p.prizes)+'</div>'
++'<div class="opd-ac"><button type="button" class="btn" data-rf="rep">'+RFT.copyResultReport+'</button><button type="button" class="obt" data-rf="dl">'+RFT.downloadProofJson+'</button><button type="button" class="obt" data-rf="lnk">'+RFT.copyCheckLink+'</button><button type="button" class="obt" data-rf="toverify">'+RFT.verifyNow+'</button></div>'
++(link.length>8000?'<p class="rf-hp">'+RFT.theCheckLinkIs2+'</p>':'')
++'<div class="rf-h">'+RFT.auditData+'</div><div class="rf-box">'+kv(RFT.announcementId,p.commit)+kv('participantsHash',p.participantsHash)
++kv('drawBlockHeight',String(p.drawBlockHeight),bl+f(p.drawBlockHeight)+'</a>')+kv('drawBlockHash',p.drawBlockHash,bl+esc(p.drawBlockHash)+'</a>')+kv('finalSeed',p.finalSeed)+'</div>'
++rf3p(p)+'<details class="rf-dt"><summary>'+RFT.fullShuffledOrder+'</summary><pre class="rf-pre">'+esc(full)+'</pre></details>'
++'<ul class="opd-ci"><li>'+RFT.postTheResultReport2+'</li><li>'+RFT.thisResultStaysThe+'</li></ul>'}
+
+/* Runs the draw from the locked announcement and the draw block */
+async function rfDraw(){
+const o=$('rfdr'),b=$('rfrun'),a=RF.ann;if(!o||!b||RF.busy||!a)return;
+const my=++RF.ds,alive=()=>my===RF.ds,say=t=>{if(alive())o.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(t)+'</div>'};
+RF.busy=true;b.disabled=true;say(RFT.readingTheDrawBlock);
+try{
+try{await rfTip()}catch(e){}
+if(!alive())return;
+if(rfExp(a)){o.innerHTML='<div class="xer">'+rff('cxText',f(a.drawBlockHeight),f(RF_GRACE))+' '+RFT.cxHint+'</div>';rfBlockUp();return}
+const bi=await rfRetry(()=>rfBlockInfo(a.drawBlockHeight),alive,say,3);
+if(!alive())return;
+say(RFT.shufflingParticipants);
+const seed=await rfSeed(bi.hash,a.participantsHash),sh=await rfShuffle(a.participants,seed);
+if(!alive())return;
+const p={version:RF_VER,generatedAt:new Date().toISOString(),commit:a.commit,title:a.title||'',postUrl:a.postUrl||'',participants:a.participants,participantsHash:a.participantsHash,winnersCount:a.winnersCount,prizes:a.prizes,announcedAtHeight:a.announcedAtHeight,announcedAtHash:a.announcedAtHash,drawBlockHeight:a.drawBlockHeight,drawBlockHash:bi.hash,finalSeed:seed,shuffledParticipants:sh.order,winners:sh.order.slice(0,a.winnersCount)};
+RF.proof=p;o.innerHTML=rfResult(p)+'<div id="rfwbot" class="rf-out" aria-live="polite"></div>';rfSteps();rfHistSave(a,{proof:rfProofSlim(p)});rfWinSend(a);rfShotRefresh().then(()=>{if(RF.shot)rfEvView()}).catch(()=>{})
+}catch(e){
+if(!alive()||(e&&e.message==='rf_stop'))return;
+o.innerHTML='<div class="xer">'+esc(rfErrText(e))+'</div><div class="opd-ac"><button type="button" class="btn" data-rf="draw">'+RFT.tryAgain+'</button></div>'
+}finally{if(alive()){RF.busy=false;b.disabled=(RF.tip<a.drawBlockHeight||rfExp(a))&&!RF.proof}}}
+
+/* Reads pasted data as a proof, an announcement or a plain participant list */
+function rfParse(txt){
+const t=String(txt||'').trim();if(!t)return null;
+let o=null;
+if(t.charAt(0)==='{'){try{o=JSON.parse(t)}catch(e){}}
+if(!o){const i=t.indexOf('{"v":"fair-raffle-v');
+if(i>=0){let n=0;for(let j=t.lastIndexOf('}');j>i&&n<80&&!o;j=t.lastIndexOf('}',j-1),n++){try{o=JSON.parse(t.slice(i,j+1))}catch(e){}}}}
+if(o&&typeof o==='object'&&!Array.isArray(o))return {kind:o.finalSeed?'proof':'ann',o:o};
+return {kind:'list',o:null,t:t}}
+
+/* Checks an OP_RETURN anchor transaction for the Announcement ID */
+async function rfAnchor(tx,commit,dh){
+if(!hex64(tx))return ['bad',RFT.theAnchorTxidIs];
+if(!hex64(commit))return ['na',RFT.theDataHasNo2];
+let t;try{t=await gj('/tx/'+tx)}catch(e){return e&&e.status===404?['bad',RFT.theAnchorTransactionWas]:['na',RFT.theAnchorTransactionData]}
+const want=RF_TAG+commit,ok=Array.isArray(t.vout)&&t.vout.some(v=>v&&v.scriptpubkey_type==='op_return'&&String(v.scriptpubkey||'').toLowerCase().indexOf(want)>=0);
+if(!ok)return ['bad',RFT.theTransactionHasNo];
+const st=t.status||{};
+if(!st.confirmed)return ['bad',RFT.theAnchorTransactionIs];
+if(!(st.block_height<dh))return ['bad',rff('anchLate',f(st.block_height))];
+return ['ok',rff('anchOk',f(st.block_height))]}
+
+/* Shows the result of a check */
+function rfWinCard(w,pz){return '<div class="rf-wn"><div class="rf-wh"><b>'+(pz&&pz.length?RFT.winnersAndPrizes:RFT.winners)+'</b><span>'+f(w.length)+'</span></div>'+rfWinList(w,pz)+'</div>'}
+function rfVerdict(o,rows,cls,title,sub,win,pz,retry,top,mid,rest,px,side){
+const G=[['a',RFT.announcement],['b',RFT.block],['c',RFT.result]],IC={ok:RF_IC.ok,bad:RF_IC.x,na:RF_IC.na};
+const chk=G.map(g=>{const r=rows.filter(x=>x[0]===g[0]);return r.length?'<div class="rf-gc"><div class="rf-gt">'+g[1]+'</div><ul class="rf-ct">'+r.map(x=>'<li><span class="rf-ci '+x[1]+'">'+IC[x[1]]+'</span><div><b>'+x[2]+'</b><p>'+esc(x[3])+'</p></div></li>').join('')+'</ul></div>':''}).join('');
+const bn='<div class="rf-vd '+cls+'"><span class="rf-vi">'+(cls==='ok'?RF_IC.ok:cls==='bad'?RF_IC.x:RF_IC.clock)+'</span><div><b>'+title+'</b><p>'+sub+'</p></div>'+(side||'')+'</div>';
+const vc=win?'<div class="rf-vc '+cls+'">'+bn+rfWinCard(win,pz)+'</div>':bn;
+o.innerHTML=(top||'')+(px?'<div class="rf-xc"><div class="rf-xw"><div class="rf-xl">'+vc+(mid||'')+'</div>'+px+'</div></div>':vc+(mid||''))
++(chk?'<div class="rf-h">'+RFT.checksHead+'</div><div class="rf-cg">'+chk+'</div>':'')
++(retry?'<div class="opd-ac"><button type="button" class="btn" data-rf="verify">'+RFT.checkAgain+'</button></div>':'')
++(rest||'')}
+
+/*rf21*/
+/* Checks the latest block every 20 seconds and runs the check again once the draw block is mined. It draws nothing while it waits */
+function rfPendWatch(alive,dh){
+clearTimeout(RF.pw);
+RF.pw=setTimeout(async()=>{
+if(!alive()||!$('rfvo'))return;
+let t=null;try{t=await rfTip()}catch(e){}
+if(!alive()||!$('rfvo'))return;
+{const cb=$('rfcb');if(cb&&t)cb.textContent='#'+f(t.height)}
+if(t&&t.height>=dh){if($('rfv'))rfVerify();return}
+rfPendWatch(alive,dh)},20000)}
+
+/*rf20*/
+/* rf20 hemat kuota: cek post maksimal 5 per kunjungan, hasil disimpan 30 menit di browser, daftar dimuat ulang tiap 5 menit dan berhenti saat tab tersembunyi. */
+/* Raffles that still wait for their winner block. The Worker reads them from the public GitHub archive. A row leaves the list once its block is mined. */
+const RF_PQCHK=5;
+function rfPqCache(id,st){
+try{const m=JSON.parse(localStorage.getItem('rfpqj')||'{}'),n=Date.now();
+if(st){m[id]=[st,n];for(const k in m)if(!m[k]||n-m[k][1]>1800000)delete m[k];localStorage.setItem('rfpqj',JSON.stringify(m));return ''}
+const v=m[id];return v&&n-v[1]<1800000?v[0]:''}catch(e){return ''}}
+function rfPqSt(s){return s==='LATER'?['',RFT.pqOpen]:s==='VERIFIED'?['ok',RFT.pqV]:s==='FAILED'?['bad',RFT.pqF]:s==='NEEDS REVIEW'?['na',RFT.pqR]:s==='NONE'?['',RFT.pqNoPost]:['',RFT.pqChecking]}
+function rfPqSrc(){const g='https://github.com/'+RF_GH+'/';return '<p class="rf-hp">'+esc(RFT.pqSrc)+' <a class="lk" href="'+g+'tree/main/raffles" target="_blank" rel="noopener noreferrer">'+esc(RFT.pqLink)+'</a></p>'}
+function rfPqDraw(){
+const box=$('rfpq'),d=RF.pq;if(!box||!d)return;
+const g='https://github.com/'+RF_GH+'/',rows=d.list.filter(x=>x.block>d.tip),now=Math.floor(Date.now()/1000),hd='<div class="rf-h">'+esc(RFT.pqTitle)+'</div>';
+if(!rows.length&&!d.more){box.innerHTML=hd+'<div class="rf-nt">'+esc(RFT.pqNone)+'</div>'+rfPqSrc();return}
+/*rf24*/const tr=rows.map(x=>{
+const st=rfPqSt(x.postUrl?((RF.pqj||{})[x.id]||((RF.pqn||0)>=RF_PQCHK?'LATER':'')):'NONE'),bd='<span class="rf-pb '+st[0]+'">'+esc(st[1])+'</span>',n=x.block-d.tip;
+return '<tr><td><a class="lk" href="'+esc(location.pathname)+'?verify='+x.id+'&amp;b='+x.block+'">'+esc(x.title||x.id.slice(0,12))+'</a></td>'
++'<td><b class="mono">#'+f(x.block)+'</b><span class="rf-hp">'+esc(RFT.estimated+' '+rfTime(now+n*600)+' - '+rff('pqLeft',f(n)))+'</span></td>'
++'<td><a class="lk" href="'+g+'blob/main/raffles/'+x.block+'/'+x.id+'.json" target="_blank" rel="noopener noreferrer">'+x.block+'</a></td>'
++'<td>'+(x.postUrl?'<a href="'+esc(x.postUrl)+'" target="_blank" rel="noopener noreferrer nofollow">'+bd+'</a>':bd)+'</td></tr>'}).join('');
+box.innerHTML=hd+(rows.length?'<div class="rf-pqw"><table><thead><tr><th>'+esc(RFT.pqName)+'</th><th>'+esc(RFT.pqMine)+'</th><th>'+esc(RFT.pqGh)+'</th><th>'+esc(RFT.pqPost)+'</th></tr></thead><tbody>'+tr+'</tbody></table></div>':'')
++(d.more>0?'<p class="rf-hp">'+esc(rff('pqMore',f(d.more)))+'</p>':'')+rfPqSrc()}
+/* Checks the announcement post of each listed raffle, one by one. The result is kept for this visit. */
+async function rfPqJudge(my){
+RF.pqj=RF.pqj||{};
+for(const x of (RF.pq?RF.pq.list:[])){
+if(!x.postUrl||RF.pqj[x.id])continue;
+const k=rfPqCache(x.id);if(k){RF.pqj[x.id]=k;continue}
+if((RF.pqn||0)>=RF_PQCHK)break;
+if(my!==RF.pql||!$('rfpq'))return;
+RF.pqn=(RF.pqn||0)+1;
+let st='NEEDS REVIEW';
+try{
+const a={commit:x.id,title:x.title,postUrl:x.postUrl,drawBlockHeight:x.block,announcedAtHeight:x.annH,announcedAtHash:x.annHash};
+const p=await rfFetchPost(x.postUrl);
+if(!p.ok&&p.code==='rate_limited')return;
+let bt=null;try{bt=await rfBt(a)}catch(e){}
+st=(await rfJudge(a,p,bt)).status}catch(e){}
+if(my!==RF.pql||!$('rfpq'))return;
+RF.pqj[x.id]=st;rfPqCache(x.id,st);rfPqDraw()}
+rfPqDraw()}
+async function rfPqLoad(){
+const box=$('rfpq');if(!box)return;
+if(RF.pq&&Date.now()-RF.pq.at<60000){rfPqDraw();return}
+const my=RF.pql=(RF.pql||0)+1;
+if(!RF.pq)box.innerHTML='<div class="rf-h">'+esc(RFT.pqTitle)+'</div><div class="xld"><span class="xspn"></span>'+esc(RFT.pqLoad)+'</div>';
+let j=null;
+try{const r=await fetch('/api/raffle/bot?pending=1',{method:'POST',cache:'no-store'});j=await r.json()}catch(e){}
+if(my!==RF.pql||!$('rfpq'))return;
+if(!j||!j.ok||!Array.isArray(j.list)||!(j.tip>0)){if(!RF.pq)box.innerHTML='<div class="rf-h">'+esc(RFT.pqTitle)+'</div><div class="rf-nt">'+esc(RFT.pqErr)+'</div>'+rfPqSrc();return}
+const list=j.list.filter(x=>x&&/^[0-9a-f]{64}$/.test(x.id)&&Number.isInteger(x.block)&&x.block>0).map(x=>({id:x.id,block:x.block,title:typeof x.title==='string'?x.title.slice(0,120):'',postUrl:typeof x.postUrl==='string'&&/^https?:\/\//i.test(x.postUrl)?x.postUrl:'',annH:Number.isInteger(x.annH)?x.annH:0,annHash:typeof x.annHash==='string'?x.annHash:''}));
+RF.pq={at:Date.now(),tip:j.tip,more:Math.max(0,parseInt(j.more,10)||0),list:list};
+rfPqDraw();rfPqJudge(my)}
+/* Keeps the table up to date while the Check tab is open */
+function rfPqTick(){
+clearTimeout(RF.pqt);
+RF.pqt=setTimeout(async()=>{
+const b=$('rfpq');if(!b)return;
+if(!document.hidden&&b.offsetParent!==null&&RF.step===4){
+try{const t=await rfTip();if(RF.pq){RF.pq.tip=t.height;rfPqDraw()}}catch(e){}
+if(!RF.pq||Date.now()-RF.pq.at>300000)rfPqLoad()}
+rfPqTick()},30000)}
+
+/* Replays a raffle from pasted data and checks it against the Bitcoin chain */
+async function rfVerify(){
+const o=$('rfvo'),ta=$('rfv');if(!o||!ta)return;
+const code=rfFindCode(ta.value),vb=null,vw=null;let codeAnn=null,ps=null;
+if(code){
+try{codeAnn=await rfDecode(code)}catch(e){o.innerHTML='<div class="xer">'+esc(rfCodeErr(e))+'</div>';return}
+ps={kind:'ann',o:rfAnnData(codeAnn)};
+if(vb){vb.value=codeAnn.drawBlockHeight;vb.readOnly=true}
+if(vw){vw.value=codeAnn.winnersCount;vw.readOnly=true}}
+else{ps=rfParse(ta.value);if(vb)vb.readOnly=false;if(vw)vw.readOnly=false}
+const bi=parseInt(vb?vb.value:'',10),wi=parseInt(vw?vw.value:'',10),tx='';
+if(!ps){o.innerHTML='<div class="xer">'+RFT.pasteTheRaffleData+'</div>';return}
+const my=++RF.vs,alive=()=>my===RF.vs,rows=[],add=(g,s,t,d)=>rows.push([g,s,t,d||'']);
+const say=t=>{if(alive())o.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(t)+'</div>'};
+say(RFT.checkingTheRaffleData);
+const list=ps.kind==='list',d=ps.o||{};
+if(!list&&(d.version||d.v)!==RF_VER){o.innerHTML='<div class="xer">'+RFT.thisDataVersionIs+'</div>';return}
+const parts=list?rfNormalize(ps.t,true).list:d.participants,prizes=!list&&Array.isArray(d.prizes)?d.prizes:[];
+const wn=list?(wi>=1?wi:1):(Number.isInteger(d.winnersCount)?d.winnersCount:0);
+const dh=!list&&Number.isInteger(d.drawBlockHeight)?d.drawBlockHeight:(bi>=1?bi:0);
+const okFmt=Array.isArray(parts)&&parts.length>=1&&parts.length<=RF_MAX&&parts.every(x=>typeof x==='string')&&wn>=1&&wn<=parts.length&&dh>=1&&prizes.length<=RF_PMAX&&prizes.every(x=>typeof x==='string')&&(!prizes.length||prizes.length===wn);
+if(!list&&bi>=1&&Number.isInteger(d.drawBlockHeight)&&bi!==d.drawBlockHeight)add('a','bad',RFT.differentBlockNumber,RFT.theBlockNumberEntered);
+if(!okFmt){
+add('a','bad',RFT.dataFormat,dh<1?RFT.theDrawBlockNumber:RFT.aPartOfThe);
+if(alive())rfVerdict(o,rows,'bad',RFT.verificationFailed,RFT.theDataCannotBe);return}
+if(codeAnn)add('a','ok',RFT.raffleCode,RFT.vCodeOk);
+add('a','ok',RFT.dataFormat,RFT.allRequiredPartsAre);
+const hh=await rfSha(JSON.stringify(parts));
+if(!list&&d.participantsHash!=null){const ph=String(d.participantsHash).toLowerCase();add('a',hh===ph?'ok':'bad',RFT.participantHash,hh===ph?RFT.theSha256Of:rff('hashBad',hh))}
+const ah=Number.isInteger(d.announcedAtHeight)?d.announcedAtHeight:0,ahash=String(d.announcedAtHash||'').toLowerCase(),commit=!list&&d.commit?String(d.commit).toLowerCase():'';
+if(list)add('a','na',RFT.announcementNotIncluded,RFT.thisPageOnlyRecomputes);
+else if(!commit)add('a','na',RFT.announcementId,RFT.theDataHasNo);
+else if(ah>=1&&hex64(ahash)){const c=await rfCommit({participantsHash:hh,winnersCount:wn,prizes:prizes,drawBlockHeight:dh,announcedAtHeight:ah,announcedAtHash:ahash,title:d.title||'',postUrl:d.postUrl||''});add('a',c===commit?'ok':'bad',RFT.announcementId,c===commit?RFT.theAnnouncementIdMatches:RFT.theAnnouncementIdDoes)}
+else add('a','bad',RFT.announcementId,RFT.theAnnouncementBlockData);
+let tip=null,ce=null,pend=false,replay=null;
+try{tip=await rfRetry(rfTip,alive,say,2)}catch(e){ce=e}
+if(!alive())return;
+if(ce){add('b','na',RFT.blockData,RFT.thePublicBitcoinData)}
+else{
+if(ah>=1&&hex64(ahash)){
+try{const h2=String(await gtx('/block-height/'+ah)).trim().toLowerCase();add('b',h2===ahash?'ok':'bad',RFT.announcementBlock,h2===ahash?rff('annBlkOk',f(ah)):rff('annBlkBad',f(ah)))}
+catch(e){add('b','na',RFT.announcementBlock,RFT.theAnnouncementBlockCould)}
+add('b',dh>ah?'ok':'bad',RFT.blockOrder,dh>ah?RFT.theDrawBlockComes:RFT.theDrawBlockMust)}
+if(tx){const r=await rfAnchor(tx,commit,dh);add('a',r[0],RFT.opReturnAnchor,r[1])}
+if(!alive())return;
+if(tip.height<dh){pend=true;add('b','na',RFT.drawBlockNotMined,rff('bmWait',f(tip.height),f(dh-tip.height),rfEta(dh-tip.height)))}
+else{
+let bk=null,be=null;
+try{bk=await rfRetry(()=>rfBlockInfo(dh),alive,say,2)}catch(e){be=e}
+if(!alive())return;
+if(be)add('b','na',RFT.drawBlock,RFT.theDrawBlockCould);
+else{
+add('b','ok',RFT.drawBlock,rff('blkFound',f(dh)));
+if(!list&&d.drawBlockHash!=null){const dbh=String(d.drawBlockHash).toLowerCase();add('b',dbh===bk.hash?'ok':'bad',RFT.drawBlockHash,dbh===bk.hash?RFT.theBlockHashIn:RFT.theBestChainNow)}
+const seed=await rfSeed(bk.hash,hh);
+if(!list&&d.finalSeed!=null){const fs=String(d.finalSeed).toLowerCase();add('c',seed===fs?'ok':'bad',RFT.finalSeed,seed===fs?RFT.theRecomputedSeedEquals:rff('seedBad',seed))}
+const sh=await rfShuffle(parts,seed);
+if(!alive())return;
+replay=sh.order.slice(0,wn);
+if(!list&&Array.isArray(d.winners)){const wo=JSON.stringify(replay)===JSON.stringify(d.winners);add('c',wo?'ok':'bad',RFT.winners,wo?RFT.recomputingGivesExactlyThe:RFT.recomputingGivesDifferentWinners)}
+else add('c','ok',RFT.resultRecomputed,rff('replayNote',f(dh)));
+if(!list&&Array.isArray(d.shuffledParticipants)){const so=JSON.stringify(sh.order)===JSON.stringify(d.shuffledParticipants);add('c',so?'ok':'bad',RFT.fullShuffledOrder,so?RFT.theFullShuffledOrder:RFT.theFullShuffledOrder2)}}}}
+const bad=rows.filter(r=>r[1]==='bad').length,na=rows.filter(r=>r[1]==='na').length;
+let cls='ok',title=RFT.verified,sub=RFT.theResultMatchesThe;
+if(bad){cls='bad';title=RFT.verificationFailed;sub=RFT.someChecksDidNot}
+else if(pend){cls='na';title=rff('waitTitle',f(dh));sub=RFT.theListWasRead}
+else if(na){cls='na';title=RFT.someChecksWereSkipped;sub=RFT.theResultWasRecomputed}
+/* The raffle details come first. The title, the winners and the contents sit above the single checks. */
+let top='',mid='',rest='',px='';
+if(codeAnn){
+if(codeAnn.title)top='<div class="rf-vt"><span>'+RFT.raffleTitleLbl+'</span><h3>'+esc(codeAnn.title)+'</h3></div>';
+const bs=await rfBlockSet(codeAnn,tip?{height:tip.height,time:tip.time}:null).catch(()=>null);
+if(!alive())return;
+mid=rfContents(codeAnn,bs,true,'fl');px=rfHxPanel(codeAnn,bs);rest=rfContents(codeAnn,bs,true,'r',!!(replay&&!bad))+(codeAnn.postUrl?'<div id="rfvp" class="rf-ev"></div>':'')+rfDecoded(codeAnn)}
+if(alive())rfVerdict(o,rows,cls,title,sub,replay&&!bad?replay:null,prizes,!!ce||(na>0&&!pend&&rows.some(r=>r[1]==='na'&&r[0]==='b')),top,mid,rest,px,pend&&tip?'<div class="rf-bkc"><b id="rfcb" class="mono">#'+f(tip.height)+'</b><span>'+RFT.bnCurrent+'</span></div>':'');
+if(alive()&&pend)rfPendWatch(alive,dh);
+if(alive()&&codeAnn&&codeAnn.postUrl)rfVerPost(codeAnn,alive)}
+
+/* Fills the participant box with sample names */
+function rfSample(){const t=$('rfp');if(!t)return;t.value=RF_SAMPLE;rfKind();rfDirty();t.focus()}
+
+/* Clears the participant box and the lock result */
+function rfClear(){const t=$('rfp'),o=$('rflo');if(t)t.value='';if(o)o.innerHTML='';rfDirty();rfKind();if(t)t.focus()}
+
+/* Prepares the page and opens a check link when present */
+function rfInit(){
+RF.ds++;RF.vs++;RF.es++;RF.rs++;RF.busy=false;clearInterval(RF.tm);RF.tm=0;
+Object.assign(RF,{step:1,cs:1,parts:[],canon:'',hash:'',ann:null,proof:null,ev:null,shot:null,locked:false});
+rfHistView();rfFmt();
+let q='';try{q=(new URLSearchParams(location.search).get('verify')||'').trim().slice(0,400000)}catch(e){}
+if(!q){rfTipLoad();return}
+let bq=0;try{bq=parseInt(new URLSearchParams(location.search).get('b'),10)||0}catch(e){}
+if(/^[0-9a-f]{64}$/i.test(q)&&bq>0&&bq<=9999999){rfGo(4,true);rfVerifyId(q.toLowerCase(),bq);return}
+if(/^[0-9a-f]{8,64}$/i.test(q)){rfGo(4,true);const si=$('rfsi');if(si)si.value=q.toLowerCase();rfSearch();return}
+if(q.indexOf(RF_CODE)===0){rfGo(4,true);const tv=$('rfv');if(tv)tv.value=q;rfVerify();return}
+let j=null;try{j=JSON.parse(rfUnb64(q))}catch(e){}
+rfGo(4,true);
+if(!j||typeof j!=='object'){const o=$('rfvo');if(o)o.innerHTML='<div class="xer">'+RFT.thisCheckLinkCould+'</div>';return}
+const ta=$('rfv'),b=$('rfvb');if(ta)ta.value=JSON.stringify(j,null,2);if(b&&Number.isInteger(j.drawBlockHeight))b.value=j.drawBlockHeight;
+rfVerify()}
+
+/* Builds the step by step guide for a raffle post that can be verified */
+function rfGuide(){
+const S=[1,2,3,4,5].map(i=>'<li><span class="rf-gn">'+i+'</span><div><b>'+RFT['gd'+i+'t']+'</b><p>'+RFT['gd'+i+'d']+'</p></div></li>').join('');
+return '<div class="rf-cd rf-gd"><h3>'+RFT.gdTitle+'</h3><p class="rf-hp">'+RFT.gdHelp+'</p><ol class="rf-gs">'+S+'</ol><p class="rf-gw">'+RF_IC.ok+'<span>'+RFT.gdWhy+'</span></p></div>'}
+
+/* Builds the Fair Raffle Manager page */
+function rfPage(){
+const ic=k=>OPD_SV[k],mono=t=>'<span class="mono">'+t+'</span>';
+const hero='<section class="opd opd-hero"><span class="opd-wm" aria-hidden="true">256</span><p class="opd-eb">'+RFT.bitcoinTools+'</p><h1>'+RFT.provablyFairRaffleManager+'</h1><p class="opd-ld">'+RFT.runARaffleThat+'</p><ul class="opd-pl"><li>'+ic('lock')+''+RFT.noDatabase+'</li><li>'+ic('ok')+''+RFT.publicBitcoinData+'</li><li>'+ic('code')+''+RFT.verifyInTheBrowser+'</li></ul></section>';
+const sp='<ol class="rf-sp" id="rfst">'+[RFT.setup,RFT.announcement,RFT.draw].map((t,i)=>'<li data-rs="'+(i+1)+'"'+(i?'':' class="on"')+'><button type="button" data-rf="step" data-rs="'+(i+1)+'"'+(i===1||i===2?' disabled':'')+'><span class="rf-sn">'+(i+1)+'</span><span class="rf-sl">'+t+'</span></button></li>').join('')+'</ol>';
+const p1='<div class="rf-pn" data-rs="1" id="rfc"><div class="rf-g"><div><div class="opd-lb"><label for="rfp">'+RFT.participants+'</label><span class="opd-k" id="rfk" aria-live="polite">'+RFT.noEntriesYet+'</span></div><textarea id="rfp" class="opd-in" rows="13" placeholder="'+RFT.oneParticipantPerLine+'" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'
++'<div class="opd-ac"><label class="rf-sw"><input id="rfd" type="checkbox" checked><span>'+RFT.removeDuplicates+'</span></label><button type="button" class="obt" data-rf="sample">'+RFT.loadSample+'</button><button type="button" class="obt" data-rf="clear">'+RFT.clear+'</button></div>'
++'<div class="rf-cd rf-fm"><h3>'+RFT.fmTitle+'</h3><p class="rf-hp">'+RFT.fmHelp+'</p><pre class="rf-pre" id="rffm"></pre><div class="opd-ac"><button type="button" class="obt" id="rffc" data-rf="cpfmt" disabled>'+RFT.fmCopy+'</button></div></div>'+rfGuide()+'</div>'
++'<div><div class="rf-cd"><h3>'+RFT.raffleDetails+'</h3><label class="rf-lt" for="rft">'+RFT.raffleTitleLbl+'</label><input id="rft" type="text" maxlength="80" placeholder="'+RFT.titlePh+'" autocomplete="off" spellcheck="false"><label class="rf-lt" for="rfu">'+RFT.postUrlLbl+'</label><input id="rfu" type="text" inputmode="url" maxlength="'+RF_UMAX+'" placeholder="'+RFT.pfUrlExample+'" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="rf-hp">'+RFT.postUrlHelp+'</p></div><div class="rf-cd"><h3>'+RFT.winnerBlock+'</h3><p class="rf-hp">'+RFT.pickABlockThat+'</p><label class="rf-lt" for="rfb">'+RFT.blockNumber+'</label><input id="rfb" type="number" min="1" step="1" inputmode="numeric" placeholder="'+RFT.example950000+'"><p class="rf-hp rf-tp" id="rftp">'+RFT.readingTheLatestBlock+'</p>'
++'<div class="rf-chips"><button type="button" class="obt" data-rf="blk" data-n="6">'+RFT.tBlocks1Hour+'</button><button type="button" class="obt" data-rf="blk" data-n="36">'+RFT.tBlocks6Hours+'</button><button type="button" class="obt" data-rf="blk" data-n="144">'+RFT.tBlocks1Day+'</button></div></div>'
++'<div class="rf-cd"><h3>'+RFT.winnersAndPrizes+'</h3><div class="rf-wr"><div class="rf-wc"><label class="rf-lt" for="rfw">'+RFT.numberOfWinners+'</label><input id="rfw" type="number" min="1" step="1" value="1" inputmode="numeric"></div><div class="rf-wc" id="rfwub" hidden><label class="rf-lt" for="rfwu">'+RFT.pzUnit+'</label><select id="rfwu">'+RF_UNITS.map(u=>'<option value="'+u+'">'+u+'</option>').join('')+'<option value="CUSTOM">CUSTOM</option></select></div></div><label class="rf-sw"><input id="rfpz" type="checkbox"><span>'+RFT.setPrizesOptional+'</span></label>'
++'<div id="rfpb" hidden><p class="rf-hp">'+RFT.prize1GoesTo+'</p><div class="rf-pz" id="rfpl"></div><div class="opd-ac"><button type="button" class="obt" id="rfpa" data-rf="pzadd">'+RF_IC.plus+'<span>'+RFT.addPrize+'</span></button><span class="rf-hp" id="rfpm" hidden>'+RFT.upTo10Prizes+'</span></div></div></div>'
++'<div id="rflc"></div><div class="opd-ac rf-main"><button type="button" class="btn" id="rflk" data-rf="lock">'+RFT.lockAndCreateAnnouncement+'</button></div><p class="rf-hp">'+RFT.botNote+'</p><p class="rf-hp">'+RFT.ghInfo+'</p><div id="rflo" class="rf-out" aria-live="polite"></div>'
++'<details class="rf-dt" id="rfhd"><summary>'+RFT.histTitle+' <span id="rfhs"></span></summary><div id="rfhl"></div><div id="rfhm" aria-live="polite"></div><input type="file" id="rfhf" accept=".json,application/json" hidden></details></div></div></div>';
+const p2='<div class="rf-pn" data-rs="2" hidden><div id="rfao" class="rf-out" aria-live="polite"></div></div>';
+const p3='<div class="rf-pn" data-rs="3" hidden><div id="rfdo" aria-live="polite"></div></div>';
+const p4='<div class="rf-pn" data-rs="4" hidden><div class="rf-ck"><div class="rf-ckl">'
++'<div class="rf-cd"><h3>'+RFT.srTitle+'</h3><p class="rf-hp">'+RFT.srHelp+'</p><label class="rf-lt" for="rfsb">'+RFT.winnerBlock+'</label><input id="rfsb" type="number" min="1" step="1" inputmode="numeric" placeholder="'+RFT.example950000+'"><label class="rf-lt" for="rfsi">'+RFT.announcementId+'</label><input id="rfsi" type="text" maxlength="64" placeholder="'+RFT.srIdPh+'" autocomplete="off" autocapitalize="off" spellcheck="false">'
++'<div class="opd-ac rf-main"><button type="button" class="btn" data-rf="search">'+RFT.srBtn+'</button></div><div id="rfsr" aria-live="polite"></div></div>'
++'<div class="rf-cd rf-vin"><label class="rf-lt" for="rfv">'+RFT.vInLabel+'</label><textarea id="rfv" class="opd-in" rows="4" placeholder="'+RFT.vInPh+'" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p class="rf-hp">'+RFT.vInHelp+'</p>'
++'<div class="opd-ac rf-main"><button type="button" class="btn" data-rf="verify">'+RFT.checkRaffle+'</button><button type="button" class="obt" data-rf="revpick">'+RFT.revImport+'</button><input type="file" id="rfrf" accept=".zip,.json,application/zip,application/json" hidden></div><p class="rf-hp rf-tp">'+RFT.revHelp+'</p></div><div class="rf-cd rf-gh"><h3>'+RFT.ghTitle+'</h3><p>'+RFT.ghInfo+' <a href="https://github.com/mempoolmyid/raffle" target="_blank" rel="noopener noreferrer">'+RFT.ghLink+'</a></p></div>'+rfTrust()+'</div>'
++'<div class="rf-ckr"><div class="rf-ckx">'+rfCkEmpty()+'</div><div id="rfvo" class="rf-out" aria-live="polite"></div><div id="rfro" class="rf-out" aria-live="polite"></div></div></div></div>';
+const BI={tg:'<svg class="rf-bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>',gh:'<svg class="rf-bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'};
+const tabs='<div class="rf-tr"><div class="rf-tb" id="rftb" role="tablist" aria-label="'+RFT.tabsLabel+'"><button type="button" role="tab" class="on" aria-selected="true" data-rf="tab" data-t="create">'+RFT.tabCreate+'</button><button type="button" role="tab" aria-selected="false" data-rf="tab" data-t="check">'+RFT.tabCheck+'</button></div></div>'
++'<div class="rf-an"><div class="rf-at"><b>'+RFT.bnTitle+'</b><span>'+RFT.bnText+'</span></div><div class="rf-al">'
++'<a class="rf-bl tg" href="'+RF_TG+'" target="_blank" rel="noopener noreferrer" aria-label="Telegram t.me/raffleann">'+BI.tg+'<span><b>Telegram</b><i>t.me/raffleann</i></span></a>'
++'<a class="rf-bl gh" href="https://github.com/'+RF_GH+'" target="_blank" rel="noopener noreferrer" aria-label="GitHub '+RF_GH+'">'+BI.gh+'<span><b>GitHub</b><i>'+RF_GH+'</i></span></a></div></div>';
+const tool='<section class="s opd-tool"><div class="sh"><h2>'+RFT.raffleManager+'</h2></div><div class="sb">'+tabs+sp+p1+p2+p3+p4
++'<ul class="opd-pv"><li>'+ic('lock')+''+RFT.yourListIsProcessed+'</li><li>'+ic('ok')+''+RFT.aCheckLinkCarries+'</li></ul></div></section>';
+const steps='<section class="s"><div class="sh"><h2>'+RFT.howAFairRaffle+'</h2></div><div class="sb"><ol class="opd-st">'
++'<li><span class="opd-n">1</span><b>'+RFT.closeRegistration+'</b><p>'+RFT.collectTheFinalEntry+'</p></li>'
++'<li><span class="opd-n">2</span><b>'+RFT.chooseTheDrawBlock+'</b><p>'+RFT.pickABitcoinBlock+'</p></li>'
++'<li><span class="opd-n">3</span><b>'+RFT.announceBeforeTheBlock+'</b><p>'+RFT.postTheAnnouncementText+'</p></li>'
++'<li><span class="opd-n">4</span><b>'+RFT.runTheDraw+'</b><p>'+RFT.onceTheBlockIs+'</p></li>'
++'<li><span class="opd-n">5</span><b>'+RFT.publishAndVerify+'</b><p>'+RFT.postTheResultReport+'</p></li></ol></div></section>';
+const method='<section class="s"><div class="sh"><h2>'+RFT.method2+'</h2></div><div class="sb">'+tbl([RFT.part,RFT.rule],[
+[RFT.participantHash,RFT.sha256OfThe],
+[RFT.drawBlock,RFT.theBlockNumberPicked],
+[RFT.announcementId,RFT.sha256OfThe2],
+[RFT.seed,mono('SHA-256(hashBlockUndian|participantsHash)')],
+[RFT.randomNumbers,mono('SHA-256(finalSeed:step)')+' '+RFT.readAsA256],
+[RFT.shuffle,RFT.fisherYatesFromThe],
+[RFT.winners,RFT.theFirstNamesOf]])+'</div></section>';
+const fq=[[RFT.howDoesThisProve,RFT.theListIsLocked],
+[RFT.whyIsTheDraw,RFT.aBlockHashOnly],
+[RFT.whatIsTheAnnouncement,RFT.anAnnouncementTextPosted],
+[RFT.canARaffleBe,RFT.noTheBlockNumber],
+[RFT.whatIfTheBlock,RFT.theVerifyStepChecks],
+[RFT.isMyListSent,RFT.noTheListIs],
+[RFT.whatEachProofShows,RFT.eachProofShows]];
+const faq='<section class="s"><div class="sh"><h2>'+RFT.aboutTheFairRaffle+'</h2></div><div class="sb opd-fq">'+fq.map(x=>'<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>').join('')+'</div></section>';
+return hero+tool+steps+method+faq}
+
+/*rf3*/
+/* ===== MMID1 raffle code, evidence, local history (rf3) ===== */
+const RF_CODE='MMID1.',RF_CMAX=400000,RF_DMAX=4194304,RF_NMAX=1000,RF_LISTMAX=300,RF_HK='mmid.rf.history',RF_HMAX=20,RF_LAG=1800,RF_TOL=0,RF_ZMAX=31457280,RF_ZN=12,RF_UMAX=400;
+const RF_PLAT=['bitcointalk','altcoinstalks','welifecrypto','telegram'],RF_TZB=['attr','explicit','configured'],RF_STS=['VERIFIED','FAILED','NEEDS REVIEW'];
+
+/* Encodes bytes as unpadded base64url */
+function rfBytes(u){let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+
+/* Decodes strict unpadded base64url into bytes */
+function rfUnbytes(s){
+if(!/^[A-Za-z0-9_-]*$/.test(s)||s.length%4===1)throw new Error('mm_data');
+let t=s.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';
+const r=atob(t),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b}
+
+/* Compresses bytes with DEFLATE-RAW */
+async function rfDeflate(u){
+const cs=new CompressionStream('deflate-raw'),w=cs.writable.getWriter();
+w.write(u).catch(()=>{});w.close().catch(()=>{});
+return new Uint8Array(await new Response(cs.readable).arrayBuffer())}
+
+/* Decompresses DEFLATE-RAW bytes and stops as soon as the output passes the limit */
+async function rfInflate(u,max){
+const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();
+w.write(u).catch(()=>{});w.close().catch(()=>{});
+const rd=ds.readable.getReader(),ch=[];let n=0;
+for(;;){
+let x;try{x=await rd.read()}catch(e){throw new Error('mm_data')}
+if(x.done)break;
+n+=x.value.length;
+if(n>max){try{await rd.cancel()}catch(e){}throw new Error('mm_big')}
+ch.push(x.value)}
+const o=new Uint8Array(n);let p=0;for(const c of ch){o.set(c,p);p+=c.length}
+return o}
+
+/* Returns the fixed field order that the raffle code and the Configuration Hash cover */
+function rfCanon(a){const c={f:'MMID1',v:RF_VER,p:a.participants,w:a.winnersCount,z:a.prizes,d:a.drawBlockHeight,a:a.announcedAtHeight,h:a.announcedAtHash};if(a.title)c.t=a.title;if(a.postUrl)c.u=a.postUrl;return c}
+
+/* Returns the Configuration Hash, the SHA-256 of the exact canonical data inside the raffle code */
+async function rfCfgHash(a){return rfSha(JSON.stringify(rfCanon(a)))}
+
+/* Builds the raffle code MMID1 from an announcement */
+async function rfEncode(a){return RF_CODE+rfBytes(await rfDeflate(new TextEncoder().encode(JSON.stringify(rfCanon(a)))))}
+
+/* Checks every property, type and range of decoded raffle data and returns true when it is valid */
+function rfValid(j){
+const isI=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi,canon=(x,max)=>typeof x==='string'&&x.length>=1&&x.length<=max&&x===x.normalize('NFC').trim();
+if(!j||typeof j!=='object'||Array.isArray(j))return false;
+if(['a,d,f,h,p,v,w,z','a,d,f,h,p,t,v,w,z','a,d,f,h,p,u,v,w,z','a,d,f,h,p,t,u,v,w,z'].indexOf(Object.keys(j).sort().join())<0)return false;
+if(j.f!=='MMID1'||j.v!==RF_VER)return false;
+if(!Array.isArray(j.p)||j.p.length<1||j.p.length>RF_MAX||!j.p.every(x=>canon(x,RF_NMAX)))return false;
+if(!isI(j.w,1,j.p.length))return false;
+if(!Array.isArray(j.z)||j.z.length>RF_PMAX||!j.z.every(x=>canon(x,200))||(j.z.length&&j.z.length!==j.w))return false;
+if(!isI(j.d,1,9999999)||!isI(j.a,0,9999999)||j.d<=j.a)return false;
+if('t' in j&&!canon(j.t,80))return false;
+if('u' in j&&!(typeof j.u==='string'&&/^https:\/\/[^\s<>"']{6,300}$/.test(j.u)))return false;
+return typeof j.h==='string'&&/^[0-9a-f]{64}$/.test(j.h)}
+
+/* Builds the announcement object from validated canonical data and recomputes the Announcement ID */
+async function rfBuild(j,code){
+const a={participants:j.p,participantsHash:await rfSha(JSON.stringify(j.p)),winnersCount:j.w,prizes:j.z,drawBlockHeight:j.d,announcedAtHeight:j.a,announcedAtHash:j.h,title:typeof j.t==='string'?j.t:'',postUrl:typeof j.u==='string'?j.u:''};
+a.commit=await rfCommit(a);a.cfgHash=await rfCfgHash(a);a.code=code||await rfEncode(a);return a}
+
+/* Reads a raffle code. The Announcement ID is always recomputed and never read from the code. */
+async function rfDecode(code){
+const s=String(code||'').replace(/\s+/g,'');
+if(s.indexOf(RF_CODE)!==0)throw new Error('mm_prefix');
+const body=s.slice(RF_CODE.length);
+if(body.length>RF_CMAX)throw new Error('mm_big');
+if(!body.length)throw new Error('mm_data');
+const raw=await rfInflate(rfUnbytes(body),RF_DMAX);
+let j;try{j=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw))}catch(e){throw new Error('mm_data')}
+if(!rfValid(j))throw new Error('mm_bad');
+return rfBuild(j,s)}
+
+/* Turns a raffle code error into a short message */
+function rfCodeErr(e){const m=e&&e.message;return m==='mm_prefix'?RFT.mmPrefix:m==='mm_big'?RFT.mmBig:m==='mm_data'?RFT.mmData:RFT.mmBad}
+
+/* Finds one raffle code in pasted text. A code that is wrapped over several lines is joined. */
+function rfFindCode(t){
+const s=String(t||'').trim();
+if(s.indexOf(RF_CODE)===0){const ch=s.split(/\s+/);if(ch.every(x=>/^[A-Za-z0-9_.-]+$/.test(x))&&ch.slice(0,-1).every(x=>x.length>=30))return ch.join('')}
+const m=/MMID1\.[A-Za-z0-9_-]{8,}/.exec(s);return m?m[0]:''}
+
+/* Finds every raffle code inside a post text */
+function rfCodesIn(t){return (String(t||'').match(/MMID1\.[A-Za-z0-9_-]{8,}/g)||[]).slice(0,5)}
+
+/* Formats a Unix time as a UTC date text */
+function rfTime(t){return Number.isFinite(t)&&t>0&&t<4e9?new Date(t*1000).toISOString().replace('T',' ').slice(0,19)+' UTC':'-'}
+
+/* Builds a text of block time details for the contents list */
+function rfBlkLine(h,hash,time,est,warn){return '<a class="lk mono" href="/block/'+esc(hash)+'">#'+f(h)+'</a> '+(time?'<span class="rf-hp">'+(est?RFT.estimated+' ':'')+esc(rfTime(time))+'</span>':'')+(warn?' <span class="rf-hp">'+RFT.annBlockDiffers+'</span>':'')}
+
+/*rf20*/const RF_HXD={};let RF_HXN=0,RF_HXO=null;
+
+/* Returns the live hash panel that sits at the right of the raffle contents */
+function rfHxPanel(a,bi){
+const bh=bi&&bi.draw&&bi.draw.mined&&bi.draw.hash?String(bi.draw.hash).toLowerCase():'',id=++RF_HXN;
+RF_HXD[id]={ph:String(a.participantsHash),bh:/^[0-9a-f]{64}$/.test(bh)?bh:'',n:a.participants.length,h:a.drawBlockHeight};
+rfHxWatch();
+return '<aside class="rf-hx" data-hx="'+id+'"><div class="rf-hxh"><i class="rf-hxd"></i><b>'+RFT.hxTitle+'</b><span class="rf-hxs" data-k="st"></span></div>'
++'<div class="rf-hxl">'+RFT.hxIn+'</div><code data-k="in"></code><div aria-hidden="true"><div class="rf-hxl" data-k="sl">'+RFT.hxSeed+'</div><code class="rf-hxo" data-k="out"></code><div class="rf-hxl">'+RFT.hxSteps+'</div><div class="rf-hxr" data-k="rows"></div></div>'
++'<p class="rf-hp" data-k="ft"></p></aside>'}
+
+/* Starts every hash panel that was drawn and is not running yet */
+function rfHxScan(){document.querySelectorAll('.rf-hx[data-hx]:not([data-on])').forEach(el=>{el.setAttribute('data-on','1');const d=RF_HXD[el.getAttribute('data-hx')];if(d)rfHxRun(el,d).catch(()=>{})})}
+
+/* Watches the page so a hash panel starts as soon as it appears */
+function rfHxWatch(){if(RF_HXO||!window.MutationObserver)return;RF_HXO=new MutationObserver(()=>{if(document.querySelector('.rf-hx[data-hx]:not([data-on])'))rfHxScan()});RF_HXO.observe(document.body,{childList:true,subtree:true})}
+
+/* Runs the live hashing of one panel. Every value on screen is a real SHA-256 digest, the rows are the exact draws that the shuffle uses */
+async function rfHxRun(el,d){
+const q=k=>el.querySelector('[data-k="'+k+'"]'),inn=q('in'),out=q('out'),rows=q('rows'),st=q('st'),ft=q('ft'),dot=el.querySelector('.rf-hxd');
+const ok=()=>el.isConnected,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+const ph=d.ph,mined=!!d.bh,show=L=>{rows.innerHTML=L.slice(-7).map((t,i,a)=>'<span'+(i===a.length-1?' class="on"':'')+'>'+t+'</span>').join('')};
+if(mined)inn.innerHTML='<a class="lk" href="/block/'+d.bh+'" title="'+d.bh+'">'+d.bh.slice(0,12)+'...</a>|'+esc(ph.slice(0,12))+'...';
+else inn.textContent='<'+RFT.hxNoBlk+'>|'+ph.slice(0,12)+'...';
+if(!mined){
+st.textContent=RFT.hxWait;q('sl').textContent=RFT.hxPrev;dot.classList.add('w');ft.textContent=rff('hxFtWait',f(d.h));
+if(calm){out.textContent=await rfSha(ph+':0');return}
+const L=[];
+for(let k=0;ok();k++){
+if(document.hidden){await wait(600);continue}
+const g=await rfSha(ph+':'+k);if(!ok())break;
+out.textContent=g;L.push('#'+k+'  '+g.slice(0,16));show(L);if(L.length>40)L.splice(0,20);await wait(110)}
+return}
+const seed=await rfSeed(d.bh,ph),n=d.n,K=Math.min(Math.max(n-1,0),40);
+ft.textContent=n<2?RFT.hxSingle:RFT.hxFtMined;
+/* Resolves the seed from the first character to the last. Each unresolved character comes from a real digest */
+const roll=async ms=>{const t0=Date.now();for(let k=0;ok();k++){const p=Math.min(1,(Date.now()-t0)/ms),c=Math.floor(p*64);out.textContent=seed.slice(0,c)+(await rfSha(seed+'#'+k)).slice(c);if(p>=1)break;await wait(45)}if(ok())out.textContent=seed};
+if(calm)out.textContent=seed;
+for(;ok();){
+if(!calm)await roll(1200);
+if(n<2)return;
+const L=[];let s=0;
+for(let i=n-1,c=0;i>0&&c<K&&ok();i--,c++){
+const N=BigInt(i+1),lim=RF_MOD-RF_MOD%N;
+for(;;){const g=await rfSha(seed+':'+s),v=BigInt('0x'+g),rej=v>=lim;L.push('#'+s+'  '+g.slice(0,14)+(rej?'  skip':'  mod '+(i+1)+' = '+Number(v%N)));s++;if(!rej)break}
+show(L);if(!calm)await wait(130)}
+if(calm)return;
+await wait(3200)}}
+
+/* Shows everything that a raffle holds, with block times from the chain */
+function rfContents(a,bi,noTitle,part,hasWin){
+const kv=(k,h,v)=>'<div class="rf-kv"><span>'+k+'</span>'+h+(v?cpBtn(v):'')+'</div>',cd=x=>'<code class="mono">'+esc(x)+'</code>';
+const names=a.participants.length>RF_LISTMAX?a.participants.slice(0,RF_LISTMAX).concat(['...']):a.participants;
+const ann=bi&&bi.ann?rfBlkLine(a.announcedAtHeight,a.announcedAtHash,bi.ann.time,false,bi.ann.ok===false):rfBlkLine(a.announcedAtHeight,a.announcedAtHash,0,false);
+const drw=bi&&bi.draw&&bi.draw.mined?'<a class="lk mono" href="/block/'+esc(bi.draw.hash)+'">#'+f(a.drawBlockHeight)+'</a> <span class="rf-hp">'+esc(rfTime(bi.draw.time))+'</span>':'<code class="mono">#'+f(a.drawBlockHeight)+'</code>'+(bi&&bi.draw&&bi.draw.time?' <span class="rf-hp">'+RFT.estimated+' '+esc(rfTime(bi.draw.time))+'</span>':'');
+const lk=a.postUrl?'<a class="lk" href="'+esc(a.postUrl)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(a.postUrl)+'</a>':'';
+const tile=(k,v,c)=>'<div class="rf-tl'+(c||'')+'"><span>'+k+'</span><b>'+v+'</b></div>';
+const hd='<div class="rf-h">'+RFT.raffleContents+'</div>',lf='<div class="rf-fc">'+tile(RFT.winnerBlock,drw,' hl')+tile(RFT.numberOfWinners,f(a.winnersCount))+tile(RFT.createdAfterBlock,ann)+'</div><div class="rf-box">'
++(a.title&&!noTitle?kv(RFT.raffleTitleLbl,'<b>'+esc(a.title)+'</b>'):'')
++kv(RFT.announcementId,cd(a.commit),a.commit)
++(lk?kv(RFT.announcementPostLbl,lk,a.postUrl):'')
++kv(RFT.configurationHash,cd(a.cfgHash),a.cfgHash)+kv('participantsHash',cd(a.participantsHash),a.participantsHash)+'</div>';
+const facts=()=>hd+'<div class="rf-xc"><div class="rf-xw"><div class="rf-xl">'+lf+'</div>'+rfHxPanel(a,bi)+'</div></div>';
+const prz=a.prizes.length?'<div class="rf-h">'+RFT.prizeList+'</div><ol class="rf-wl">'+a.prizes.map((x,i)=>'<li><span class="rf-n">'+(i+1)+'</span><span class="rf-w">'+esc(x)+'</span></li>').join('')+'</ol>':'';
+const prt='<details class="rf-dt"><summary>'+RFT.participants2+' ('+f(a.participants.length)+')</summary><pre class="rf-pre">'+esc(names.map((x,i)=>x==='...'&&i===RF_LISTMAX?'...':(i+1)+'. '+x).join('\n'))+'</pre></details>';
+return part==='fl'?hd+lf:part==='f'?facts():part==='r'?(hasWin?'':prz)+prt:facts()+prz+prt}
+
+/* Reads the block details that a raffle contents list shows. Missing data is left out. */
+async function rfBlockSet(a,tip){
+const o={ann:null,draw:null};
+try{const b=await rfBlockInfo(a.announcedAtHeight);o.ann={hash:b.hash,time:b.time,ok:b.hash===a.announcedAtHash}}catch(e){}
+try{
+if(tip&&tip.height>=a.drawBlockHeight){const b=await rfBlockInfo(a.drawBlockHeight);o.draw={hash:b.hash,time:b.time,est:false,mined:true}}
+else if(tip&&tip.time>0)o.draw={hash:'',time:tip.time+(a.drawBlockHeight-tip.height)*600,est:true,mined:false}
+}catch(e){}
+return o}
+
+/* ===== Cleaning of data that comes from outside ===== */
+
+const rfStr=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+const rfIsoOf=e=>new Date(e*1000).toISOString().replace(/\.\d+Z$/,'Z');
+const rfOk=u=>/^https:\/\/[^\s<>"']{6,300}$/.test(u)?u:'';
+
+/* Copies only the expected fields of a time object, so that nothing unchecked reaches the page */
+function rfTimeClean(t){
+if(!t||typeof t!=='object')return {raw:'',iso:'',epoch:null,tz:null,unparsed:false};
+const ep=Number.isFinite(t.epoch)&&t.epoch>0&&t.epoch<4e9?Math.floor(t.epoch):null,z=t.tz;
+const tz=ep&&z&&typeof z==='object'&&RF_TZB.indexOf(z.basis)>=0&&Number.isFinite(z.offsetMin)?{basis:z.basis,offsetMin:Math.round(z.offsetMin)}:null;
+return {raw:rfStr(t.raw,120),iso:ep?rfIsoOf(ep):'',epoch:ep,tz:tz,unparsed:!!t.unparsed}}
+
+/* Copies only the expected fields of a post object, from the Worker or from a saved file */
+function rfPostClean(p){
+if(!p||typeof p!=='object'||p.ok!==true){const c=p&&typeof p.code==='string'&&/^[a-z_]{3,24}$/.test(p.code)?p.code:'unreachable';return {ok:false,code:c}}
+const ed=p.edited&&typeof p.edited==='object'?p.edited:{},est=['none','none_shown','edited','unknown'].indexOf(ed.status)>=0?ed.status:'unknown',et=rfTimeClean(ed);
+const ar=p.archive&&typeof p.archive==='object'&&['match','mismatch','unavailable'].indexOf(p.archive.status)>=0?{status:p.archive.status,name:rfStr(p.archive.name,40)}:null;
+return {ok:true,platform:RF_PLAT.indexOf(p.platform)>=0?p.platform:'unknown',url:rfOk(rfStr(p.url,300)),channel:rfStr(p.channel,80),topicId:rfStr(String(p.topicId==null?'':p.topicId),12),messageId:rfStr(String(p.messageId==null?'':p.messageId),12),
+author:rfStr(p.author,120),authorId:rfStr(String(p.authorId==null?'':p.authorId),12),isOP:!!p.isOP,subject:rfStr(p.subject,300),
+published:rfTimeClean(p.published),edited:{status:est,raw:et.raw,iso:et.iso,epoch:et.epoch,tz:et.tz},
+content:rfStr(p.content,60000),contentTruncated:!!p.contentTruncated,quotesRemoved:Number.isFinite(p.quotesRemoved)?Math.min(999,p.quotesRemoved|0):0,
+media:Array.isArray(p.media)?p.media.slice(0,8).map(x=>rfOk(rfStr(x,300))).filter(Boolean):[],archive:ar,adapter:rfStr(p.adapter,40),
+fetchedAt:/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(p.fetchedAt||'')?p.fetchedAt:''}}
+
+/* Copies only numbers and flags of the block data that was used for a check */
+function rfBtClean(b){
+if(!b||typeof b!=='object')return null;
+const n=x=>Number.isFinite(x)&&x>=0&&x<4e9?x:null;
+return {tip:n(b.tip),tipTime:n(b.tipTime),annOk:b.annOk===true?true:b.annOk===false?false:null,annTime:n(b.annTime),drawMined:!!b.drawMined,drawTime:n(b.drawTime),drawEst:!!b.drawEst}}
+
+/* ===== Evidence engine shared by every platform ===== */
+
+/* Returns the text of one check state */
+function rfEvText(code){return RFT['pe_'+code]||RFT.pe_unreachable}
+
+/* Collects the words that one label has in every language, for reading a post in any language */
+function rfLabels(k){return Object.keys(RFL).map(l=>RFL[l][k]).filter(x=>typeof x==='string'&&x.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))}
+
+/* Compares a raffle with the original post text and the block times and returns the status with every reason */
+async function rfJudge(a,p,bt){
+const R=[],add=(g,s,t,d)=>R.push({g:g,s:s,t:t,d:d||''});
+if(!p||!p.ok){add('av','na',RFT.pfSource,rfEvText(p&&p.code));return rfFinish(R)}
+const txt=String(p.content||''),cut=!!p.contentTruncated;
+add('av','in',RFT.pfSource,rff('pfSourceIs',RFT['pl_'+p.platform]||p.platform,p.author||'-',p.authorId||'-'));
+/* The post only has to say that the winners are chosen at this block. It does not have to hold the raffle data. */
+const seen=rfHasBlock(txt,a.drawBlockHeight);
+add('av',seen?'ok':'na',RFT.winnerBlock,seen?RFT.pfBlockSeen:RFT.pfBlockMissing+' '+rff('pfBlockWant',f(a.drawBlockHeight)));
+if(cut)add('av','na',RFT.pfContent,RFT.pfTrunc);
+if(bt&&bt.annOk===false)add('bv','bad',RFT.announcementBlock,rff('annBlkBad',f(a.announcedAtHeight)));
+else if(bt&&bt.annOk)add('bv','ok',RFT.announcementBlock,rff('annBlkOk',f(a.announcedAtHeight)));
+else add('bv','na',RFT.announcementBlock,RFT.theAnnouncementBlockCould);
+const pub=p.published||{},ev=pub.epoch,sure=!!(pub.tz&&RF_TZB.indexOf(pub.tz.basis)>=0);
+if(!ev||!sure){
+add('av','na',RFT.pfPublished,pub.raw?(pub.unparsed?RFT.pfTimeFormat:RFT.pfTzUnknown):RFT.pfTimeFormat)}
+else{
+add('av','in',RFT.pfPublished,rff('pfPubAt',pub.iso,RFT['tz_'+pub.tz.basis]||''));
+if(bt&&bt.drawTime){
+const d=bt.drawTime-ev;
+if(!bt.drawMined)add('bv','ok',RFT.pfBeforeDraw,RFT.pfBeforeDrawEst);
+else if(d<=-RF_TOL)add('bv','bad',RFT.pfBeforeDraw,RFT.pfAfterDraw);
+else if(d<RF_TOL)add('bv','na',RFT.pfBeforeDraw,RFT.pfCloseDraw);
+else add('bv','ok',RFT.pfBeforeDraw,bt.drawMined?RFT.pfBeforeDrawOk:RFT.pfBeforeDrawEst)}
+else add('bv','na',RFT.pfBeforeDraw,RFT.pfNoDrawTime)}
+const ed=p.edited||{status:'unknown'};
+if(ed.status==='none')add('av','ok',RFT.pfEdit,RFT.pfNoEdit);
+else if(ed.status==='none_shown')add('av','ok',RFT.pfEdit,RFT.pfNoEditShown);
+else if(ed.status==='edited'){
+if(!ed.epoch||!ed.tz||RF_TZB.indexOf(ed.tz.basis)<0)add('av','na',RFT.pfEdit,RFT.pfEditUnknown);
+else if(bt&&bt.drawTime&&bt.drawMined){
+const d=bt.drawTime-ed.epoch;
+if(d<=-RF_TOL)add('bv','bad',RFT.pfEdit,RFT.pfEditAfter);
+else if(d<RF_TOL)add('bv','na',RFT.pfEdit,RFT.pfEditClose);
+else add('av','ok',RFT.pfEdit,rff('pfEditBefore',ed.iso))}
+else add('av','ok',RFT.pfEdit,rff('pfEditBefore',ed.iso))}
+else add('av','na',RFT.pfEdit,RFT.pfEditCannot);
+if(bt&&!bt.drawMined&&bt.drawEst)add('bv','in',RFT.drawBlock,RFT.pfNotMined);
+else if(bt&&!bt.drawMined)add('bv','na',RFT.drawBlock,RFT.theDrawBlockCould);
+if(p.archive&&p.archive.status)add('av',p.archive.status==='match'?'ok':p.archive.status==='mismatch'?'na':'in',RFT.pfArchive,RFT['pa_'+p.archive.status]||'');
+return rfFinish(R)}
+
+/* Chooses the final status. Any proven problem gives FAILED, any doubt gives NEEDS REVIEW. */
+function rfFinish(R){
+const st=R.some(r=>r.s==='bad')?'FAILED':R.some(r=>r.s==='na')?'NEEDS REVIEW':'VERIFIED';
+return {status:st,rows:R}}
+
+/* Returns the verdict class for a status */
+function rfStCls(s){return s==='VERIFIED'?'ok':s==='FAILED'?'bad':'na'}
+
+/* Renders check rows in the given groups */
+function rfRowsHtml(rows,G){
+const IC={ok:RF_IC.ok,bad:RF_IC.x,na:RF_IC.na,in:RF_IC.clock};
+return G.map(g=>{const r=rows.filter(x=>x.g===g[0]);return r.length?'<div class="rf-gt">'+g[1]+'</div><ul class="rf-ct">'+r.map(x=>'<li><span class="rf-ci '+x.s+'">'+IC[x.s]+'</span><div><b>'+x.t+'</b><p>'+esc(x.d)+'</p></div></li>').join('')+'</ul>':''}).join('')}
+
+/* Renders the verdict banner of a status */
+function rfStBanner(st,sub){
+const c=rfStCls(st);
+return '<div class="rf-vd '+c+'"><span class="rf-vi">'+(c==='ok'?RF_IC.ok:c==='bad'?RF_IC.x:RF_IC.clock)+'</span><div><b>'+esc(st)+'</b><p>'+sub+'</p></div></div>'}
+
+/* Collects block data for the check of an announcement post */
+async function rfBt(a){
+const tip=await rfRetry(rfTip,()=>true,()=>{},2),r={tip:tip.height,tipTime:tip.time,annOk:null,annTime:null,drawMined:false,drawTime:null,drawEst:false};
+try{const b=await rfBlockInfo(a.announcedAtHeight);r.annOk=b.hash===a.announcedAtHash;r.annTime=b.time}catch(e){}
+if(tip.height>=a.drawBlockHeight){try{const b=await rfBlockInfo(a.drawBlockHeight);r.drawMined=true;r.drawTime=b.time}catch(e){}}
+else if(tip.time>0){r.drawTime=tip.time+(a.drawBlockHeight-tip.height)*600;r.drawEst=true}
+return r}
+
+/* Asks the Worker to read a public post and returns its cleaned data object */
+async function rfFetchPost(u){
+let r;
+try{r=await fetch('/api/raffle/post?u='+encodeURIComponent(u),{cache:'no-store'})}catch(e){return {ok:false,code:'unreachable'}}
+let j=null;try{j=await r.json()}catch(e){}
+if(!j||typeof j!=='object')return {ok:false,code:r.status===429?'rate_limited':'unreachable'};
+return rfPostClean(j)}
+
+/* ===== Local history ===== */
+
+/* Reads the saved raffle list. Returns null when the browser refuses storage. */
+function rfHistGet(){
+try{const s=localStorage.getItem(RF_HK);if(!s)return [];const j=JSON.parse(s);return Array.isArray(j)?j.filter(x=>x&&typeof x.id==='string'&&typeof x.code==='string'&&Number.isFinite(x.t)).slice(0,RF_HMAX):[]}catch(e){return null}}
+
+/* Writes the saved raffle list and drops the oldest items when storage is full. Returns false when it cannot save. */
+function rfHistPut(list){
+let l=list.slice(0,RF_HMAX);
+for(;;){
+try{localStorage.setItem(RF_HK,JSON.stringify(l));return true}catch(e){if(l.length<=1)return false;l=l.slice(0,l.length-1)}}}
+
+/* Adds or updates one raffle at the top of the list. Only small data is kept, the draw is replayed when it is opened. */
+function rfHistSave(a,extra){
+const cur=rfHistGet();if(cur===null)return false;
+const old=cur.find(x=>x.id===a.commit),item=Object.assign({id:a.commit,t:Date.now(),code:a.code,n:a.title||'',d:a.drawBlockHeight},old?{proof:old.proof,ev:old.ev}:{},extra||{});
+const ok=rfHistPut([item].concat(cur.filter(x=>x.id!==a.commit)));
+rfHistView();return ok}
+
+/* Returns the small part of a draw result that is kept in the history */
+function rfProofSlim(p){return p?{commit:p.commit,drawBlockHash:p.drawBlockHash,generatedAt:p.generatedAt}:undefined}
+
+/* Builds the history card */
+function rfHistView(){
+const o=$('rfhl'),h=$('rfhs');if(!o)return;
+const l=rfHistGet();
+if(h)h.textContent=l?'('+l.length+')':'';
+if(l===null){o.innerHTML='<p class="rf-hp">'+RFT.histOff+'</p>';return}
+const bar='<div class="opd-ac"><button type="button" class="obt" data-rf="hexp"'+(l.length?'':' disabled')+'>'+RFT.histExport+'</button><button type="button" class="obt" data-rf="himp">'+RFT.histImport+'</button></div>';
+if(!l.length){o.innerHTML='<p class="rf-hp">'+RFT.histEmpty+'</p>'+bar;return}
+o.innerHTML='<ul class="rf-hl">'+l.map(x=>'<li><div><b'+(x.n?'':' class="mono"')+'>'+esc(x.n||x.id.slice(0,12))+'</b><span class="rf-hp">'+esc(new Date(x.t).toISOString().slice(0,16).replace('T',' '))+(x.proof?' - '+RFT.histDrawn:'')+(x.ev&&RF_STS.indexOf(x.ev.status)>=0?' - '+esc(x.ev.status):'')+'</span></div><div class="rf-hb"><button type="button" class="obt" data-rf="hopen" data-hid="'+esc(x.id)+'">'+RFT.histOpen+'</button><button type="button" class="rf-x" data-rf="hdel" data-hid="'+esc(x.id)+'" aria-label="'+RFT.histDelete+'" title="'+RFT.histDelete+'">'+RF_IC.x+'</button></div></li>').join('')+'</ul>'+bar;setTimeout(()=>{rfHistFlag().catch(()=>{})},0)}
+
+/* Rebuilds a full draw result by replaying the shuffle from the draw block hash. The block hash itself is checked against the chain by the caller. */
+async function rfProofRebuild(s,a){
+try{
+if(!s||typeof s!=='object'||s.commit!==a.commit||!hex64(s.drawBlockHash))return null;
+const dh=String(s.drawBlockHash).toLowerCase(),seed=await rfSeed(dh,a.participantsHash),sh=await rfShuffle(a.participants,seed);
+return {version:RF_VER,generatedAt:rfStr(s.generatedAt,40),commit:a.commit,title:a.title||'',postUrl:a.postUrl||'',participants:a.participants,participantsHash:a.participantsHash,winnersCount:a.winnersCount,prizes:a.prizes,announcedAtHeight:a.announcedAtHeight,announcedAtHash:a.announcedAtHash,drawBlockHeight:a.drawBlockHeight,drawBlockHash:dh,finalSeed:seed,shuffledParticipants:sh.order,winners:sh.order.slice(0,a.winnersCount)}
+}catch(e){return null}}
+
+/* Fills the setup step from an announcement without marking it as changed */
+function rfFill(a){
+const t=$('rfp'),b=$('rfb'),w=$('rfw'),z=$('rfpz'),l=$('rfpl'),pb=$('rfpb'),tt=$('rft'),tu=$('rfu');
+if(tt)tt.value=a.title||'';if(tu)tu.value=a.postUrl||'';
+if(t)t.value=a.participants.join('\n');
+if(b)b.value=a.drawBlockHeight;
+if(z&&l&&pb){z.checked=a.prizes.length>0;pb.hidden=!z.checked;l.innerHTML='';a.prizes.forEach(x=>{l.insertAdjacentHTML('beforeend',rfPzRow());rfPzSet(l.lastElementChild,x)});rfWuDetect();const ub=$('rfwub');if(ub)ub.hidden=!z.checked;rfPzNum()}
+if(w){w.value=a.winnersCount;w.disabled=!!(z&&z.checked)}
+rfKind();rfFmt()}
+
+/* Opens a saved raffle again. Saved results are replayed and saved checks are judged again from the saved post. */
+async function rfHistOpen(id){
+const l=rfHistGet(),x=l&&l.find(y=>y.id===id),o=$('rflo');if(!x)return;
+try{
+const a=await rfDecode(x.code);
+if(a.commit!==x.id)throw new Error('mm_bad');
+rfLeave();
+RF.ann=a;RF.parts=a.participants;RF.hash=a.participantsHash;RF.canon=JSON.stringify(a.participants);RF.proof=null;RF.ev=null;RF.shot=null;
+if(x.proof){
+const p=await rfProofRebuild(x.proof,a);
+if(p){try{const bi=await rfBlockInfo(a.drawBlockHeight);if(bi.hash===p.drawBlockHash)RF.proof=p}catch(e){}}}
+if(x.ev&&x.ev.post&&typeof x.ev.post==='object'){
+const post=rfPostClean(x.ev.post),bt=rfBtClean(x.ev.bt),jd=await rfJudge(a,post,bt);
+RF.ev={post:post,judge:jd,status:jd.status,fetchedAt:post.fetchedAt||'',url:rfOk(rfStr(x.ev.url,300)),bt:bt,old:true}}
+rfFill(a);rfAnnView();
+rfGo(RF.proof?3:2)
+}catch(e){if(o)o.innerHTML='<div class="xer">'+esc(rfCodeErr(e))+'</div>'}}
+
+/* Removes one saved raffle */
+function rfHistDel(id){const l=rfHistGet();if(l===null)return;rfHistPut(l.filter(x=>x.id!==id));rfHistView()}
+
+/* Downloads the saved raffle list as a JSON file */
+function rfHistExport(){
+const l=rfHistGet();if(!l||!l.length)return;
+rfSave('mmid-raffle-history.json',new Blob([JSON.stringify({format:'mmid-raffle-history',v:1,items:l},null,2)],{type:'application/json'}))}
+
+/* Reads a history file and merges the valid raffles into the list */
+async function rfHistImport(file){
+const o=$('rfhm');if(!o||!file)return;
+const say=(c,t)=>{o.innerHTML='<div class="'+c+'">'+esc(t)+'</div>'};
+if(file.size>RF_ZMAX){say('xer',RFT.histBad);return}
+let j=null;try{j=JSON.parse(await file.text())}catch(e){}
+if(!j||j.format!=='mmid-raffle-history'||!Array.isArray(j.items)){say('xer',RFT.histBad);return}
+const cur=rfHistGet();if(cur===null){say('xer',RFT.histOff);return}
+const add=[];let skip=0;
+for(const x of j.items.slice(0,RF_HMAX*2)){
+try{
+if(!x||typeof x.id!=='string'||typeof x.code!=='string')throw 0;
+const a=await rfDecode(x.code);if(a.commit!==x.id)throw 0;
+const pr=x.proof&&typeof x.proof==='object'&&x.proof.commit===a.commit&&hex64(x.proof.drawBlockHash)?{commit:a.commit,drawBlockHash:String(x.proof.drawBlockHash).toLowerCase(),generatedAt:rfStr(x.proof.generatedAt,40)}:undefined;
+const ev=x.ev&&typeof x.ev==='object'&&x.ev.post&&typeof x.ev.post==='object'&&RF_STS.indexOf(x.ev.status)>=0?{status:x.ev.status,fetchedAt:rfStr(x.ev.fetchedAt,40),url:rfOk(rfStr(x.ev.url,300)),post:rfPostClean(x.ev.post),bt:rfBtClean(x.ev.bt)}:undefined;
+add.push({id:a.commit,t:Number.isFinite(x.t)?x.t:Date.now(),code:a.code,n:a.title||'',proof:pr,ev:ev})
+}catch(e){skip++}}
+const seen=new Set(),all=add.concat(cur).filter(x=>seen.has(x.id)?false:(seen.add(x.id),true)).sort((p,q)=>q.t-p.t);
+const ok=rfHistPut(all);
+rfHistView();
+const m=$('rfhm');if(m)m.innerHTML='<div class="'+(ok&&add.length?'rf-nt':'xer')+'">'+esc(rff('histDone',f(add.length),f(skip)))+'</div>'}
+
+/* ===== Files, hashes and ZIP ===== */
+
+/* Starts a download of a blob */
+function rfSave(name,blob){
+const u=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(u),2000)}
+
+/* Returns the SHA-256 hex digest of bytes */
+async function rfShaBytes(u){return rfHex(new Uint8Array(await crypto.subtle.digest('SHA-256',u)))}
+
+let RF_CRC=null;
+/* Returns the CRC-32 of bytes */
+function rfCrc(u){
+if(!RF_CRC){RF_CRC=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;RF_CRC[n]=c>>>0}}
+let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=RF_CRC[(c^u[i])&255]^(c>>>8);
+return (c^0xFFFFFFFF)>>>0}
+
+/* Builds a ZIP file without compression from a list of {name, data} */
+function rfZip(files){
+const te=new TextEncoder(),parts=[],cd=[];let off=0;
+const d=new Date(),dt=((d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate())&0xFFFF,tm=(d.getHours()<<11|d.getMinutes()<<5|(d.getSeconds()>>1))&0xFFFF;
+for(const fl of files){
+const nm=te.encode(fl.name),crc=rfCrc(fl.data),h=new DataView(new ArrayBuffer(30));
+h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);
+h.setUint32(14,crc,true);h.setUint32(18,fl.data.length,true);h.setUint32(22,fl.data.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+parts.push(new Uint8Array(h.buffer),nm,fl.data);
+const c=new DataView(new ArrayBuffer(46));
+c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);
+c.setUint32(16,crc,true);c.setUint32(20,fl.data.length,true);c.setUint32(24,fl.data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+cd.push(new Uint8Array(c.buffer),nm);
+off+=30+nm.length+fl.data.length}
+let cs=0;for(const x of cd)cs+=x.length;
+const e=new DataView(new ArrayBuffer(22));
+e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:'application/zip'})}
+
+/* Reads a ZIP file and returns a map of name to bytes. Only stored and deflate entries are accepted and sizes are limited. */
+async function rfUnzip(u){
+const v=new DataView(u.buffer,u.byteOffset,u.byteLength);
+let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--){if(v.getUint32(i,true)===0x06054b50){e=i;break}}
+if(e<0)throw new Error('zip_bad');
+const n=v.getUint16(e+10,true),co=v.getUint32(e+16,true);
+if(n>RF_ZN||co>=u.length)throw new Error('zip_bad');
+const out={},td=new TextDecoder();let p=co,total=0;
+for(let i=0;i<n;i++){
+if(p+46>u.length||v.getUint32(p,true)!==0x02014b50)throw new Error('zip_bad');
+const fl=v.getUint16(p+8,true),me=v.getUint16(p+10,true),crc=v.getUint32(p+16,true),cs=v.getUint32(p+20,true),us=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),kl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+const name=td.decode(u.subarray(p+46,p+46+nl));
+p+=46+nl+xl+kl;
+if(fl&1||(me!==0&&me!==8)||us>RF_ZMAX||cs>RF_ZMAX||cs===0xFFFFFFFF||us===0xFFFFFFFF)throw new Error('zip_bad');
+total+=us;if(total>RF_ZMAX)throw new Error('zip_big');
+if(/\/$/.test(name))continue;
+if(out[name])throw new Error('zip_bad');
+if(lo+30>u.length||v.getUint32(lo,true)!==0x04034b50)throw new Error('zip_bad');
+const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);
+if(ds+cs>u.length)throw new Error('zip_bad');
+const raw=u.subarray(ds,ds+cs),dat=me===0?raw:await rfInflate(raw,us+1);
+if(dat.length!==us||rfCrc(dat)!==crc)throw new Error('zip_bad');
+out[name]=dat}
+return out}
+
+/* ===== Screenshot rendering in the browser ===== */
+
+/* Returns the longest part of a word that fits the width, found by halving */
+function rfFit(c,word,w){
+let lo=1,hi=word.length;
+while(lo<hi){const mid=(lo+hi+1)>>1;if(c.measureText(word.slice(0,mid)).width<=w)lo=mid;else hi=mid-1}
+return lo}
+
+/* Breaks a text into lines that fit a width. Long words are cut by character. */
+function rfWrap(c,text,w,max){
+const out=[];let cut=false;
+outer:for(const para of String(text).split('\n')){
+if(!para){out.push('');if(out.length>max){cut=true;break}continue}
+let line='';
+for(let word of para.split(' ')){
+const t=line?line+' '+word:word;
+if(c.measureText(t).width<=w){line=t;continue}
+if(line){out.push(line);line=''}
+while(word.length>1&&c.measureText(word).width>w){const k=rfFit(c,word,w);out.push(word.slice(0,k));word=word.slice(k);if(out.length>max){cut=true;break outer}}
+line=word}
+out.push(line);
+if(out.length>max){cut=true;break}}
+let r=out;
+if(r.length>max||cut){r=out.slice(0,max);if(r.length){const l=r[r.length-1];r[r.length-1]=l.slice(0,Math.max(0,l.length-3))+'...'}}
+r.cut=cut||out.length>max;
+return r}
+
+/* Draws the evidence image from the data checked by the Worker. The source HTML is never used. */
+function rfDrawEvidence(ev,a){
+const W=1200,PD=44,IW=W-PD*2,LB=230,SA='system-ui,-apple-system,Segoe UI,Roboto,sans-serif',MO='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',BL=46;
+const cv=document.createElement('canvas'),c=cv.getContext('2d'),p=ev.post,ops=[];
+const col={ok:'#1e8a4c',bad:'#c62f2f',na:'#b7791f'}[rfStCls(ev.status)];
+let y=PD;
+const row=(k,v,mono)=>{
+const fk='600 15px '+SA,fv=mono?'14px '+MO:'15px '+SA;
+ops.push({t:k,font:fk,color:'#5b6573',x:PD,y:y+17});
+c.font=fv;const ls=rfWrap(c,v||'-',IW-LB,6);
+for(const l of ls){ops.push({t:l,font:fv,color:'#16202c',x:PD+LB,y:y+17});y+=22}
+if(!ls.length)y+=22;
+y+=4};
+c.font='700 20px '+SA;
+const sw=c.measureText(ev.status).width;
+ops.push({t:'Mempool.my.id',font:'700 26px '+SA,color:'#16202c',x:PD,y:y+24});
+ops.push({t:RFT.shotTitle,font:'15px '+SA,color:'#5b6573',x:PD,y:y+50});
+ops.push({t:ev.status,font:'700 20px '+SA,color:col,x:W-PD-sw,y:y+28});
+y+=74;
+ops.push({line:1,y:y});y+=18;
+row(RFT.pfPlatform,(RFT['pl_'+p.platform]||p.platform)+(p.channel?' '+p.channel:''));
+row(RFT.pfAuthor,(p.author||'-')+(p.authorId?' ('+RFT.pfProfile+' '+p.authorId+')':'')+(p.isOP?' '+RFT.pfOp:''));
+if(p.topicId)row(RFT.pfTopicMsg,p.topicId+' / '+p.messageId,1);else row(RFT.pfMsg,p.messageId,1);
+const pb=p.published||{},tzn=pb.tz?RFT['tz_'+pb.tz.basis]||'':'';
+row(RFT.pfPublished,(pb.iso?pb.iso+(tzn?' ('+tzn+')':''):pb.raw||'-')+(pb.raw&&pb.iso?' - '+pb.raw:''));
+const ed=p.edited||{status:'unknown'};
+row(RFT.pfEdit,ed.status==='edited'?RFT.pfEdited+(ed.iso?' '+ed.iso:''):ed.status==='unknown'?RFT.pfEditCannot:RFT.pfNoEditShort);
+if(a.title)row(RFT.raffleTitleLbl,a.title);row(RFT.announcementId,a.commit,1);row(RFT.configurationHash,a.cfgHash,1);
+row(RFT.createdAfterBlock,'#'+a.announcedAtHeight+' '+a.announcedAtHash,1);row(RFT.winnerBlock,'#'+a.drawBlockHeight,1);
+row(RFT.pfLink,p.url,1);row(RFT.pfFetched,ev.fetchedAt||'-');
+y+=6;ops.push({line:1,y:y});y+=22;
+ops.push({t:RFT.announcementText,font:'700 17px '+SA,color:'#16202c',x:PD,y:y+14});y+=30;
+c.font='13px '+MO;
+const body=rfWrap(c,String(p.content||'').slice(0,BL*160),IW-28,BL);
+const bh=body.length*19+24;
+ops.push({box:1,y:y,h:bh});
+body.forEach((l,i)=>ops.push({t:l,font:'13px '+MO,color:'#16202c',x:PD+14,y:y+19+i*19}));
+y+=bh+16;
+if(p.contentTruncated||body.cut||String(p.content||'').length>BL*160){ops.push({t:RFT.shotCut,font:'italic 13px '+SA,color:'#5b6573',x:PD,y:y+12});y+=24}
+y+=6;
+c.font='13px '+SA;
+for(const l of rfWrap(c,RFT.shotNote,IW,4)){ops.push({t:l,font:'13px '+SA,color:'#5b6573',x:PD,y:y+13});y+=19}
+y+=PD-10;
+cv.width=W;cv.height=Math.min(Math.ceil(y),9000);
+c.fillStyle='#ffffff';c.fillRect(0,0,cv.width,cv.height);
+c.fillStyle=col;c.fillRect(0,0,12,cv.height);
+c.textAlign='left';
+for(const o of ops){
+if(o.line){c.fillStyle='#dfe4ea';c.fillRect(PD,o.y,IW,2);continue}
+if(o.box){c.fillStyle='#f4f6f8';c.fillRect(PD,o.y,IW,o.h);c.strokeStyle='#dfe4ea';c.lineWidth=1;c.strokeRect(PD+.5,o.y+.5,IW-1,o.h-1);continue}
+c.font=o.font;c.fillStyle=o.color;c.fillText(o.t,o.x,o.y)}
+return cv}
+
+/* Turns a canvas into PNG bytes */
+function rfPng(cv){return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'))}
+
+/* ===== Evidence package ===== */
+
+/* Builds the Proof JSON object, a superset of the older proof with the announcement evidence added */
+function rfProofObj(){
+const a=RF.ann,e=RF.ev,base=RF.proof?Object.assign({},RF.proof):{version:RF_VER,commit:a.commit,title:a.title||'',postUrl:a.postUrl||'',participants:a.participants,participantsHash:a.participantsHash,winnersCount:a.winnersCount,prizes:a.prizes,announcedAtHeight:a.announcedAtHeight,announcedAtHash:a.announcedAtHash,drawBlockHeight:a.drawBlockHeight};
+base.configurationHash=a.cfgHash;base.raffleCode=a.code;
+if(e&&e.post&&e.post.ok){
+const p=e.post;
+base.evidence={format:'mmid-evidence-1',status:e.status,platform:p.platform,url:p.url,topicId:p.topicId,messageId:p.messageId,author:p.author,profileId:p.authorId,isOP:p.isOP,subject:p.subject,
+published:p.published,edited:p.edited,originalPostContent:p.content,contentTruncated:!!p.contentTruncated,quotesRemoved:p.quotesRemoved,media:p.media||[],archive:p.archive||null,adapter:p.adapter,fetchedAt:e.fetchedAt,screenshotSha256:RF.shot?RF.shot.sha:null}}
+return base}
+
+/* Makes the PNG, the Proof JSON and both hashes from the current evidence */
+async function rfShotBuild(){
+const e=RF.ev;if(!e||!e.post||!e.post.ok||!RF.ann)return null;
+const cv=rfDrawEvidence(e,RF.ann),blob=await rfPng(cv),sha=await rfShaBytes(await blob.arrayBuffer());
+RF.shot={blob:blob,sha:sha,canvas:cv,json:'',jsonSha:''};
+await rfShotRefresh();
+return RF.shot}
+
+/* Rebuilds the Proof JSON and its hash, so the shown hash is always the hash of the file that is downloaded */
+async function rfShotRefresh(){
+if(!RF.shot||!RF.ev||!RF.ann)return;
+RF.shot.json=JSON.stringify(rfProofObj(),null,2);RF.shot.jsonSha=await rfShaBytes(new TextEncoder().encode(RF.shot.json))}
+
+/* Downloads the Proof JSON that goes with the shown hash */
+async function rfJsonDownload(){
+if(!RF.shot)return;
+await rfShotRefresh();rfEvView();
+rfSave('raffle-proof.json',new Blob([RF.shot.json],{type:'application/json'}))}
+
+/* Downloads the evidence package as a ZIP file */
+async function rfZipDownload(){
+if(!RF.shot)return;
+await rfShotRefresh();rfEvView();
+const te=new TextEncoder(),png=new Uint8Array(await RF.shot.blob.arrayBuffer()),js=te.encode(RF.shot.json);
+const sums=RF.shot.sha+'  announcement.png\n'+await rfShaBytes(js)+'  raffle-proof.json\n';
+rfSave('raffle-evidence.zip',rfZip([{name:'raffle-evidence/raffle-proof.json',data:js},{name:'raffle-evidence/announcement.png',data:png},{name:'raffle-evidence/evidence.sha256',data:te.encode(sums)}]))}
+
+/* Builds the evidence area of the announcement step */
+function rfEvView(){
+const o=$('rfev');if(!o||!RF.ann)return;
+const e=RF.ev,u=$('rfpu'),keep=u?u.value:'';
+let h='<div class="rf-cd"><h3>'+RFT.pfTitle+'</h3><p class="rf-hp">'+RFT.pfHelp+'</p><label class="rf-lt" for="rfpu">'+RFT.pfUrl+'</label><div class="rf-uc"><input id="rfpu" type="text" inputmode="url" maxlength="'+RF_UMAX+'" placeholder="'+RFT.pfUrlExample+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn" id="rfec" data-rf="evcheck">'+RFT.pfCheck+'</button></div><p class="rf-hp rf-tp">'+RFT.pfPlatforms+'</p><div id="rfem" aria-live="polite"></div></div>';
+if(e){
+const G=[['av',RFT.announcement],['bv',RFT.block]];
+h+='<div class="rf-out">'+(e.old?'<div class="rf-nt">'+RFT.pfSaved+'</div>':'')+rfStBanner(e.status,esc(rfEvSub(e.status)))+rfRowsHtml(e.judge.rows,G)
++(e.post&&e.post.ok?'<div class="rf-h">'+RFT.shotHead+'</div><p class="rf-hp">'+RFT.shotHelp+'</p><div class="opd-ac"><button type="button" class="btn" data-rf="evcap">'+RFT.shotCapture+'</button>'+(RF.shot?'<button type="button" class="obt" data-rf="evpng">'+RFT.shotDownload+'</button><button type="button" class="obt" data-rf="evzip">'+RFT.shotZip+'</button><button type="button" class="obt" data-rf="evjson">'+RFT.shotJson+'</button>':'')+'</div><div id="rfsp" class="rf-sh"></div>'
++(RF.shot?'<div class="rf-box"><div class="rf-kv"><span>'+RFT.shotPngHash+'</span><code class="mono">'+esc(RF.shot.sha)+'</code>'+cpBtn(RF.shot.sha)+'</div><div class="rf-kv"><span>'+RFT.shotJsonHash+'</span><code class="mono">'+esc(RF.shot.jsonSha)+'</code>'+cpBtn(RF.shot.jsonSha)+'</div></div><p class="rf-hp">'+RFT.shotHashNote+'</p>':''):'')+'</div>'}
+o.innerHTML=h;
+if(!e&&RF.ann.postUrl&&RF.autoEv!==RF.ann.commit){const cm=RF.ann.commit;RF.autoEv=cm;setTimeout(()=>{if(RF.ann&&RF.ann.commit===cm&&!RF.ev&&!RF.busy)rfEvCheck(true)},400)}
+const nu=$('rfpu');if(nu){nu.value=keep||(e&&e.url)||RF.ann.postUrl||'';if(RF.ann.postUrl)nu.readOnly=true}
+const sp=$('rfsp');
+if(sp&&e&&e.post&&e.post.ok){const cv=RF.shot?RF.shot.canvas:rfDrawEvidence(e,RF.ann);cv.className='rf-cv';sp.innerHTML='';sp.appendChild(cv)}}
+
+/* Returns the short sentence that explains a status */
+function rfEvSub(s){return s==='VERIFIED'?RFT.pfSubOk:s==='FAILED'?RFT.pfSubBad:RFT.pfSubNa}
+
+/* Reads the post address, asks the Worker, compares it with the locked raffle and shows the result */
+async function rfEvCheck(auto){
+const a=RF.ann,u=$('rfpu'),m=$('rfem'),b=$('rfec');if(!a||!u||!m||!b||RF.busy)return;
+const url=u.value.trim();
+if(!/^https:\/\/[^\s]{6,}$/.test(url)||url.length>RF_UMAX){m.innerHTML='<div class="xer">'+RFT.pfBadUrl+'</div>';return}
+const my=++RF.es,say=t=>{if(my===RF.es)m.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(t)+'</div>'};
+RF.busy=true;b.disabled=true;say(RFT.pfReading);
+try{
+const post=await rfFetchPost(url);
+if(my!==RF.es)return;
+if(!post.ok&&(post.code==='bad_url'||post.code==='host_not_allowed')){m.innerHTML='<div class="xer">'+RFT.pfBadUrl+'</div>';return}
+if(!post.ok&&post.code==='rate_limited'){m.innerHTML='<div class="xer">'+RFT.tooManyRequestsWait+'</div>';return}
+say(RFT.pfComparing);
+let bt=null;try{bt=await rfBt(a)}catch(e){}
+if(my!==RF.es)return;
+const jd=await rfJudge(a,post,bt);
+if(my!==RF.es)return;
+RF.ev={post:post,judge:jd,status:jd.status,fetchedAt:post.fetchedAt||new Date().toISOString().replace(/\.\d+Z$/,'Z'),url:post.ok&&post.url?post.url:url,bt:bt,old:false};
+RF.shot=null;
+rfEvView();
+if(jd.status==='VERIFIED'&&!auto)rfSetLocked(true);
+rfHistSave(a,{ev:rfEvSlim()})
+}catch(e){if(my===RF.es)m.innerHTML='<div class="xer">'+esc(rfErrText(e))+'</div>'}
+finally{RF.busy=false;const x=$('rfec');if(x)x.disabled=false}}
+
+/* Returns the small copy of the evidence that is kept in the local history. The judgement is not kept, it is made again when the raffle is opened. */
+function rfEvSlim(){const e=RF.ev;return e?{status:e.status,fetchedAt:e.fetchedAt,url:e.url,post:e.post,bt:e.bt}:undefined}
+
+/* Draws the screenshot, then shows the hashes and the download buttons */
+async function rfCapture(){
+try{
+if(!RF.ev||!RF.ev.post||!RF.ev.post.ok)return;
+await rfShotBuild();rfEvView()
+}catch(e){const x=$('rfsp');if(x)x.innerHTML='<div class="xer">'+RFT.shotFail+'</div>'}}
+
+/* Locks or unlocks the setup fields. A locked raffle cannot change, a new raffle needs a new announcement. */
+function rfSetLocked(b){
+RF.locked=b;
+const c=$('rfc');if(!c)return;
+c.querySelectorAll('input,textarea,button,select').forEach(x=>{if(x.dataset.rf==='newraffle'||x.dataset.rf==='step'||x.closest('#rfhd'))return;x.disabled=b});
+const n=$('rflc');if(n)n.innerHTML=b?'<div class="rf-nt">'+RFT.lockedNote+' <button type="button" class="obt" data-rf="newraffle">'+RFT.newRaffle+'</button></div>':'';
+if(!b){rfPzNum();rfWinSync()}}
+
+/* Clears the current raffle so that a new one with a new Announcement ID can be made */
+function rfLeave(){
+RF.es++;RF.rs++;RF.ds++;RF.busy=false;RF.locked=false;RF.ev=null;RF.shot=null;clearInterval(RF.tm);RF.tm=0;
+RF.ann=null;RF.proof=null;RF.hash='';
+rfSetLocked(false);
+const a=$('rfao'),d=$('rfdo'),o=$('rflo');if(a)a.innerHTML='';if(d)d.innerHTML='';if(o)o.innerHTML=''}
+
+/* ===== Check again from an evidence package or a Proof JSON ===== */
+
+/* Reads the files of an evidence package or a plain Proof JSON and checks everything again */
+async function rfRevFile(file){
+const o=$('rfro');if(!o||!file||RF.busy)return;
+const my=++RF.rs,alive=()=>my===RF.rs,say=t=>{if(alive())o.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(t)+'</div>'},fail=t=>{o.innerHTML='<div class="xer">'+esc(t)+'</div>'};
+RF.busy=true;
+try{
+if(file.size>RF_ZMAX){fail(RFT.revBig);return}
+say(RFT.revReading);
+const buf=new Uint8Array(await file.arrayBuffer());
+let jsonBytes=null,pngBytes=null,sums='';
+if(buf.length>3&&buf[0]===0x50&&buf[1]===0x4b){
+let z;try{z=await rfUnzip(buf)}catch(e){fail(e&&e.message==='zip_big'?RFT.revBig:RFT.revZip);return}
+const pick=n=>Object.keys(z).find(k=>k.split('/').pop()===n);
+const jn=pick('raffle-proof.json'),pn=pick('announcement.png'),sn=pick('evidence.sha256');
+if(!jn){fail(RFT.revNoJson);return}
+jsonBytes=z[jn];pngBytes=pn?z[pn]:null;sums=sn?new TextDecoder().decode(z[sn]):''}
+else jsonBytes=buf;
+let j=null;
+try{j=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(jsonBytes))}catch(e){}
+if(!j||typeof j!=='object'||Array.isArray(j)){fail(RFT.revJson);return}
+const R=[],add=(g,s,t,d)=>R.push({g:g,s:s,t:t,d:d||''});
+/* Configuration integrity. Every value is recomputed from the data and nothing is taken from the file as a fact. */
+let a=null;
+const parts=j.participants,okShape=Array.isArray(parts)&&parts.length>=1&&parts.length<=RF_MAX&&parts.every(x=>typeof x==='string')&&Number.isInteger(j.winnersCount)&&Array.isArray(j.prizes)&&Number.isInteger(j.drawBlockHeight)&&Number.isInteger(j.announcedAtHeight)&&typeof j.announcedAtHash==='string'&&hex64(j.announcedAtHash)&&(j.version||j.v)===RF_VER;
+if(!okShape){add('ci','bad',RFT.dataFormat,RFT.revShape)}
+else{
+const c={f:'MMID1',v:RF_VER,p:parts,w:j.winnersCount,z:j.prizes,d:j.drawBlockHeight,a:j.announcedAtHeight,h:String(j.announcedAtHash).toLowerCase()};
+if(typeof j.title==='string'&&j.title)c.t=j.title;if(typeof j.postUrl==='string'&&j.postUrl)c.u=j.postUrl;
+if(!rfValid(c))add('ci','bad',RFT.dataFormat,RFT.revShape);
+else{
+add('ci','ok',RFT.dataFormat,RFT.allRequiredPartsAre);
+a=await rfBuild(c);
+const ph=j.participantsHash!=null?String(j.participantsHash).toLowerCase():null;
+if(ph!=null)add('ci',ph===a.participantsHash?'ok':'bad',RFT.participantHash,ph===a.participantsHash?RFT.theSha256Of:rff('hashBad',a.participantsHash));
+const cm=j.commit!=null?String(j.commit).toLowerCase():null;
+add('ci',cm==null?'na':cm===a.commit?'ok':'bad',RFT.announcementId,cm==null?RFT.theDataHasNo:cm===a.commit?RFT.theAnnouncementIdMatches:RFT.theAnnouncementIdDoes);
+const ch=j.configurationHash!=null?String(j.configurationHash).toLowerCase():null;
+add('ci',ch==null?'na':ch===a.cfgHash?'ok':'bad',RFT.configurationHash,ch==null?RFT.revNoCfg:ch===a.cfgHash?RFT.revCfgOk:RFT.revCfgBad);
+if(typeof j.raffleCode==='string'){let dc=null;try{dc=await rfDecode(j.raffleCode)}catch(e){}add('ci',dc&&dc.commit===a.commit?'ok':'bad',RFT.raffleCode,dc&&dc.commit===a.commit?RFT.revCodeOk:RFT.revCodeBad)}}}
+if(!alive())return;
+/* Screenshot integrity. A matching hash only shows that the files belong together, it never shows that the post was real. */
+const ev=j.evidence&&typeof j.evidence==='object'?j.evidence:null,jsum=await rfShaBytes(jsonBytes);
+const sm={};sums.split(/\r?\n/).forEach(l=>{const m=/^([0-9a-f]{64})\s+\*?(.+)$/i.exec(l.trim());if(m)sm[m[2].split('/').pop()]=m[1].toLowerCase()});
+if(pngBytes){
+const ps=await rfShaBytes(pngBytes),rec=ev&&ev.screenshotSha256?String(ev.screenshotSha256).toLowerCase():'';
+add('si',rec?ps===rec?'ok':'bad':'in',RFT.revPngJson,rec?ps===rec?RFT.revHashOk:rff('revHashBad',ps):RFT.revNoRec);
+if(sm['announcement.png'])add('si',ps===sm['announcement.png']?'ok':'bad',RFT.revPngSum,ps===sm['announcement.png']?RFT.revHashOk:rff('revHashBad',ps))}
+else add('si','in',RFT.revPngJson,RFT.revNoPng);
+if(sm['raffle-proof.json'])add('si',jsum===sm['raffle-proof.json']?'ok':'bad',RFT.revJsonSum,jsum===sm['raffle-proof.json']?RFT.revHashOk:rff('revHashBad',jsum));
+else add('si','in',RFT.revJsonSum,RFT.revNoSum);
+add('si','in',RFT.revNotIndep,RFT.revNotIndepD);
+/* Announcement verification and Bitcoin blocks */
+let post=null,bt=null,pj=null,tipNow=null;
+if(a){
+say(RFT.revRefetch);
+try{bt=await rfBt(a)}catch(e){}
+if(!alive())return;
+if(bt)tipNow={height:bt.tip,time:bt.tipTime};
+if(ev&&typeof ev.url==='string'){post=await rfFetchPost(ev.url);if(!alive())return}
+if(!ev)add('av','na',RFT.pfSource,RFT.revNoEv);
+else{
+pj=await rfJudge(a,post,bt);
+R.push(...pj.rows);
+if(post&&post.ok){
+const same=String(post.content||'')===rfStr(ev.originalPostContent!=null?ev.originalPostContent:ev.content,60000);
+add('av',same?'ok':'bad',RFT.revSnap,same?RFT.revSnapOk:RFT.revSnapBad);
+const sp=ev.published&&typeof ev.published==='object'?ev.published.epoch:null;
+if(Number.isFinite(sp)&&post.published&&post.published.epoch&&sp!==post.published.epoch)add('av','bad',RFT.pfPublished,RFT.revPubDiff)}
+else add('av','na',RFT.revSnap,RFT.revGone)}
+/* Bitcoin result replay when the file holds a draw result */
+if(j.finalSeed||j.drawBlockHash){
+let bk=null;
+if(bt&&bt.drawMined){try{bk=await rfBlockInfo(a.drawBlockHeight)}catch(e){}}
+if(bk){
+const dh=String(j.drawBlockHash||'').toLowerCase();
+add('bv',dh===bk.hash?'ok':'bad',RFT.drawBlockHash,dh===bk.hash?RFT.theBlockHashIn:RFT.theBestChainNow);
+const seed=await rfSeed(bk.hash,a.participantsHash),sh=await rfShuffle(a.participants,seed);
+add('bv',seed===String(j.finalSeed||'').toLowerCase()?'ok':'bad',RFT.finalSeed,seed===String(j.finalSeed||'').toLowerCase()?RFT.theRecomputedSeedEquals:rff('seedBad',seed));
+const wo=JSON.stringify(sh.order.slice(0,a.winnersCount))===JSON.stringify(j.winners);
+add('bv',wo?'ok':'bad',RFT.winners,wo?RFT.recomputingGivesExactlyThe:RFT.recomputingGivesDifferentWinners)}
+else add('bv','na',RFT.drawBlock,RFT.theDrawBlockCould)}}
+if(!alive())return;
+const G=[['ci',RFT.revGCfg],['av',RFT.revGAnn],['si',RFT.revGShot],['bv',RFT.revGBlock]];
+const st=rfFinish(R).status,cfgBad=R.some(r=>r.g==='ci'&&r.s==='bad');
+const bs=a?await rfBlockSet(a,tipNow).catch(()=>null):null;
+if(alive())o.innerHTML=rfStBanner(cfgBad?'FAILED':st,esc(cfgBad?RFT.revSubCfg:rfEvSub(st)))+(a?rfContents(a,bs):'')+rfRowsHtml(R,G)
+}catch(e){if(alive())o.innerHTML='<div class="xer">'+esc(rfErrText(e))+'</div>'}
+finally{RF.busy=false}}
+
+/*rf4*/
+/* ===== Raffle title, announcement post inside the raffle code, verify page and proof bot (rf4) ===== */
+
+/* Finds a block number inside a post text, with or without thousands separators */
+function rfHasBlock(t,n){
+const s=String(n),g=[];for(let i=s.length;i>0;i-=3)g.unshift(s.slice(Math.max(0,i-3),i));
+return new RegExp('(^|[^0-9])'+g.join('[.,\' ]?')+'(?![0-9])').test(String(t||''))}
+
+/* Shows the announcement text that a raffle code decodes to */
+function rfDecoded(a){
+const txt=rfAnnBody(a);RF.dec=txt;
+return '<details class="rf-dt" open><summary>'+RFT.decodedCode+'</summary><p class="rf-hp">'+RFT.decodedHelp+'</p><div class="opd-ac"><button type="button" class="obt" data-rf="cpdec">'+RFT.copyAnnouncement+'</button></div><pre class="rf-pre">'+esc(txt)+'</pre></details>'}
+
+/* Reads the announcement post of a raffle again and shows the check and the picture, nothing is saved anywhere */
+async function rfVerPost(a,alive){
+const h=$('rfvp');if(!h||!a.postUrl)return;
+h.innerHTML='<div class="rf-h">'+RFT.pfTitle+'</div><div class="xld"><span class="xspn"></span>'+esc(RFT.pfReading)+'</div>';
+let post=null,bt=null,jd=null;
+try{
+post=await rfFetchPost(a.postUrl);if(!alive())return;
+try{bt=await rfBt(a)}catch(e){}
+if(!alive())return;
+jd=await rfJudge(a,post,bt);if(!alive())return
+}catch(e){if(alive())h.innerHTML='';return}
+const ev={post:post,judge:jd,status:jd.status,fetchedAt:post.fetchedAt||new Date().toISOString().replace(/\.\d+Z$/,'Z'),url:post.ok&&post.url?post.url:a.postUrl,bt:bt,old:false};
+h.innerHTML='<div class="rf-h">'+RFT.pfTitle+'</div>'+rfStBanner(ev.status,esc(rfEvSub(ev.status)))+rfRowsHtml(jd.rows,[['av',RFT.announcement],['bv',RFT.block]])
++(post.ok?'<div class="rf-h">'+RFT.shotHead+'</div><div id="rfvs" class="rf-sh"></div>':'');
+if(post.ok){const sp=$('rfvs');if(sp){const cv=rfDrawEvidence(ev,a);cv.className='rf-cv';sp.appendChild(cv)}}}
+
+/*rf8*/
+/* Reads the announcement post so that it can be drawn into the picture. The check that is already on screen is reused when it belongs to this raffle. */
+async function rfPostEv(a){
+if(!a||!a.postUrl)return null;
+const k=RF.ev;
+if(k&&k.post&&k.post.ok&&RF.ann&&RF.ann.commit===a.commit)return k;
+const post=await rfFetchPost(a.postUrl);
+let bt=null;
+if(post.ok){try{bt=await rfBt(a)}catch(e){}}
+const jd=await rfJudge(a,post,bt);
+return {post:post,judge:jd,status:jd.status,fetchedAt:post.fetchedAt||new Date().toISOString().replace(/\.\d+Z$/,'Z'),url:post.ok&&post.url?post.url:a.postUrl,bt:bt,old:false}}
+
+/* Draws the announcement picture that is sent to the proof bot. Everything comes from the raffle itself and from the post text that the Worker read. */
+function rfDrawAnnounce(a,ev){
+const W=1200,PD=44,IW=W-PD*2,LB=250,BL=10,SA='system-ui,-apple-system,Segoe UI,Roboto,sans-serif',MO='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const pp=ev&&ev.post?ev.post:null,NM=pp&&pp.ok?20:40;
+const cv=document.createElement('canvas'),c=cv.getContext('2d'),ops=[];
+let y=PD;
+const row=(k,v,mono)=>{
+const fk='600 15px '+SA,fv=mono?'14px '+MO:'15px '+SA;
+ops.push({t:k,font:fk,color:'#5b6573',x:PD,y:y+17});
+c.font=fv;const ls=rfWrap(c,v||'-',IW-LB,8);
+for(const l of ls){ops.push({t:l,font:fv,color:'#16202c',x:PD+LB,y:y+17});y+=22}
+if(!ls.length)y+=22;
+y+=4};
+ops.push({t:'Mempool.my.id',font:'700 26px '+SA,color:'#16202c',x:PD,y:y+24});
+ops.push({t:RFT.botImgTitle,font:'15px '+SA,color:'#5b6573',x:PD,y:y+50});
+y+=74;ops.push({line:1,y:y});y+=18;
+if(a.title)row(RFT.raffleTitleLbl,a.title);
+row(RFT.announcementId,a.commit,1);
+row(RFT.winnerBlock,'#'+a.drawBlockHeight,1);
+row(RFT.createdAfterBlock,'#'+a.announcedAtHeight+' '+a.announcedAtHash,1);
+row(RFT.numberOfWinners,String(a.winnersCount));
+if(a.prizes.length)row(RFT.prizes,a.prizes.map((x,i)=>(i+1)+'. '+x).join('\n'));
+if(a.postUrl)row(RFT.announcementPostLbl,a.postUrl,1);
+row('participantsHash',a.participantsHash,1);
+row(RFT.configurationHash,a.cfgHash,1);
+row(RFT.botCreatedAt,new Date().toISOString().replace(/\.\d+Z$/,'Z'));
+y+=6;ops.push({line:1,y:y});y+=22;
+if(pp){
+/* The announcement post. A relative time such as Today is shown with the time the post was read, because Today means nothing later. */
+const col={ok:'#1e8a4c',bad:'#c62f2f',na:'#b7791f'}[rfStCls(ev.status)];
+c.font='700 17px '+SA;
+const sw=c.measureText(ev.status).width;
+ops.push({t:RFT.pfTitle,font:'700 17px '+SA,color:'#16202c',x:PD,y:y+14});
+ops.push({t:ev.status,font:'700 17px '+SA,color:col,x:W-PD-sw,y:y+14});
+y+=32;
+if(pp.ok){
+const pb=pp.published||{},tzn=pb.tz?RFT['tz_'+pb.tz.basis]||'':'',ed=pp.edited||{status:'unknown'};
+row(RFT.pfPlatform,(RFT['pl_'+pp.platform]||pp.platform)+(pp.channel?' '+pp.channel:''));
+row(RFT.pfAuthor,(pp.author||'-')+(pp.authorId?' ('+RFT.pfProfile+' '+pp.authorId+')':'')+(pp.isOP?' '+RFT.pfOp:''));
+row(RFT.pfPublished,(pb.iso?pb.iso+(tzn?' ('+tzn+')':''):pb.raw||'-')+(pb.raw&&pb.iso?' - '+pb.raw:''));
+if(!pb.epoch||!pb.tz)row('',pb.raw&&!pb.unparsed?RFT.pfTzUnknown:RFT.pfTimeFormat);
+row(RFT.pfEdit,ed.status==='edited'?RFT.pfEdited+(ed.iso?' '+ed.iso:''):ed.status==='unknown'?RFT.pfEditCannot:RFT.pfNoEditShort);
+row(RFT.pfFetched,ev.fetchedAt||'-');
+y+=4;
+ops.push({t:RFT.announcementText,font:'700 15px '+SA,color:'#16202c',x:PD,y:y+14});y+=26;
+c.font='13px '+MO;
+const txt=String(pp.content||''),body=rfWrap(c,txt.slice(0,BL*160),IW-28,BL),bh=body.length*19+24;
+ops.push({box:1,y:y,h:bh});
+body.forEach((l,i)=>ops.push({t:l,font:'13px '+MO,color:'#16202c',x:PD+14,y:y+19+i*19}));
+y+=bh+12;
+if(pp.contentTruncated||body.cut||txt.length>BL*160){ops.push({t:RFT.shotCut,font:'italic 13px '+SA,color:'#5b6573',x:PD,y:y+12});y+=24}
+}else row(RFT.pfSource,rfEvText(pp.code));
+y+=6;ops.push({line:1,y:y});y+=22}
+ops.push({t:RFT.participants2+' ('+a.participants.length+')',font:'700 17px '+SA,color:'#16202c',x:PD,y:y+14});y+=30;
+c.font='13px '+MO;
+const names=a.participants.slice(0,NM).map((x,i)=>(i+1)+'. '+x);
+if(a.participants.length>NM)names.push('... +'+(a.participants.length-NM));
+const body=rfWrap(c,names.join('\n'),IW-28,NM+2),bh=body.length*19+24;
+ops.push({box:1,y:y,h:bh});
+body.forEach((l,i)=>ops.push({t:l,font:'13px '+MO,color:'#16202c',x:PD+14,y:y+19+i*19}));
+y+=bh+PD;
+cv.width=W;cv.height=Math.min(Math.ceil(y),8800);
+c.fillStyle='#ffffff';c.fillRect(0,0,cv.width,cv.height);
+c.fillStyle='#2563eb';c.fillRect(0,0,12,cv.height);
+c.textAlign='left';
+for(const o of ops){
+if(o.line){c.fillStyle='#dfe4ea';c.fillRect(PD,o.y,IW,2);continue}
+if(o.box){c.fillStyle='#f4f6f8';c.fillRect(PD,o.y,IW,o.h);c.strokeStyle='#dfe4ea';c.lineWidth=1;c.strokeRect(PD+.5,o.y+.5,IW-1,o.h-1);continue}
+c.font=o.font;c.fillStyle=o.color;c.fillText(o.t,o.x,o.y)}
+return cv}
+
+/* Sends the announcement picture and the raffle code straight to the Worker, which hands them to the proof bot as one Telegram post. Nothing is stored. */
+async function rfBotSend(a){
+if(!a)return;
+RF.bot={id:a.commit,s:'sending'};rfBotView();
+let s='fail';
+try{
+let ev=null;
+try{ev=await rfPostEv(a)}catch(e){}
+const blob=await rfPng(rfDrawAnnounce(a,ev)),fd=new FormData();
+fd.append('code',a.code);fd.append('file',blob,'announcement.png');
+const r=await fetch('/api/raffle/bot',{method:'POST',body:fd,cache:'no-store'});
+let j=null;try{j=await r.json()}catch(e){}
+s=j&&j.ok?'ok':j&&j.code==='bot_off'?rfBotOffKind(j.missing):'fail'
+}catch(e){}
+if(RF.ann&&RF.ann.commit===a.commit){RF.bot={id:a.commit,s:s};rfBotView()}}
+
+/*rf5*/
+/*rf6*/
+/* Tells which Worker variable is missing, so the notice can say what still has to be filled in */
+function rfBotOffKind(m){
+const a=Array.isArray(m)?m:[];
+if(a.length===1)return a[0]==='RAFFLE_USERS'?'offuser':a[0]==='RAFFLE_CHAT_ID'?'offchat':'offtoken';
+return'off'}
+
+/* Shows the state of the proof bot delivery */
+function rfBotView(){
+const o=$('rfbot');if(!o)return;
+const b=RF.bot;
+if(!b||!RF.ann||b.id!==RF.ann.commit){o.innerHTML='';return}
+o.innerHTML=b.s==='sending'?'<div class="xld"><span class="xspn"></span>'+esc(RFT.botSending)+'</div>'
+:b.s==='ok'?'<div class="rf-nt">'+RFT.botOk+'</div>'
+:b.s==='off'?'<div class="rf-nt">'+RFT.botOff+'</div>'
+:b.s==='offchat'?'<div class="rf-nt">'+RFT.botOffChat+'</div>'
+:b.s==='offtoken'?'<div class="rf-nt">'+RFT.botOffToken+'</div>'
+:b.s==='offuser'?'<div class="rf-nt">'+RFT.botOffUser+'</div>'
+:'<div class="xer">'+RFT.botFail+' <button type="button" class="obt" data-rf="botretry">'+RFT.botRetry+'</button></div>'}
+
+/*rf7*/
+/*rf9*/
+/* Asks the Worker to send the winner message to the proof bot. The Worker reads the draw block and draws the winners again by itself, so nothing sent from this page can change who is named. It tries again by itself when the Worker cannot send yet. */
+async function rfWinSend(a,n){
+if(!a||!a.code)return;
+n=n||0;
+RF.wbot={id:a.commit,s:'sending'};rfWinView();
+let s='fail';
+try{
+const fd=new FormData();fd.append('kind','win');fd.append('code',a.code);
+const r=await fetch('/api/raffle/bot',{method:'POST',body:fd,cache:'no-store'});
+let j=null;try{j=await r.json()}catch(e){}
+s=j&&j.ok?(j.short?'short':'ok'):j&&j.code==='bot_off'?'off':'fail'
+}catch(e){}
+if(!RF.ann||RF.ann.commit!==a.commit)return;
+if(s==='fail'&&n<3){
+RF.wbot={id:a.commit,s:'wait'};rfWinView();
+await new Promise(r=>setTimeout(r,[8000,20000,45000][n]));
+if(RF.ann&&RF.ann.commit===a.commit)return rfWinSend(a,n+1);
+return}
+RF.wbot={id:a.commit,s:s};rfWinView()}
+
+/* Shows the state of the winner message delivery. Before any try it offers a button, for example for a raffle that was drawn earlier. */
+function rfWinView(){
+const o=$('rfwbot');if(!o)return;
+const b=RF.wbot,mine=b&&RF.ann&&b.id===RF.ann.commit;
+if(!mine){o.innerHTML='';return}
+o.innerHTML=b.s==='sending'?'<div class="xld"><span class="xspn"></span>'+esc(RFT.winSending)+'</div>'
+:b.s==='wait'?'<div class="xld"><span class="xspn"></span>'+esc(RFT.winWait)+'</div>'
+:b.s==='ok'?'<div class="rf-nt">'+RFT.winOk+'</div>'
+:b.s==='short'?'<div class="rf-nt">'+RFT.winShort+'</div>'
+:b.s==='off'?'<div class="rf-nt">'+RFT.winOff+'</div>'
+:'<div class="xer">'+RFT.winFail+' <button type="button" class="obt" data-rf="winretry">'+RFT.botRetry+'</button></div>'}
+
+/* Searches raffles by draw block or Announcement ID, in the saved raffles of this browser and in the server queue */
+/*rf23*/async function rfVerifyId(id,bn){
+const o=$('rfvo'),tv=$('rfv'),si=$('rfsi');
+if(si)si.value=id;
+if(o&&tv){
+try{
+o.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(RFT.srLoad)+'</div>';
+const r=await fetch('https://raw.githubusercontent.com/'+RF_GH+'/main/raffles/'+bn+'/'+id+'.json',{cache:'no-store'});
+if(r.ok){
+const j=await r.json(),c=j&&typeof j.raffleCode==='string'?j.raffleCode:'';
+if(c.indexOf(RF_CODE)===0&&c.length<=RF_CMAX){
+const a=await rfDecode(c);
+if(a&&a.commit===id){const t=$('rfv');if(!t)return;t.value=c;rfVerify();return}}}
+}catch(e){}
+const x=$('rfvo');if(x)x.innerHTML=''}
+rfSearch()}
+async function rfSearch(){
+const o=$('rfsr'),b=$('rfsb'),i=$('rfsi');if(!o||!b||!i)return;
+const id=i.value.trim().toLowerCase(),bn=parseInt(b.value,10),byId=id.length>0;
+if(byId?!/^[0-9a-f]{8,64}$/.test(id):!(bn>=1&&bn<=9999999)){o.innerHTML='<div class="xer">'+esc(RFT.srBad)+'</div>';return}
+const my=RF.ss=(RF.ss||0)+1,alive=()=>my===RF.ss;
+o.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(RFT.srLoad)+'</div>';
+const found=new Map(),take=async c=>{try{const a=await rfDecode(c);if(byId?a.commit.indexOf(id)===0:a.drawBlockHeight===bn){if(!found.has(a.commit))found.set(a.commit,a)}}catch(e){}};
+const l=rfHistGet();if(l)for(const x of l){if(x&&typeof x.code==='string')await take(x.code)}
+if(!alive())return;
+try{const r=await fetch('/api/raffle/bot?find=1&'+(byId?'id='+id:'block='+bn),{method:'POST',cache:'no-store'});const j=await r.json();if(j&&j.ok&&Array.isArray(j.list))for(const c of j.list.slice(0,10)){if(typeof c==='string')await take(c)}}catch(e){}
+if(!alive())return;
+const res=[...found.values()];RF.sr=res.map(a=>a.code);
+if(!res.length){o.innerHTML='<div class="rf-nt">'+esc(RFT.srNone)+'</div>';return}
+if(res.length===1){o.innerHTML='';rfSearchOpen(0);return}
+o.innerHTML='<p class="rf-hp">'+esc(rff('srMany',f(res.length)))+'</p><ul class="rf-hl">'+res.map((a,k)=>'<li><div><b'+(a.title?'':' class="mono"')+'>'+esc(a.title||a.commit.slice(0,12))+'</b><span class="rf-hp">'+esc(RFT.winnerBlock)+' #'+f(a.drawBlockHeight)+'</span></div><div class="rf-hb"><button type="button" class="obt" data-rf="sopen" data-i="'+k+'">'+RFT.histOpen+'</button></div></li>').join('')+'</ul>'}
+
+/* Opens one search result in the check panel */
+function rfSearchOpen(k){const c=RF.sr&&RF.sr[k],v=$('rfv');if(!c||!v)return;v.value=c;rfVerify();const x=$('rfvo');if(x&&x.scrollIntoView)x.scrollIntoView({block:'start',behavior:'smooth'})}
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t&&(t.id==='rfsb'||t.id==='rfsi')){e.preventDefault();rfSearch()}});
+
+/* The verify box checks by itself as soon as a raffle code is pasted */
+document.addEventListener('input',e=>{
+const t=e.target;if(!t||t.id!=='rfv')return;
+clearTimeout(RF.vt);
+RF.vt=setTimeout(()=>{const x=$('rfv');if(x&&rfFindCode(x.value))rfVerify()},500)});
+document.addEventListener('click',e=>{
+const t=e.target.closest&&e.target.closest('[data-rf]');if(!t)return;e.preventDefault();const a=t.dataset.rf;
+if(a==='step')rfGo(+t.dataset.rs);
+else if(a==='tab')rfGo(t.dataset.t==='check'?4:(RF.cs||1));
+else if(a==='lock')rfLock();
+else if(a==='draw')rfDraw();
+else if(a==='verify')rfVerify();
+else if(a==='sample')rfSample();
+else if(a==='clear')rfClear();
+else if(a==='dl')rfDownload();
+else if(a==='cpann'&&RF.ann)rfCopy(rfAnnText(RF.ann),t);
+else if(a==='cplink'&&RF.ann)rfCopy(rfAnnLink(RF.ann),t);
+else if(a==='rep'&&RF.proof)rfCopy(rfReport(RF.proof),t);
+else if(a==='lnk'&&RF.proof)rfCopy(rfLink(RF.proof),t);
+else if(a==='pzadd'){const l=$('rfpl');if(l&&l.children.length<RF_PMAX){l.insertAdjacentHTML('beforeend',rfPzRow());rfPzNum();rfWinSync();rfDirty();const i=l.lastElementChild.querySelector('input');if(i)i.focus()}}
+else if(a==='pzdel'){const r=t.closest('.rf-pr');if(r){r.remove();rfPzNum();rfWinSync();rfDirty()}}
+else if(a==='blk'){const go=h=>{const b=$('rfb');if(b){b.value=h+(+t.dataset.n);rfDirty();rfFmt()}};if(RF.tip)go(RF.tip);else rfTip().then(x=>go(x.height)).catch(()=>{})}
+else if(a==='cpcode'&&RF.ann)rfCopy(RF.ann.code,t);
+else if(a==='cpdec'&&RF.dec)rfCopy(RF.dec,t);
+else if(a==='botretry'&&RF.ann)rfBotSend(RF.ann);
+else if(a==='winretry'&&RF.ann)rfWinSend(RF.ann,0);
+else if(a==='evcheck')rfEvCheck();
+else if(a==='evcap')rfCapture();
+else if(a==='evpng'&&RF.shot)rfSave('announcement.png',RF.shot.blob);
+else if(a==='evzip')rfZipDownload();
+else if(a==='evjson')rfJsonDownload();
+else if(a==='newraffle'){rfLeave();rfGo(1)}
+else if(a==='hexp')rfHistExport();
+else if(a==='himp'){const i=$('rfhf');if(i)i.click()}
+else if(a==='hopen')rfHistOpen(t.dataset.hid);
+else if(a==='hdel')rfHistDel(t.dataset.hid);
+else if(a==='cpfmt'&&RF.fm)rfCopy(RF.fm,t);
+else if(a==='search')rfSearch();
+else if(a==='sopen')rfSearchOpen(+t.dataset.i);
+else if(a==='revpick'){const i=$('rfrf');if(i)i.click()}
+else if(a==='toverify'&&RF.proof){const v=$('rfv'),b=$('rfvb');if(v)v.value=RF.ann&&RF.ann.commit===RF.proof.commit&&RF.ann.code?RF.ann.code:JSON.stringify(RF.proof,null,2);if(b)b.value=RF.proof.drawBlockHeight;rfGo(4);rfVerify()}});
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#rfc')||t.closest('#rfhd'))return;if(t.classList&&t.classList.contains('rf-pu')&&!t.readOnly)rfCuSet(t.value);if(t.id==='rfp')rfKind();rfWinSync();rfDirty()});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='rfhf'&&t.files&&t.files[0]){rfHistImport(t.files[0]);t.value='';return}if(t&&t.id==='rfrf'&&t.files&&t.files[0]){rfRevFile(t.files[0]);t.value='';return}if(!t||!t.closest||!t.closest('#rfc')||t.closest('#rfhd'))return;if(t.id==='rfwu')rfWuChange();
+if(t.id==='rfpz')rfPzToggle();else{rfKind();rfWinSync();rfDirty()}});
+</script>
