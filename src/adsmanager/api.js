@@ -28,6 +28,7 @@ export function createAdsManager({ db, json, SEC, adminSend, hitLimited }) {
   const init = (d) => ready || (ready = d.batch([
     d.prepare('CREATE TABLE IF NOT EXISTS adm_kv (k TEXT PRIMARY KEY, v TEXT, n INTEGER, exp INTEGER)'),
     d.prepare('CREATE TABLE IF NOT EXISTS promo (slot TEXT PRIMARY KEY, img TEXT, link TEXT, alt TEXT)'),
+    d.prepare('CREATE TABLE IF NOT EXISTS visit_day (day TEXT PRIMARY KEY, vis INTEGER NOT NULL DEFAULT 0, uv INTEGER NOT NULL DEFAULT 0, nw INTEGER NOT NULL DEFAULT 0)'),
     d.prepare('CREATE TABLE IF NOT EXISTS ads_stat (day TEXT NOT NULL, slot TEXT NOT NULL, page TEXT NOT NULL, dev TEXT NOT NULL, ctry TEXT NOT NULL, serve INTEGER NOT NULL DEFAULT 0, view INTEGER NOT NULL DEFAULT 0, click INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, slot, page, dev, ctry))'),
   ]).catch((e) => { ready = null; throw e; }));
 
@@ -84,6 +85,30 @@ export function createAdsManager({ db, json, SEC, adminSend, hitLimited }) {
       if (!st.length) return ok;
       if (Math.random() < 0.002) st.push(d.prepare('DELETE FROM ads_stat WHERE day < ?').bind(dayOf(Date.now() - 400 * 864e5)));
       ctx.waitUntil(init(d).then(() => d.batch(st)).catch(() => {}));
+    } catch (e) {}
+    return ok;
+  }
+
+  // Penghitung kunjungan. Browser yang menentukan kunjungan pertama hari ini (u) dan pertama kali (n), server hanya menambah angka. IP dan turunannya tidak disimpan.
+  async function visit(request, env, ctx, url) {
+    const ok = new Response(null, { status: 204, headers: NOSTORE });
+    try {
+      if (request.headers.get('Origin') !== url.origin) return ok;
+      const ua = request.headers.get('User-Agent') || '';
+      if (!ua || BOT.test(ua)) return ok;
+      const cip = request.headers.get('CF-Connecting-IP') || '';
+      if (cip && Object.keys(env).some((k) => /^IP_ADMIN(_\d+)?$/.test(k) && String(env[k]).trim() === cip)) return ok;
+      if (cip && (await dbAdminIp(env, cip))) return ok;
+      if (hitLimited(hits, 'v' + (cip || 'x'), 60000, 20)) return ok;
+      const raw = await request.text();
+      if (raw.length > 8) return ok;
+      const u = raw.charAt(0) === '1' ? 1 : 0, n = u && raw.charAt(1) === '1' ? 1 : 0;
+      const d = db(env), day = dayOf(Date.now());
+      ctx.waitUntil((async () => {
+        await init(d);
+        await d.prepare('INSERT INTO visit_day (day, vis, uv, nw) VALUES (?, 1, ?, ?) ON CONFLICT(day) DO UPDATE SET vis = vis + 1, uv = uv + excluded.uv, nw = nw + excluded.nw').bind(day, u, n).run();
+        if (Math.random() < 0.002) await d.prepare('DELETE FROM visit_day WHERE day < ?').bind(dayOf(Date.now() - 90 * 864e5)).run();
+      })().catch(() => {}));
     } catch (e) {}
     return ok;
   }
@@ -169,5 +194,5 @@ export function createAdsManager({ db, json, SEC, adminSend, hitLimited }) {
     });
   }
 
-  return { promo, track, admin, page };
+  return { promo, track, visit, admin, page };
 }

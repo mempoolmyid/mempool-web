@@ -1418,6 +1418,14 @@ async function quotaReport(env, now) {
     } catch (e) { out.push('Database: gagal diambil (' + why(e) + ')'); }
   }
   try {
+    const dwib = (k) => new Date(now + WIB - k * 864e5).toISOString().slice(0, 10);
+    const rows = ((await db(env).prepare('SELECT day, vis, uv, nw FROM visit_day WHERE day >= ?').bind(dwib(6)).all()).results) || [];
+    const g = (dy) => rows.find((x) => x.day === dy) || { vis: 0, uv: 0, nw: 0 };
+    const t = g(dwib(0)), y = g(dwib(1)), sv = rows.reduce((a, x) => a + (x.vis || 0), 0), su = rows.reduce((a, x) => a + (x.uv || 0), 0);
+    out.push('Pengunjung unik hari ini (WIB): ' + nfmt(t.uv) + ', baru ' + nfmt(t.nw) + ', kunjungan ' + nfmt(t.vis));
+    out.push('Kemarin: ' + nfmt(y.uv) + ' unik, ' + nfmt(y.nw) + ' baru, ' + nfmt(y.vis) + ' kunjungan | 7 hari: ' + nfmt(sv) + ' kunjungan, rata-rata ' + nfmt(Math.round(su / 7)) + ' unik per hari');
+  } catch (e) { out.push('Pengunjung unik: belum ada data (tabel dibuat saat kunjungan pertama).'); }
+  try {
     const r = await db(env).prepare('SELECT SUM(serve) s, SUM(view) v, SUM(click) c FROM ads_stat WHERE day = ?').bind(new Date(now + WIB).toISOString().slice(0, 10)).first();
     const v = (r && r.v) || 0, c = (r && r.c) || 0;
     out.push('Iklan hari ini (WIB): dimuat ' + nfmt(r && r.s) + ', tayangan ' + nfmt(v) + ', klik ' + nfmt(c) + ', CTR ' + (v ? (c / v * 100).toFixed(2) : '0.00') + '%');
@@ -1663,6 +1671,7 @@ export default {
     if (url.pathname.indexOf('/api/adm/') === 0) return ADS.admin(request, env, ctx, url);
     if (url.pathname === '/api/promo' && request.method === 'GET') return ADS.promo(env, ctx, url);
     if (url.pathname === '/api/ads/t' && request.method === 'POST') return ADS.track(request, env, ctx, url);
+    if (url.pathname === '/api/ads/v' && request.method === 'POST') return ADS.visit(request, env, ctx, url);
 
     if (url.pathname === '/.well-known/security.txt' && (request.method === 'GET' || request.method === 'HEAD')) {
       const sb = seoBase(env, url);
