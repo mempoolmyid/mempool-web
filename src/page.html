@@ -1967,7 +1967,7 @@ return h?'<div class="xnv">'+h+'</div>':''}
 const xtl=a=>'<div class="xtl">'+a.map(t=>'<div class="xtc"><span class="xtk">'+t[0]+'</span><b class="xtv">'+t[1]+'</b>'+(t[2]?'<span class="xts">'+t[2]+'</span>':'')+'</div>').join('')+'</div>';
 function txExplorer(x){const st=x.status||{},vb=Math.ceil((x.weight||0)/4)||1,tp=x.__tip,cf=st.confirmed&&tp?tp-st.block_height+1:0,fi=x.fee!=null?fiatTx(x.fee):'';
 const tl=xtl([['Status',st.confirmed?'<span class="up">Confirmed</span>':'<span class="dw">Unconfirmed</span>',cf>0?f(cf)+' konfirmasi':''],['Fee',f(x.fee)+'<small>sat</small>',fi?'≈ '+esc(fi):''],['Fee rate',f2(x.fee/vb,2)+'<small>sat/vB</small>',''],['Size',f(vb)+'<small>vB</small>',f(x.weight)+' WU']]);
-const kv='<dl class="kv bxkv">'+(st.confirmed?kvr('Block','<a class="lk" href="/block/'+esc(st.block_hash)+'">'+f(st.block_height)+'</a>')+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+'</dl>';
+const kv='<dl class="kv bxkv">'+(st.confirmed?kvr('Block','<a class="lk" href="/block/'+esc(st.block_hash)+'">'+f(st.block_height)+'</a>')+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+histRows(x)+'</dl>';
 return tl+kv+'<p class="xsub">Input dan output</p>'+txCard(x,true,undefined,true)}
 function xchips(){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?bl[0].height:0,c=[];
 if(h)c.push(['Block terbaru #'+f(h),String(h)]);c.push(['Block genesis','0'],['Halving 2024','840000'],['Transaksi pizza','a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d'],['Address genesis','1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa']);
@@ -2010,7 +2010,7 @@ if(/^bc1/i.test(q))q=q.toLowerCase();
 try{if(ADDR_RE.test(q)){const[a,x]=await Promise.all([gj('/address/'+q),gj('/address/'+q+'/txs')]),c=a.chain_stats,m=a.mempool_stats;
 t='Address';const bl=await gj('/v1/blocks').catch(()=>null);if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.forEach(y=>{y.__tip=bl[0].height});b=addressResultHtml(q,a,x)}
 else if(HEX_RE.test(q)){let x=null;try{x=await gj('/tx/'+q)}catch(e){if(e.status!==404)throw e}
-if(x){t='Transaction';const [os,bl]=await Promise.all([gj('/tx/'+q+'/outspends').catch(()=>null),gj('/v1/blocks').catch(()=>null)]);if(Array.isArray(os))x.__os=os;if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.__tip=bl[0].height;b=txExplorer(x)}
+if(x){t='Transaction';const [os,bl]=await Promise.all([gj('/tx/'+q+'/outspends').catch(()=>null),gj('/v1/blocks').catch(()=>null)]);if(Array.isArray(os))x.__os=os;if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.__tip=bl[0].height;const s=x.status||{};if(s.confirmed&&s.block_time){const h=Math.floor(s.block_time/3600)*3600,k='hp:'+h;if(!Cc[k]){HPT.add(k);const v=await fetch(U('/v1/historical-price/'+h)).then(r=>r.ok?r.json():null).catch(()=>null);if(v)Cc[k]={t:Date.now(),v}}}b=txExplorer(x)}
 else{const k=await gj('/block/'+q);t='Block '+k.height;b=blkx(k)}}
 else if(/^\d{1,7}$/.test(q)){const k=await gj('/block/'+(await gtx('/block-height/'+q)).trim());t='Block '+k.height;b=blkx(k)}
 else throw {status:400}}
