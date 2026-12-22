@@ -1719,11 +1719,21 @@ kvr('Difficulty',b.difficulty?f2(b.difficulty/1e12,2)+' T':'')+kvr('Nonce',b.non
 let th='';
 if(Array.isArray(txs)&&txs.length){const tot=b?b.tx_count:0;th=txs.map(x=>txCard(x,false)).join('')+`<div class="bxpg">${BP>0?`<button type="button" class="btn" data-bp="${BP-BPS}">‹ Sebelumnya</button>`:''}<span class="mu">${f(BP+1)}–${f(BP+txs.length)}${tot?' dari '+f(tot):''}</span>${tot&&BP+BPS<tot?`<button type="button" class="btn" data-bp="${BP+BPS}">Berikutnya ›</button>`:''}</div>`}
 return head('Block'+(b?' '+f(b.height):''))+S('Detail',hd,'',['bi:'+id],`<div class="bxbar">${backButtonHtml()}${bnv}</div>`)+S('Transaksi',th,'',['bt:'+id+':'+BP])+extSec('block',id)};
+const HPT=new Set();
+const usdKecil=v=>'$'+v.toLocaleString(LOC,v>0&&v<.01?{maximumSignificantDigits:2}:{minimumFractionDigits:2,maximumFractionDigits:2});
+const histRows=x=>{const st=x.status||{};if(!st.confirmed||!st.block_time)return '';const t=Math.floor(st.block_time/3600)*3600,k='hp:'+t;
+if(!Cc[k]){if(!HPT.has(k)){HPT.add(k);ld(k,'/v1/historical-price/'+t)}return ''}
+const p=((L(k)||{}).prices||[])[0],old=p&&p.USD;if(!(old>0))return '';
+const now=((L('rates')||{}).rates||{}).usd||(L('all')||{}).price||0;
+const two=s=>'<span>Saat dikirim</span> ≈ <b>'+usdKecil(s/1e8*old)+'</b>'+(now>0?' · <span>Sekarang</span> ≈ '+usdKecil(s/1e8*now):'');
+const vo=x.vout||[],out=vo.map((v,i)=>[v,i]).filter(a=>a[0].value>0);
+return kvr('Harga 1 BTC saat dikirim','≈ '+usdKecil(old))+out.slice(0,10).map(([v,i])=>kvr('Output '+(i+1),(v.value/1e8).toFixed(8)+' BTC<br>'+two(v.value))).join('')+
+(out.length>10?kvr('Output lainnya','<span>Tidak ditampilkan</span>'):'')+(x.fee>0?kvr('Nilai fee',two(x.fee)):'')};
 const txPage=()=>{const id=ARG,x=L('tx:'+id),tp=((Array.isArray(L('bl'))&&L('bl')[0])||{}).height,st=(x&&x.status)||{};let h='';
 if(x){const vb=Math.ceil((x.weight||0)/4)||1,cf=st.confirmed&&tp?tp-st.block_height+1:0;
 h=`<dl class="kv bxkv">`+kvr('TXID',`<span class="mono wb">${esc(x.txid)}</span>`)+kvr('Status',st.confirmed?'<span class="up">Confirmed</span>'+(cf>0?' · <span>'+f(cf)+' konfirmasi</span>':''):'<span class="dw">Unconfirmed</span>')+
 (st.confirmed?kvr('Block',`<a class="lk" href="/block/${esc(st.block_hash)}">${f(st.block_height)}</a>`)+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+
-kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,1)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+`</dl>`}
+kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,1)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+histRows(x)+`</dl>`}
 return head('Transaksi')+S('Detail',h,'',['tx:'+id],backButtonHtml())+S('Input dan output',x?txCard(Object.assign({},x,{__os:L('os:'+id)}),true,undefined,true):'','',['tx:'+id])+extSec('tx',id)};
 const halvN=bl=>{const t=Array.isArray(bl)&&bl[0]?num(bl[0].height):null;return t==null?null:{t,nx:(Math.floor(t/210000)+1)*210000}};
 const halvingH=(bl,da)=>{const h=halvN(bl);if(!h)return '';const HV=210000,rem=h.nx-h.t,sec=600,eta=new Date(halvingTarget(h.t,rem*sec*1e3)),pg=(h.t%HV)/HV*100;

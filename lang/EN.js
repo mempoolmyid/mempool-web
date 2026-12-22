@@ -843,5 +843,11 @@ export default {
     'Membuat rune baru': 'Creates a new rune',
     'Mencetak rune yang sudah ada': 'Mints an existing rune',
     'Memindahkan rune antar output': 'Moves runes between outputs',
+    'Saat dikirim': 'When sent',
+    'Sekarang': 'Now',
+    'Harga 1 BTC saat dikirim': 'Price of 1 BTC when sent',
+    'Output lainnya': 'Other outputs',
+    'Tidak ditampilkan': 'Not shown',
+    'Nilai fee': 'Fee value',
   },
 };

@@ -112,6 +112,9 @@ const lnFail = new Map();
 const LN_NEG_MS = 45000;
 const ROUTES = [
   { re: /^\/mempool$/, ttl: 15 },
+  { re: /^\/v1\/historical-price\/\d{9,10}$/, ttl: 604800, lookup: true,
+    to: (p) => '/v1/historical-price?currency=USD&timestamp=' + p.split('/').pop(),
+    ok: (b) => { try { return JSON.parse(b).prices[0].USD > 0; } catch (e) { return false; } } },
   { re: /^\/mempool\/recent$/, ttl: 10 },
   { re: /^\/v1\/fees\/mempool-blocks$/, ttl: 15 },
   { re: /^\/v1\/replacements$/, ttl: 15 },
@@ -296,7 +299,7 @@ async function handleProxy(request, ctx, url, env) {
 
   const produce = async () => {
     if (rule.ln) { const f = lnFail.get(path); if (f && Date.now() - f.t < LN_NEG_MS) return json({ error: 'upstream_unavailable', neg: 1 }, 502, { 'Cache-Control': 'no-store' }); }
-    const dbg = []; const r = await raceBases('/api' + path, rule.text ? null : (rule.ln || isJson), rule.rank, rule.ms, dbg, !!rule.ln);
+    const dbg = []; const r = await raceBases('/api' + (rule.to ? rule.to(path) : path), rule.text ? null : (rule.ln || rule.ok || isJson), rule.rank, rule.ms, dbg, !!rule.ln);
     if (rule.ln && r && r.status === 200) lnFail.delete(path);
     if (r && (r.status === 404 || r.status === 400)) return json({ error: 'not_found' }, 404, { 'Cache-Control': 'no-store' });
     if (!r || r.status !== 200) { if (rule.ln) lnFail.set(path, { t: Date.now(), tried: dbg }); if (env && path.indexOf('/v1/lightning/') === 0) ctx.waitUntil(lnDebug(env, request, path, dbg)); return json({ error: 'upstream_unavailable' }, 502, { 'Cache-Control': 'no-store' }); }

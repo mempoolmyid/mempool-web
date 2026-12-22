@@ -524,5 +524,11 @@ export default {
     'Creates a new rune': '',
     'Mints an existing rune': '',
     'Moves runes between outputs': '',
+    'When sent': '',
+    'Now': '',
+    'Price of 1 BTC when sent': '',
+    'Other outputs': '',
+    'Not shown': '',
+    'Fee value': '',
   },
 };
