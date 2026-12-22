@@ -1010,8 +1010,11 @@ function minJs(src) {
 
 function minCss(src) {
   const n = src.length;
-  let out = '', i = 0, sp = false;
-  const last = () => out.charCodeAt(out.length - 1);
+  // Hasil ditampung di array. Membaca string yang terus disambung per karakter membuat startup Worker kehabisan CPU.
+  const out = [];
+  let i = 0, sp = false, tail = '';
+  const last = () => { const p = out[out.length - 1]; return p ? p[p.length - 1] : ''; };
+  const emit = (s) => { if (!s) return; out.push(s); tail = (tail + s.slice(-3)).slice(-3); };
   while (i < n) {
     const c = src[i];
     if (c === '/' && src[i + 1] === '*') {
@@ -1022,29 +1025,29 @@ function minCss(src) {
     }
     if (c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f') { sp = true; i++; continue; }
     if (sp) {
-      const l = out ? out[out.length - 1] : '';
-      if (l && '{};,>~:('.indexOf(l) < 0 && '{};,>~)!'.indexOf(c) < 0) out += ' ';
+      const l = last();
+      if (l && '{};,>~:('.indexOf(l) < 0 && '{};,>~)!'.indexOf(c) < 0) emit(' ');
       sp = false;
     }
     if (c === '"' || c === "'") {
       let j = i + 1;
       while (j < n && src[j] !== c) { if (src[j] === '\\') j++; j++; }
-      out += src.slice(i, j + 1);
+      emit(src.slice(i, j + 1));
       i = j + 1;
       continue;
     }
-    if (c === '(' && /url$/i.test(out) && !/^\s*["']/.test(src.slice(i + 1, i + 8))) {
+    if (c === '(' && /url$/i.test(tail) && !/^\s*["']/.test(src.slice(i + 1, i + 8))) {
       const e = src.indexOf(')', i);
       const end = e < 0 ? n : e + 1;
-      out += '(' + src.slice(i + 1, end - 1).trim() + ')';
+      emit('(' + src.slice(i + 1, end - 1).trim() + ')');
       i = end;
       continue;
     }
-    if (c === '}' && out[out.length - 1] === ';') out = out.slice(0, -1);
-    out += c;
+    if (c === '}' && last() === ';') { const p = out.pop().slice(0, -1); if (p) out.push(p); }
+    emit(c);
     i++;
   }
-  return out.trim();
+  return out.join('').trim();
 }
 
 function minifyPage(html) {
