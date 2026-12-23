@@ -287,6 +287,18 @@ function slimBody(kind, body) {
   } catch (e) { return body; }
 }
 
+const FXH_CUR = (rates) => RATE_CUR.reduce((o, c) => { if (rates[c] > 0) o[c] = rates[c]; return o; }, {});
+function handleFxHistory(ctx, url) {
+  const d = url.searchParams.get('d') || '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < '2024-03-02') return json({ error: 'not_found' }, 404);
+  return swr(ctx, new Request(url.origin + '/api/fxh?d=' + d), 604800, async () => {
+    const j = (await getJson('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@' + d + '/v1/currencies/usd.min.json'))
+      || (await getJson('https://' + d + '.currency-api.pages.dev/v1/currencies/usd.min.json'));
+    if (!j || !j.usd) return json({ error: 'upstream_unavailable' }, 502, { 'Cache-Control': 'no-store' });
+    return json({ rates: FXH_CUR(j.usd) }, 200, { 'Cache-Control': 'public, max-age=604800' });
+  });
+}
+
 async function handleProxy(request, ctx, url, env) {
   const path = url.pathname.slice('/api/m'.length);
   const rule = ROUTES.find((r) => r.re.test(path));
@@ -1717,6 +1729,7 @@ export default {
       if (url.pathname === '/api/heat') return handleHeat(request, env, ctx, url);
       if (url.pathname === '/api/rates') return handleRates(request, env, ctx, url);
       if (url.pathname === '/api/knowledge') return json(url.searchParams.get('lang') === 'ID' ? KB_ID : KB_EN, 200, { 'Cache-Control': 'public, max-age=3600' });
+      if (url.pathname === '/api/fxh') return handleFxHistory(ctx, url);
       if (url.pathname === '/api/miners') return handleMiners(request, env, ctx, url);
       return json({ error: 'not_found' }, 404);
     }

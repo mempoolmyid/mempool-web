@@ -848,6 +848,37 @@ select option:checked{background:#299cdb linear-gradient(#299cdb,#299cdb);color:
 .orbtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .orbtn:hover,.orbtn.on{background:var(--ac);color:#fff}
 .xth .orbtn{margin:0;flex:none}
+.hv{display:flex;flex-direction:column;align-items:flex-end;gap:1px;width:max-content;margin:4px 0 0 auto;padding:3px 8px;border:0;border-radius:4px;background:color-mix(in srgb,var(--ok) 12%,transparent);font:500 11px/1.4 var(--mo);color:var(--mu);white-space:nowrap;cursor:pointer}
+.hv b{font-weight:600;color:var(--hd)}
+.hv i{font-style:normal;font-weight:600}
+.hv i.up{color:var(--ok)}
+.hv i.dw{color:var(--bad)}
+.xf [data-sat]{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xf .hv{flex-direction:row;gap:8px;margin:0}
+/*rapi-tx*/
+.xio ul{container-type:inline-size}
+.xr .xm{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:2px 6px}
+.xr .xad{display:contents}
+.xr .xa{order:1;flex:0 1 auto;max-width:calc(100% - 30px)}
+.xr .xm .cpb{order:2;align-self:flex-start}
+.xr .xm::after{content:"";order:3;flex-basis:100%}
+.xr .xo{order:1;flex:1 1 100%}
+.xr .xm .tgb,.xr .xm .tb{margin:0;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:500;line-height:1.4}
+.xr .xm .tgb{order:4;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.xr .xm .tb{order:5}
+.xr .xa,.xr .xv,.xr .xv small{font-size:14px;font-weight:700}
+.xr .xv .z{font-weight:400}
+.xr .xv{width:220px;min-height:46px;text-align:right}
+.xf .hv{display:none}
+.xr{align-items:flex-start}
+.xr .xa,.xr .xv{line-height:20px}
+.xr .cpb.cpi{height:20px}
+.xr .xic{margin:0;color:#fff}
+.xmid{margin-top:3px}
+.hv{flex-direction:row;justify-content:flex-end;gap:6px}
+.xr .hv{width:max-content;max-width:100%}
+@container (max-width:520px){.xr{flex-wrap:wrap}.xr .xm{order:-1;flex:1 1 100%}.xr .xv{flex:1;width:auto}}
+/*end rapi-tx*/
 .orps{padding:2px 16px 14px;border-top:1px dashed var(--ln)}
 .orps .orc{margin:12px 0 0}
 .orbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 12px;border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:8px;background:var(--bg2)}
@@ -1492,8 +1523,32 @@ applyMB(true)});
 const STY={p2pkh:'P2PKH',p2sh:'P2SH',v0_p2wpkh:'P2WPKH',v0_p2wsh:'P2WSH',v1_p2tr:'P2TR',p2pk:'P2PK'};
 const msig=a=>{const m=/OP_PUSHNUM_(\d+)\b[\s\S]*\bOP_PUSHNUM_(\d+) OP_CHECKMULTISIG/.exec(String(a||''));return m?[+m[1],+m[2]]:null};
 const bdg=(ty,asm)=>{const m=msig(asm);return (STY[ty]?`<span class="tb">${STY[ty]}</span>`:'')+(m?`<span class="tb tm">Multisig ${m[0]} of ${m[1]}</span>`:'')};
+const HVON=new Set(),HVNOW=new Set();
+const hvOld=h=>{const p=((L('hp:'+h)||{}).prices||[])[0];return p&&p.USD>0?p.USD:0};
+const hvDay=h=>new Date(h*1000).toISOString().slice(0,10);
+const hvFx=h=>((L('fx:'+hvDay(h))||{}).rates||{})[CUR]||0;
+const hvFmt=(v,c)=>v>0&&v<.01?(c==='usd'?'$':c.toUpperCase()+' ')+v.toLocaleString(LOC,{maximumSignificantDigits:2}):mny(v,c);
+const hvLabel=()=>T('Nilai {c}').replace('{c}',CUR.toUpperCase());
+const hvHtml=(id,h,sat)=>{const u=HVON.has(id)?hvOld(h):0;if(!u)return '';
+const r=(L('rates')||{}).rates||{},fx=CUR==='usd'?1:hvFx(h),c=fx&&(CUR==='usd'||r[CUR]>0)?CUR:'usd';
+const old=sat/1e8*u*(c==='usd'?1:fx),now=sat/1e8*(c==='usd'?(r.usd||(L('all')||{}).price||0):r[c]),cur=HVNOW.has(id)&&now>0,pc=cur?(now/old-1)*100:0;
+return '<button type="button" class="hv" data-hvn><span>'+T(cur?'Kini':'Saat tx')+' <b>≈ '+hvFmt(cur?now:old,c)+'</b></span>'+(cur&&old>0?'<i class="'+(pc>=0?'up':'dw')+'">'+(pc>=0?'▲ ':'▼ ')+Math.abs(pc).toFixed(1)+'%</i>':'')+'</button>'};
+const hvGet=async(k,u)=>{if(Cc[k])return;const v=await fetch(U(u)).then(r=>r.ok?r.json():null).catch(()=>null);if(v)Cc[k]={t:Date.now(),v}};
+const hvLoad=h=>Promise.all([hvGet('hp:'+h,'/v1/historical-price/'+h),CUR==='usd'?0:hvGet('fx:'+hvDay(h),'/api/fxh?d='+hvDay(h))]);
+const hvDraw=()=>document.querySelectorAll('article.xt[data-id]').forEach(a=>{const b=a.querySelector('[data-hv]');if(!b)return;const id=a.dataset.id,h=+b.dataset.hv,on=HVON.has(id);
+b.textContent=hvLabel();b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+a.querySelectorAll('[data-sat]').forEach(n=>{const o=n.querySelector('.hv');if(o)o.remove();n.insertAdjacentHTML('beforeend',hvHtml(id,h,+n.dataset.sat))})});
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-hv],[data-hvn]');if(!t)return;e.preventDefault();
+const art=t.closest('article.xt'),id=art&&art.dataset.id;if(!id)return;
+if(t.hasAttribute('data-hvn')){if(HVNOW.has(id))HVNOW.delete(id);else HVNOW.add(id);hvDraw();return}
+const h=+t.dataset.hv;if(HVON.has(id)){HVON.delete(id);HVNOW.delete(id)}else{t.disabled=true;await hvLoad(h);t.disabled=false;
+if(!hvOld(h)){t.textContent=T('Harga tidak ada');return}HVON.add(id)}hvDraw()});
+document.addEventListener('change',e=>{if(e.target.tagName!=='SELECT')return;setTimeout(async()=>{const hs=new Set();
+document.querySelectorAll('article.xt[data-id]').forEach(a=>{const b=a.querySelector('[data-hv]');if(b&&HVON.has(a.dataset.id))hs.add(+b.dataset.hv)});
+await Promise.all([...hs].map(hvLoad));hvDraw()},0)});
 const txCard=(x,full,me,ao)=>{const vi=x.vin||[],vo=x.vout||[],vb=Math.ceil((x.weight||0)/4)||x.size||0,cb=!!(vi[0]&&vi[0].is_coinbase),lim=10,tot=vo.reduce((s,v)=>s+(v.value||0),0),st=x.status||{},os=Array.isArray(x.__os)?x.__os:null,
 tip=x.__tip||((Array.isArray(L('bl'))&&L('bl')[0])||{}).height,q=FE();
+const hid=String(x.txid),hh=st.confirmed&&st.block_time?Math.floor(st.block_time/3600)*3600:0,hv=s=>hh?hvHtml(hid,hh,s):'';
 const am=v=>{const s=bt(v),m=/^(0\.0*)(\d+)$/.exec(s);return (m?'<span class="z">'+m[1]+'</span>'+m[2]:s)+'<small>BTC</small>'};
 const ad=a=>{a=String(a);return '<span class="xad">'+tgBadge(a)+'<a class="xa" href="/explorer" data-x="'+esc(a)+'">'+esc(a)+'</a>'+cpBtn(a)+'</span>'};
 const ic=(c,t,id)=>{const sv='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';return id?'<a class="xic '+c+'" href="/tx/'+esc(id)+'" title="'+t+'">'+sv+'</a>':'<span class="xic '+c+'" title="'+t+'">'+sv+'</span>'};
@@ -1501,19 +1556,19 @@ const mk=(arr,fn,nm)=>arr.slice(0,lim).map(fn).join('')+(arr.length>lim?'<li cla
 const inl=mk(vi,v=>{const p=v.prevout,c=cb||v.is_coinbase,hit=me&&p&&p.scriptpubkey_address===me;
 const who=c?'<span class="xo">Coinbase</span>':p&&p.scriptpubkey_address?ad(p.scriptpubkey_address):'<span class="xo">'+(p&&p.scriptpubkey_type?esc(p.scriptpubkey_type):'—')+'</span>';
 const bd=p&&!c?bdg(p.scriptpubkey_type,v.inner_witnessscript_asm||v.inner_redeemscript_asm||p.scriptpubkey_asm):'';
-return '<li class="xr'+(hit?' me':'')+'">'+ic('in','Input')+'<span class="xm">'+who+bd+'</span><em class="xv">'+(p?am(p.value):c?am(tot):'-')+'</em></li>'},'input');
+return '<li class="xr'+(hit?' me':'')+'">'+ic('in','Input')+'<span class="xm">'+who+bd+'</span><em class="xv"'+(p||c?' data-sat="'+(p?p.value:tot)+'"':'')+'>'+(p?am(p.value)+hv(p.value):c?am(tot)+hv(tot):'-')+'</em></li>'},'input');
 const outl=mk(vo,(v,i)=>{const o=os&&os[i],a=v.scriptpubkey_address,nm=v.scriptpubkey_type==='op_return'?'OP_RETURN':'Non-standard',hit=me&&a===me;
 const who=a?ad(a):'<span class="xo">'+nm+(v.scriptpubkey_type==='op_return'?orRow(v,x.txid,i,ao):'')+'</span>';
 const bd=a?bdg(v.scriptpubkey_type,v.scriptpubkey_asm):'';
 const icn=!a?ic('',nm):o?(o.spent?ic('sp','Sudah dibelanjakan'+(o.txid?' - buka transaksi yang membelanjakan':''),o.txid):ic('un','Belum dibelanjakan (UTXO)')):ic('','Status belanja belum diketahui');
-return '<li class="xr'+(hit?' me':'')+'"><span class="xm">'+who+bd+'</span><em class="xv">'+am(v.value)+'</em>'+icn+'</li>'},'output');
+return '<li class="xr'+(hit?' me':'')+'"><span class="xm">'+who+bd+'</span><em class="xv" data-sat="'+v.value+'">'+am(v.value)+hv(v.value)+'</em>'+icn+'</li>'},'output');
 const rate=vb?x.fee/vb:0,tr=q&&!cb?TC[tierOf(rate,q)]:'var(--ac)',fe=!cb&&x.fee!=null?fiatTx(x.fee):'',cf=st.confirmed&&tip?Math.max(1,tip-st.block_height+1):0;
-const left=cb?'<span class="xch">Coinbase</span><span>Hadiah block + fee</span>':'<span class="xch" style="--c:'+tr+'">'+f2(rate,2)+' sat/vB</span><span>'+f(x.fee)+' sat · '+f(vb)+' vB</span>'+(fe?'<span class="fi">≈ '+fe+'</span>'+inf():'');
+const left=cb?'<span class="xch">Coinbase</span><span>Hadiah block + fee</span>':'<span class="xch" style="--c:'+tr+'">'+f2(rate,2)+' sat/vB</span><span data-sat="'+x.fee+'">'+f(x.fee)+' sat · '+f(vb)+' vB'+hv(x.fee)+'</span>'+(fe?'<span class="fi">≈ '+fe+'</span>'+inf():'');
 const stb=st.confirmed?'<span class="xb ok">'+(cf?f(cf)+' konfirmasi':'Terkonfirmasi')+'</span>':'<span class="xb wa">Belum terkonfirmasi</span>';
 let tb='<span class="xb btc">'+bt(tot)+' BTC</span>';
 if(me){const rec=vo.reduce((s,v)=>s+(v.scriptpubkey_address===me?v.value:0),0),sp=vi.reduce((s,v)=>s+(v.prevout&&v.prevout.scriptpubkey_address===me?v.prevout.value:0),0),net=rec-sp;tb='<span class="xb xn '+(net>=0?'ok':'sp')+'">'+(net>=0?'+':'−')+bt(Math.abs(net))+' BTC</span>'}
 const hx=String(x.txid);
-return '<article class="xt"><div class="xth"><span class="xad"><a class="xa" href="/tx/'+esc(hx)+'">'+esc(hx)+'</a>'+cpBtn(hx)+'</span>'+(st.confirmed&&st.block_time?'<time>'+dtm(st.block_time)+'</time>':'')+(orHas(x)?'<button type="button" class="orbtn'+(ao?' on':'')+'" data-orall>'+ORSV+'OP_RETURN</button>':'')+'</div><div class="xio"><ul>'+inl+'</ul><span class="xmid" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><ul>'+outl+'</ul></div>'+orPs(x,ao)+'<div class="xf"><div class="xfl">'+left+'</div><div class="xfr">'+stb+tb+'</div></div></article>'};
+return '<article class="xt" data-id="'+esc(hid)+'"><div class="xth"><span class="xad"><a class="xa" href="/tx/'+esc(hx)+'">'+esc(hx)+'</a>'+cpBtn(hx)+'</span>'+(st.confirmed&&st.block_time?'<time>'+dtm(st.block_time)+'</time>':'')+(hh?'<button type="button" class="orbtn'+(HVON.has(hid)?' on':'')+'" aria-pressed="'+HVON.has(hid)+'" data-hv="'+hh+'">'+hvLabel()+'</button>':'')+(orHas(x)?'<button type="button" class="orbtn'+(ao?' on':'')+'" data-orall>'+ORSV+'OP_RETURN</button>':'')+'</div><div class="xio"><ul>'+inl+'</ul><span class="xmid" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><ul>'+outl+'</ul></div>'+orPs(x,ao)+'<div class="xf"><div class="xfl">'+left+'</div><div class="xfr">'+stb+tb+(me?'':'<span data-sat="'+tot+'">'+hv(tot)+'</span>')+'</div></div></article>'};
 let OB=-1,OBL=0;
 function applyOB(anim){const bl=$('bl'),ob=$('ob'),obi=$('obi');if(!bl||!ob||!obi)return;const ks=[...bl.querySelectorAll('.bk:not(.gone)')];if(OB>=ks.length)OB=-1;
 ks.forEach((k,i)=>k.setAttribute('aria-expanded',String(i===OB)));if(OB>=0)OBL=OB;
@@ -1689,10 +1744,11 @@ if(got>0&&!mine){const src=new Map();ins.forEach(v=>src.set(v.prevout.scriptpubk
 if(mine){const dst=new Map();outs.filter(v=>v.scriptpubkey_address!==q).forEach(v=>dst.set(v.scriptpubkey_address,(dst.get(v.scriptpubkey_address)||0)+v.value));dst.forEach((v,a)=>add(out,a,v))}});
 const rank=m=>[...m.entries()].sort((a,b)=>b[1].v-a[1].v).slice(0,8);return {from:rank(inb),to:rank(out)}}
 function flowPanel(title,desc,list,cls){return '<div class="afc '+cls+'"><h4>'+title+'</h4><p class="cap">'+desc+'</p>'+(list.length?list.map(([a,e])=>'<div class="afr"><div class="afb">'+alFull(a)+'<span class="afm">'+bt(e.v)+' BTC · '+f(e.n)+' tx</span></div>'+tgBadge(a)+'</div>').join(''):'<p class="mu" style="margin:6px 0 0">Belum ada pada transaksi terbaru.</p>')+'</div>'}
+function kiniFiat(sat){const s=fiatAbbrevText(sat);return s?'≈ '+esc(s):''}
 function addressTxFeed(q,txs){return '<div class="atf">'+txs.slice(0,25).map(y=>txCard(y,true,q)).join('')+'</div>'}
 function addressResultHtml(q,a,x){const c=a.chain_stats,m=a.mempool_stats,bal=c.funded_txo_sum-c.spent_txo_sum,um=m.funded_txo_sum-m.spent_txo_sum,fi=fiatAbbrevText(Math.max(0,bal)),
 un=m.tx_count>0?'<em>Unconfirmed</em> '+(um>=0?'+':'−')+bt(Math.abs(um))+' BTC · '+f(m.tx_count)+' tx':'',fw=addressFlowData(q,x);
-return xtl([['Balance',bt(bal)+'<small>BTC</small>',fi?'≈ '+esc(fi):''],['Total received',bt(c.funded_txo_sum)+'<small>BTC</small>',''],['Total sent',bt(c.spent_txo_sum)+'<small>BTC</small>',''],['Transactions',f(c.tx_count+m.tx_count),un]])+(fi?unitNote():'')+'<div class="afl">'+flowPanel('Diterima dari','Address pengirim ke address ini',fw.from,'in')+flowPanel('Destinasi','Address penerima dari address ini',fw.to,'out')+'</div><p class="xsub">'+Math.min(25,x.length)+' transaksi terakhir</p>'+(x.length?addressTxFeed(q,x):'<p class="mu">Belum ada transaksi.</p>')}
+return xtl([['Balance',bt(bal)+'<small>BTC</small>',fi?'≈ '+esc(fi):''],['Total received',bt(c.funded_txo_sum)+'<small>BTC</small>',kiniFiat(c.funded_txo_sum)],['Total sent',bt(c.spent_txo_sum)+'<small>BTC</small>',kiniFiat(c.spent_txo_sum)],['Transactions',f(c.tx_count+m.tx_count),un]])+(fi?unitNote():'')+'<div class="afl">'+flowPanel('Diterima dari','Address pengirim ke address ini',fw.from,'in')+flowPanel('Destinasi','Address penerima dari address ini',fw.to,'out')+'</div><p class="xsub">'+Math.min(25,x.length)+' transaksi terakhir</p>'+(x.length?addressTxFeed(q,x):'<p class="mu">Belum ada transaksi.</p>')}
 let ARG='',BP=0,LASTR='',HFAIL='';
 const hex64=s=>/^[0-9a-fA-F]{64}$/.test(s||'');
 const MS=()=>{const m=L('mn');return m&&Array.isArray(m.slugs)?m.slugs:[]};
@@ -1719,21 +1775,11 @@ kvr('Difficulty',b.difficulty?f2(b.difficulty/1e12,2)+' T':'')+kvr('Nonce',b.non
 let th='';
 if(Array.isArray(txs)&&txs.length){const tot=b?b.tx_count:0;th=txs.map(x=>txCard(x,false)).join('')+`<div class="bxpg">${BP>0?`<button type="button" class="btn" data-bp="${BP-BPS}">‹ Sebelumnya</button>`:''}<span class="mu">${f(BP+1)}–${f(BP+txs.length)}${tot?' dari '+f(tot):''}</span>${tot&&BP+BPS<tot?`<button type="button" class="btn" data-bp="${BP+BPS}">Berikutnya ›</button>`:''}</div>`}
 return head('Block'+(b?' '+f(b.height):''))+S('Detail',hd,'',['bi:'+id],`<div class="bxbar">${backButtonHtml()}${bnv}</div>`)+S('Transaksi',th,'',['bt:'+id+':'+BP])+extSec('block',id)};
-const HPT=new Set();
-const usdKecil=v=>'$'+v.toLocaleString(LOC,v>0&&v<.01?{maximumSignificantDigits:2}:{minimumFractionDigits:2,maximumFractionDigits:2});
-const histRows=x=>{const st=x.status||{};if(!st.confirmed||!st.block_time)return '';const t=Math.floor(st.block_time/3600)*3600,k='hp:'+t;
-if(!Cc[k]){if(!HPT.has(k)){HPT.add(k);ld(k,'/v1/historical-price/'+t)}return ''}
-const p=((L(k)||{}).prices||[])[0],old=p&&p.USD;if(!(old>0))return '';
-const now=((L('rates')||{}).rates||{}).usd||(L('all')||{}).price||0;
-const two=s=>'<span>Saat dikirim</span> ≈ <b>'+usdKecil(s/1e8*old)+'</b>'+(now>0?' · <span>Sekarang</span> ≈ '+usdKecil(s/1e8*now):'');
-const vo=x.vout||[],out=vo.map((v,i)=>[v,i]).filter(a=>a[0].value>0);
-return kvr('Harga 1 BTC saat dikirim','≈ '+usdKecil(old))+out.slice(0,10).map(([v,i])=>kvr('Output '+(i+1),(v.value/1e8).toFixed(8)+' BTC<br>'+two(v.value))).join('')+
-(out.length>10?kvr('Output lainnya','<span>Tidak ditampilkan</span>'):'')+(x.fee>0?kvr('Nilai fee',two(x.fee)):'')};
 const txPage=()=>{const id=ARG,x=L('tx:'+id),tp=((Array.isArray(L('bl'))&&L('bl')[0])||{}).height,st=(x&&x.status)||{};let h='';
 if(x){const vb=Math.ceil((x.weight||0)/4)||1,cf=st.confirmed&&tp?tp-st.block_height+1:0;
 h=`<dl class="kv bxkv">`+kvr('TXID',`<span class="mono wb">${esc(x.txid)}</span>`)+kvr('Status',st.confirmed?'<span class="up">Confirmed</span>'+(cf>0?' · <span>'+f(cf)+' konfirmasi</span>':''):'<span class="dw">Unconfirmed</span>')+
 (st.confirmed?kvr('Block',`<a class="lk" href="/block/${esc(st.block_hash)}">${f(st.block_height)}</a>`)+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+
-kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,1)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+histRows(x)+`</dl>`}
+kvr('Fee',f(x.fee)+' sat')+kvr('Fee rate',f2(x.fee/vb,1)+' sat/vB')+kvr('Size',f(vb)+' vB')+kvr('Weight',f(x.weight)+' WU')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+`</dl>`}
 return head('Transaksi')+S('Detail',h,'',['tx:'+id],backButtonHtml())+S('Input dan output',x?txCard(Object.assign({},x,{__os:L('os:'+id)}),true,undefined,true):'','',['tx:'+id])+extSec('tx',id)};
 const halvN=bl=>{const t=Array.isArray(bl)&&bl[0]?num(bl[0].height):null;return t==null?null:{t,nx:(Math.floor(t/210000)+1)*210000}};
 const halvingH=(bl,da)=>{const h=halvN(bl);if(!h)return '';const HV=210000,rem=h.nx-h.t,sec=600,eta=new Date(halvingTarget(h.t,rem*sec*1e3)),pg=(h.t%HV)/HV*100;
@@ -1967,7 +2013,7 @@ return h?'<div class="xnv">'+h+'</div>':''}
 const xtl=a=>'<div class="xtl">'+a.map(t=>'<div class="xtc"><span class="xtk">'+t[0]+'</span><b class="xtv">'+t[1]+'</b>'+(t[2]?'<span class="xts">'+t[2]+'</span>':'')+'</div>').join('')+'</div>';
 function txExplorer(x){const st=x.status||{},vb=Math.ceil((x.weight||0)/4)||1,tp=x.__tip,cf=st.confirmed&&tp?tp-st.block_height+1:0,fi=x.fee!=null?fiatTx(x.fee):'';
 const tl=xtl([['Status',st.confirmed?'<span class="up">Confirmed</span>':'<span class="dw">Unconfirmed</span>',cf>0?f(cf)+' konfirmasi':''],['Fee',f(x.fee)+'<small>sat</small>',fi?'≈ '+esc(fi):''],['Fee rate',f2(x.fee/vb,2)+'<small>sat/vB</small>',''],['Size',f(vb)+'<small>vB</small>',f(x.weight)+' WU']]);
-const kv='<dl class="kv bxkv">'+(st.confirmed?kvr('Block','<a class="lk" href="/block/'+esc(st.block_hash)+'">'+f(st.block_height)+'</a>')+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+histRows(x)+'</dl>';
+const kv='<dl class="kv bxkv">'+(st.confirmed?kvr('Block','<a class="lk" href="/block/'+esc(st.block_hash)+'">'+f(st.block_height)+'</a>')+kvr('Waktu',st.block_time?dtm(st.block_time):''):'')+kvr('Version',x.version)+kvr('Locktime',f(x.locktime))+'</dl>';
 return tl+kv+'<p class="xsub">Input dan output</p>'+txCard(x,true,undefined,true)}
 function xchips(){const bl=L('bl'),h=Array.isArray(bl)&&bl[0]&&bl[0].height>0?bl[0].height:0,c=[];
 if(h)c.push(['Block terbaru #'+f(h),String(h)]);c.push(['Block genesis','0'],['Halving 2024','840000'],['Transaksi pizza','a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d'],['Address genesis','1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa']);
@@ -2010,7 +2056,7 @@ if(/^bc1/i.test(q))q=q.toLowerCase();
 try{if(ADDR_RE.test(q)){const[a,x]=await Promise.all([gj('/address/'+q),gj('/address/'+q+'/txs')]),c=a.chain_stats,m=a.mempool_stats;
 t='Address';const bl=await gj('/v1/blocks').catch(()=>null);if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.forEach(y=>{y.__tip=bl[0].height});b=addressResultHtml(q,a,x)}
 else if(HEX_RE.test(q)){let x=null;try{x=await gj('/tx/'+q)}catch(e){if(e.status!==404)throw e}
-if(x){t='Transaction';const [os,bl]=await Promise.all([gj('/tx/'+q+'/outspends').catch(()=>null),gj('/v1/blocks').catch(()=>null)]);if(Array.isArray(os))x.__os=os;if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.__tip=bl[0].height;const s=x.status||{};if(s.confirmed&&s.block_time){const h=Math.floor(s.block_time/3600)*3600,k='hp:'+h;if(!Cc[k]){HPT.add(k);const v=await fetch(U('/v1/historical-price/'+h)).then(r=>r.ok?r.json():null).catch(()=>null);if(v)Cc[k]={t:Date.now(),v}}}b=txExplorer(x)}
+if(x){t='Transaction';const [os,bl]=await Promise.all([gj('/tx/'+q+'/outspends').catch(()=>null),gj('/v1/blocks').catch(()=>null)]);if(Array.isArray(os))x.__os=os;if(Array.isArray(bl)&&bl[0]&&bl[0].height)x.__tip=bl[0].height;b=txExplorer(x)}
 else{const k=await gj('/block/'+q);t='Block '+k.height;b=blkx(k)}}
 else if(/^\d{1,7}$/.test(q)){const k=await gj('/block/'+(await gtx('/block-height/'+q)).trim());t='Block '+k.height;b=blkx(k)}
 else throw {status:400}}
@@ -2702,7 +2748,7 @@ function wlTags(){if(!WL.g)return;const w=document.querySelector('#app .wcw'),t=
 function wlTiles(i){if(!i)return [['Balance','…',''],['Total received','…',''],['Total sent','…',''],['Transactions','…','']];
 const c=i.chain_stats||{},m=i.mempool_stats||{},bal=(c.funded_txo_sum||0)-(c.spent_txo_sum||0),um=(m.funded_txo_sum||0)-(m.spent_txo_sum||0),fi=fiatAbbrevText(Math.max(0,bal)),
 un=(m.tx_count||0)>0?'<em>Unconfirmed</em> '+(um>=0?'+':'−')+bt(Math.abs(um))+' BTC · '+f(m.tx_count)+' tx':'';
-return [['Balance',bt(bal)+'<small>BTC</small>',fi?'≈ '+esc(fi):''],['Total received',bt(c.funded_txo_sum||0)+'<small>BTC</small>',''],['Total sent',bt(c.spent_txo_sum||0)+'<small>BTC</small>',''],['Transactions',f((c.tx_count||0)+(m.tx_count||0)),un]]}
+return [['Balance',bt(bal)+'<small>BTC</small>',fi?'≈ '+esc(fi):''],['Total received',bt(c.funded_txo_sum||0)+'<small>BTC</small>',kiniFiat(c.funded_txo_sum||0)],['Total sent',bt(c.spent_txo_sum||0)+'<small>BTC</small>',kiniFiat(c.spent_txo_sum||0)],['Transactions',f((c.tx_count||0)+(m.tx_count||0)),un]]}
 function wlIdent(a,nU,nD){const t=tgGet(a);return '<p class="wid"><span class="wk">Wallet</span>'+(t?'<span class="tgb">'+esc(t)+'</span>':'')+'<span class="mono">'+esc(a)+'</span><span class="wk">'+f(nU)+' input · '+f(nD)+' output address</span></p>'}
 function walletPage(){const a=tgNorm(ARG),same=WL.a===a,g=same?WL.g:null,i=same?WL.info:null,c=(i&&i.chain_stats)||{},
 fi=i?fiatAbbrevText(Math.max(0,(c.funded_txo_sum||0)-(c.spent_txo_sum||0))):'';
