@@ -859,5 +859,8 @@ export default {
     'Tidak ditampilkan': 'Not shown',
     'Nilai fee': 'Fee value',
     'Coba explorer Testnet5': 'Try Testnet5 explorer',
+    'Block, transaksi, address, pool, dan faucet Testnet5': 'Testnet5 blocks, transactions, addresses, pool, and faucet',
+    'Data Testnet5': 'Testnet5 data',
+    '30–60 detik': '30–60 seconds',
   },
 };

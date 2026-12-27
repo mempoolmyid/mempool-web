@@ -1,6 +1,6 @@
 export default {
   "ui": {
-    "intro": "Data Bitcoin Testnet5 langsung dari testnet5.com. Koinnya hanya untuk uji coba dan chain bisa direset kapan saja.",
+    "intro": "Jelajahi jaringan uji Bitcoin Testnet5, lengkap dengan block, transaksi, dan address terbaru. Koinnya hanya untuk uji coba dan chain bisa direset kapan saja.",
     "ph": "Block height, hash, TXID, atau address tb1",
     "find": "Cari",
     "load": "Memuat data…",
@@ -21,7 +21,7 @@ export default {
     "time": "Waktu",
     "fees": "Fee",
     "miner": "Penambang",
-    "pool": "Pool Testnet5.com",
+    "pool": "Pool mining Testnet5",
     "poolHash": "Hashrate pool",
     "miners": "Miner aktif",
     "poolFee": "Fee pool",
@@ -32,7 +32,7 @@ export default {
     "status": "Status",
     "open": "Tersedia",
     "closed": "Tidak tersedia",
-    "goFaucet": "Buka faucet di testnet5.com",
+    "goFaucet": "Buka faucet Testnet5",
     "conf": "Konfirmasi",
     "total": "Total output",
     "done": "Terkonfirmasi",

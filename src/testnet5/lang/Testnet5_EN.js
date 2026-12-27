@@ -1,6 +1,6 @@
 export default {
   "ui": {
-    "intro": "Live Bitcoin Testnet5 data from testnet5.com. These are test coins only and the chain could be reset at any time.",
+    "intro": "Explore the Bitcoin Testnet5 test network with live blocks, transactions, and addresses. These are test coins only and the chain could be reset at any time.",
     "ph": "Block height, hash, TXID, or tb1 address",
     "find": "Search",
     "load": "Loading data…",
@@ -21,7 +21,7 @@ export default {
     "time": "Time",
     "fees": "Fees",
     "miner": "Miner",
-    "pool": "Testnet5.com pool",
+    "pool": "Testnet5 mining pool",
     "poolHash": "Pool hashrate",
     "miners": "Active miners",
     "poolFee": "Pool fee",
@@ -32,7 +32,7 @@ export default {
     "status": "Status",
     "open": "Available",
     "closed": "Unavailable",
-    "goFaucet": "Open the faucet on testnet5.com",
+    "goFaucet": "Open the Testnet5 faucet",
     "conf": "Confirmations",
     "total": "Total output",
     "done": "Confirmed",
@@ -49,7 +49,7 @@ export default {
     "clear": "Clear search"
   },
   "seo": {
-    "title": "Bitcoin Testnet5 Explorer – Mempool.my.id",
-    "desc": "Browse Bitcoin Testnet5 blocks, transactions, addresses, pool stats and faucet status with live data from testnet5.com."
+    "title": "Bitcoin Testnet5 Explorer – Blocks, Transactions and Addresses | Mempool.my.id",
+    "desc": "Free Bitcoin Testnet5 block explorer. Search addresses, TXIDs, block hashes and heights, and follow new blocks, difficulty, pool stats and faucet status."
   }
 };

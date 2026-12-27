@@ -345,6 +345,27 @@ export default {
      "Mint rune adalah ID rune yang sedang dicetak. Tombol Cari nama rune di sampingnya menampilkan nama dan aturan rune itu.\nPointer adalah nomor output yang menerima rune yang tidak diberi tujuan khusus.\nEdict adalah perintah transfer di dalam runestone. Tiap baris menyebut rune mana (ID rune), berapa banyak (Jumlah), dan dikirim ke output nomor berapa (Output). Jumlah Semua sisa berarti seluruh sisa rune itu dikirim."
     ]
    ]
+  ],
+  [
+   "Testnet5",
+   [
+    [
+     "Apa itu Testnet5",
+     "Testnet5 adalah jaringan uji publik Bitcoin. Cara kerjanya mirip jaringan utama, tetapi koinnya tidak bernilai uang, jadi developer dan pengguna bisa mencoba banyak hal tanpa mempertaruhkan uang sungguhan.\nJaringan ini bisa direset kapan saja, jadi jangan menganggap riwayatnya akan selalu ada."
+    ],
+    [
+     "Address Testnet5",
+     "Address Testnet5 umumnya diawali tb1. Format lama diawali m, n, atau 2. Address ini berbeda dengan address jaringan utama yang diawali bc1, 1, atau 3.\nJangan pernah mengirim bitcoin asli ke address uji coba."
+    ],
+    [
+     "Explorer Testnet5",
+     "Buka halaman Testnet5 untuk mencari address, TXID, block hash, atau block height. Halaman itu juga menampilkan block terbaru, ringkasan chain, statistik pool, dan status faucet.\nSetiap hasil punya link sendiri, misalnya /testnet5/address/ atau /testnet5/hash/, yang bisa disalin dan dibagikan."
+    ],
+    [
+     "Faucet Testnet5",
+     "Faucet membagikan sedikit koin uji secara gratis supaya Anda bisa mencoba mengirim transaksi. Kadang saldonya kosong atau layanannya tidak tersedia. Koin uji tidak untuk diperjualbelikan."
+    ]
+   ]
   ]
  ],
  "sources": {

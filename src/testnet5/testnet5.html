@@ -22,12 +22,12 @@ const t5Link=(q,t)=>q==null?'-':'<button type="button" data-t5q="'+esc(q)+'">'+e
 const t5Sec=(t,h,c)=>'<section class="s"><div class="sh"><h2>'+t+'</h2>'+(c?'<p class="cap">'+c+'</p>':'')+'</div><div class="sb">'+h+'</div></section>';
 const t5Cube=b=>'<div class="bxc" role="button" tabindex="0" data-t5q="'+esc(b.height)+'" aria-label="Block '+esc(b.height)+'"><b class="bxh">'+f(b.height)+'</b><span class="bxm">'+t5Coin(b.fees)+'</span><span class="bxr">'+T5T.fees+'</span><span class="bxl">'+mlogo('','Miner',38)+'</span><span class="bxp">'+t5Tag(b.coinbase_tag)+'</span><span class="bxt">'+f(b.tx_count)+' tx · '+ago(b.time)+'</span></div>';
 function t5Body(){
-const s=T5.s,p=T5.p&&T5.p.pool,c=T5.fc,wait='<p>'+(T5.err?T5T.fail+' ('+esc(T5.err)+')':T5T.load)+'</p>';
+const s=T5.s,p=T5.p&&T5.p.pool,c=T5.fc,wait=T5.err?'<p>'+T5T.fail+' ('+esc(T5.err)+')</p>':lgl('sm');
 const ps=p&&p.poolStats||{};
 return t5Sec(T5T.blocks,s?pgr((s.latest_blocks||[]).slice(0,10).map(t5Cube).join('')):wait)
 +t5Sec(T5T.chain,s?nums([[T5T.height,t5Link(s.height,f(s.height))],[T5T.diff,f(s.difficulty)],[T5T.hash,t5Hr(s.hashrate_144)],[T5T.avg,s.avg_block_time==null?'-':Math.round(s.avg_block_time)+' '+T5T.sec],[T5T.retarget,f(s.blocks_to_retarget)],[T5T.issued,t5Coin(s.circulating)],[T5T.mempool,f(s.mempool&&s.mempool.count)]].map(x=>[x[0],x[1]])):wait,s?T5T.from+' #'+f(s.height):'')
 +t5Sec(T5T.pool,p?nums([[T5T.poolHash,t5Hr(ps.poolHashrate)],[T5T.miners,f(ps.connectedMiners)],[T5T.poolFee,esc(p.poolFeePercent)+'%'],[T5T.found,f(p.totalBlocks)]]):wait)
-+t5Sec(T5T.faucet,c?nums([[T5T.balance,t5Coin(c.balance)],[T5T.claim,t5Coin(c.amount)],[T5T.status,c.available?T5T.open:T5T.closed]])+'<p><a class="lk" href="https://testnet5.com/faucet/" target="_blank" rel="noopener noreferrer">'+T5T.goFaucet+'</a></p>':wait)
++t5Sec(T5T.faucet,c?nums([[T5T.balance,t5Coin(c.balance)],[T5T.claim,t5Coin(c.amount)],[T5T.status,c.available?T5T.open:T5T.closed]])+'<p><a class="lk" href="https://testnet5.com/faucet/" target="_blank" rel="nofollow noopener noreferrer">'+T5T.goFaucet+'</a></p>':wait)
 }
 // hanya bagian yang berubah yang diperbarui, supaya halaman tidak berkedip
 function t5Morph(o,n){
@@ -41,8 +41,8 @@ for(const at of [...y.attributes])if(at.name!=='style'&&!(keep&&at.name==='class
 t5Morph(x,y)});
 a.slice(b.length).forEach(x=>x.remove())}
 function t5Draw(){const e=$('t5b'),r=$('t5r');if(e){const t=document.createElement('template');t.innerHTML=t5Body();t5Morph(e,t.content);pgAll()}if(r&&r._h!==T5.res){r._h=T5.res;r.innerHTML=t5Res()}}
-function t5Res(){return T5.res?'<div class="xr0 pg">'+T5.res+'</div>':''}
-function t5Page(){return head('Testnet5')+'<section class="s"><div class="sh"><h2>'+T5T.title+'</h2><p class="cap">'+T5T.intro+'</p></div><div class="sb"><form class="xsf" id="t5f" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="t5q" value="'+esc(T5.q)+'" placeholder="'+T5T.ph+'" aria-label="'+T5T.ph+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="xclr" id="t5x" aria-label="'+T5T.clear+'" title="'+T5T.clear+'">'+T5T.clear+'</button></div><button class="btn">'+T5T.find+'</button></form><p class="xpv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>'+T5T.priv+'</span></p><div id="t5r" aria-live="polite">'+t5Res()+'</div></div></section><div id="t5b">'+t5Body()+'</div>'}
+function t5Res(){return T5.res}
+function t5Page(){return head('Testnet5')+'<section class="s"><div class="sh"><h2>'+T5T.title+'</h2><p class="cap">'+T5T.intro+'</p></div><div class="sb"><form class="xsf" id="t5f" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="t5q" value="'+esc(T5.q)+'" placeholder="'+T5T.ph+'" aria-label="'+T5T.ph+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="xclr" id="t5x" aria-label="'+T5T.clear+'" title="'+T5T.clear+'">'+T5T.clear+'</button></div><button class="btn">'+T5T.find+'</button></form><p class="xpv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>'+T5T.priv+'</span></p><div id="t5r" aria-live="polite"></div></div></section><div id="t5b">'+t5Body()+'</div>'}
 function t5Load(){
 const put=(k,u)=>t5Get(u).then(d=>{T5[k]=d;t5Draw()}).catch(e=>{T5.err=String((e&&e.name)||e);t5Draw()});
 T5.err=false;put('s',T5X+'/stats');
@@ -79,33 +79,51 @@ return t5Clean(addressResultHtml(d.address,{chain_stats:{funded_txo_sum:d.receiv
 }
 async function t5Find(q){
 q=String(q).trim();if(!q)return;
-const n=++T5.seq,loading='<div class="xld"><span class="xspn"></span>'+T5T.load+'</div>';
-const show=h=>{T5.res=h;t5Draw()};
-T5.q=q;const i=$('t5q');if(i)i.value=q;show(loading);scrollTo({top:0});
+const n=++T5.seq;
+// sama seperti explorer mainnet, loader tampil sekali lalu hasil digambar sekali setelah semua data lengkap
+const show=(h,done)=>{T5.res=done?'<div class="xr0 pg">'+h+'</div>':h;t5Draw()};
+T5.q=q;const i=$('t5q');if(i)i.value=q;show(lgl('sm'));scrollTo({top:0});
 try{
 const r=await t5Get(T5X+'/search?q='+encodeURIComponent(q));
 if(['block','tx','address'].indexOf(r.type)<0)throw 404;
 const d=await t5Get(T5X+'/'+r.type+'/'+encodeURIComponent(r.id));
+if(!T5.s)T5.s=await t5Get(T5X+'/stats').catch(()=>null);
 if(n!==T5.seq)return;
-if(r.type==='tx')show(t5Head(d.txid,'tx','Transaction')+t5Clean(txExplorer(t5Es(d))));
-else if(r.type==='block')show(t5Head(d.hash,'block','Block '+d.height)+t5Clean(blkx({id:d.hash,height:d.height,tx_count:d.tx_count,size:d.size,weight:d.weight,timestamp:d.time,previousblockhash:d.previous_hash,merkle_root:d.merkle_root,difficulty:d.difficulty,nonce:d.nonce}))+tbl(['TXID',T5T.total],(d.txs||[]).map(x=>[t5Link(x.txid),t5Coin(x.total_out)])));
+if(r.type==='tx')show(t5Head(d.txid,'tx','Transaction')+t5Clean(txExplorer(t5Es(d))),1);
+else if(r.type==='block')show(t5Head(d.hash,'block','Block '+d.height)+t5Clean(blkx({id:d.hash,height:d.height,tx_count:d.tx_count,size:d.size,weight:d.weight,timestamp:d.time,previousblockhash:d.previous_hash,merkle_root:d.merkle_root,difficulty:d.difficulty,nonce:d.nonce}))+tbl(['TXID',T5T.total],(d.txs||[]).map(x=>[t5Link(x.txid),t5Coin(x.total_out)])),1);
 else{
-const head0=t5Head(d.address,'address','Address'),list=(d.txs||[]).slice(0,10),txs=[];
-show(head0+(list.length?loading:t5Addr(d,txs)));
+const list=(d.txs||[]).slice(0,10),txs=[];
 // satu per satu dengan jeda supaya tidak kena batas permintaan api
 for(const x of list){
 try{txs.push(t5Es(await t5Get(T5X+'/tx/'+x.txid)))}catch(e){break}
 if(n!==T5.seq)return;
-show(head0+t5Addr(d,txs)+(txs.length<list.length?loading:''));
-await new Promise(z=>setTimeout(z,300));
+if(txs.length<list.length)await new Promise(z=>setTimeout(z,300));
 if(n!==T5.seq)return;
 }
-if(!txs.length&&list.length)show(head0+t5Addr(d,txs));
+show(t5Head(d.address,'address','Address')+t5Addr(d,txs),1);
 }
-}catch(e){if(n===T5.seq)show('<div class="xer">'+(e===404?T5T.none:e===400?T5T.bad:T5T.fail+' ('+esc((e&&e.name)||e)+')')+'</div>')}
+}catch(e){if(n===T5.seq)show('<div class="xer">'+(e===404?T5T.none:e===400?T5T.bad:T5T.fail+' ('+esc((e&&e.name)||e)+')')+'</div>',1)}
 }
-document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#t5x'))return;e.preventDefault();T5.seq++;T5.q='';T5.res='';const i=$('t5q');if(i){i.value='';i.focus()}t5Draw()});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.bxc[data-t5q]')){e.preventDefault();t5Find(e.target.getAttribute('data-t5q'))}});
-document.addEventListener('submit',e=>{if(e.target.id!=='t5f')return;e.preventDefault();t5Find($('t5q').value)});
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-t5q]');if(t)t5Find(t.getAttribute('data-t5q'))});
+// setiap hasil punya URL sendiri supaya bisa dibagikan
+function t5Path(q){
+if(/^(tb1[02-9ac-hj-np-z]{8,87}|[mn2][1-9A-HJ-NP-Za-km-z]{25,39})$/i.test(q))return '/testnet5/address/'+(/^tb1/i.test(q)?q.toLowerCase():q);
+if(/^[0-9a-f]{64}$/i.test(q))return '/testnet5/hash/'+q.toLowerCase();
+return /^\d{1,7}$/.test(q)?'/testnet5/block/'+q:'';
+}
+function t5Go(q){
+q=String(q).trim();if(!q)return;
+const p=t5Path(q);
+if(!p||p===location.pathname){t5Find(q);return}
+history.pushState(null,'',p);route();
+}
+// samakan hasil pencarian dengan URL, dipanggil router
+function t5Sync(){
+const q=ARG.split('/')[1]||'';
+if(!q){T5.seq++;T5.q='';T5.res='';const i=$('t5q');if(i)i.value='';t5Draw();return}
+if(q!==T5.q||!T5.res)t5Find(q);else t5Draw();
+}
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#t5x'))return;e.preventDefault();if(location.pathname!=='/testnet5')history.pushState(null,'','/testnet5');route();const i=$('t5q');if(i)i.focus()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.bxc[data-t5q]')){e.preventDefault();t5Go(e.target.getAttribute('data-t5q'))}});
+document.addEventListener('submit',e=>{if(e.target.id!=='t5f')return;e.preventDefault();t5Go($('t5q').value)});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-t5q]');if(t)t5Go(t.getAttribute('data-t5q'))});
 </script>

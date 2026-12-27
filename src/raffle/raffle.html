@@ -306,6 +306,8 @@
 .rf-3p li+li{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.rf-ckx .rf-wl2 svg,.rf-wn2 span{animation:none}.rf-wn2 span:nth-child(4){opacity:1}}
 @media(max-width:1000px){.rf-vc{display:block}.rf-vc .rf-vd,.rf-ckr .rf-vc .rf-vd{flex:none}.rf-vc .rf-wn{border-left:0;border-top:1px solid var(--ln)}}
+#app .obt[data-rf=clear],#app .obt[data-rf=sclr],#app .obt[data-rf=revpick]{background:var(--chip);border-color:color-mix(in srgb,var(--ac) 55%,transparent);color:color-mix(in srgb,var(--at) 55%,var(--hd));font-weight:600}
+#app .obt[data-rf=clear]:hover,#app .obt[data-rf=sclr]:hover,#app .obt[data-rf=revpick]:hover{border-color:var(--ac);filter:brightness(1.05)}
 </style>
 <script>
 /* ===== Fair Raffle Manager (/raffle) ===== */
@@ -841,7 +843,7 @@ async function rfPqLoad(){
 const box=$('rfpq');if(!box)return;
 if(RF.pq&&Date.now()-RF.pq.at<60000){rfPqDraw();return}
 const my=RF.pql=(RF.pql||0)+1;
-if(!RF.pq)box.innerHTML='<div class="rf-h">'+esc(RFT.pqTitle)+'</div><div class="xld"><span class="xspn"></span>'+esc(RFT.pqLoad)+'</div>';
+if(!RF.pq)box.innerHTML='<div class="rf-h">'+esc(RFT.pqTitle)+'</div>'+rfGl();
 let j=null;
 try{const r=await fetch('/api/raffle/bot?pending=1',{method:'POST',cache:'no-store'});j=await r.json()}catch(e){}
 if(my!==RF.pql||!$('rfpq'))return;
@@ -1007,6 +1009,8 @@ const z=d.z||[],pz=$('rfpz'),l=$('rfpl');pz.checked=!!z.length;l.innerHTML=z.map
 
 const rfTable=(h,rows)=>'<div class="rf-tw"><table class="rf-tbl"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
 const rfRow=c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+/* Loader logo untuk semua pemuatan dari GitHub, tampil di area yang sedang dimuat */
+const rfGl=()=>lgl('');
 const rfCekBtn=(id,bn)=>'<button type="button" class="rf-cek" data-id="'+id+'" data-bn="'+bn+'">&#10003; '+RFT.cek+'</button>';
 function rfCekBind(o){o.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{rfGo(4);rfVerifyId(b.dataset.id,+b.dataset.bn)})}
 async function rfTree(){
@@ -1015,7 +1019,7 @@ return (await r.json()).tree.map(t=>/^winners\/(\d{1,7})\/([0-9a-f]{64})\.json$/
 
 async function rfMine(){
 const o=$('rfme');if(!o)return;
-o.innerHTML=RFT.doneLoading;
+o.innerHTML=rfGl();
 const r=await rfAcc({action:'mine'});if(!r.ok){o.textContent=RFT.draftFail;return}
 let done={};try{(await rfTree()).forEach(m=>done[m[2]]=m[1])}catch(e){}
 const rows=r.raffles.map(x=>{const bn=done[x.id]||x.draw||0;return rfRow([esc(x.title||x.id.slice(0,12)),bn?'#'+bn:'-','<span class="rf-st'+(done[x.id]?' ok':'')+'">'+(done[x.id]?RFT.stDone:RFT.stWait)+'</span>',bn?rfCekBtn(x.id,bn):''])});
@@ -1076,7 +1080,7 @@ const tabs='<div class="rf-tr"><div class="rf-tb" id="rftb" role="tablist" aria-
 +'<div class="rf-an"><div class="rf-at"><b>'+RFT.bnTitle+'</b><span>'+RFT.bnText+'</span></div><div class="rf-al">'
 +'<a class="rf-bl tg" href="'+RF_TG+'" target="_blank" rel="noopener noreferrer" aria-label="Telegram t.me/raffleann">'+BI.tg+'<span><b>Telegram</b><i>t.me/raffleann</i></span></a>'
 +'<a class="rf-bl gh" href="https://github.com/'+RF_GH+'" target="_blank" rel="noopener noreferrer" aria-label="GitHub '+RF_GH+'">'+BI.gh+'<span><b>GitHub</b><i>'+RF_GH+'</i></span></a></div></div>';
-const tool='<section class="s opd-tool"><div class="sh"><h2>'+RFT.raffleManager+'</h2></div><div class="sb">'+tabs+sp+p1+p2+p3+p4+'<div class="rf-pn" data-rs="5" hidden><p class="rf-hp">'+RFT.disclaimer+'</p><div id="rfdn">'+RFT.doneLoading+'</div></div><div class="rf-pn" data-rs="6" hidden><div id="rfme"></div></div>'
+const tool='<section class="s opd-tool"><div class="sh"><h2>'+RFT.raffleManager+'</h2></div><div class="sb">'+tabs+sp+p1+p2+p3+p4+'<div class="rf-pn" data-rs="5" hidden><p class="rf-hp">'+RFT.disclaimer+'</p><div id="rfdn">'+rfGl()+'</div></div><div class="rf-pn" data-rs="6" hidden><div id="rfme"></div></div>'
 +'<ul class="opd-pv"><li>'+ic('lock')+''+RFT.yourListIsProcessed+'</li><li>'+ic('ok')+''+RFT.aCheckLinkCarries+'</li></ul></div></section>';
 const steps='<section class="s"><div class="sh"><h2>'+RFT.howAFairRaffle+'</h2></div><div class="sb"><ol class="opd-st">'
 +'<li><span class="opd-n">1</span><b>'+RFT.closeRegistration+'</b><p>'+RFT.collectTheFinalEntry+'</p></li>'
@@ -2012,7 +2016,7 @@ const o=$('rfvo'),tv=$('rfv'),si=$('rfsi');
 if(si)si.value=id;
 if(o&&tv){
 try{
-o.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(RFT.srLoad)+'</div>';
+o.innerHTML=rfGl();
 const r=await fetch('https://raw.githubusercontent.com/'+RF_GH+'/main/raffles/'+bn+'/'+id+'.json',{cache:'no-store'});
 if(r.ok){
 const j=await r.json(),c=j&&typeof j.raffleCode==='string'?j.raffleCode:'';
@@ -2027,7 +2031,7 @@ const o=$('rfsr'),b=$('rfsb'),i=$('rfsi');if(!o||!b||!i)return;
 const id=i.value.trim().toLowerCase(),bn=parseInt(b.value,10),byId=id.length>0;
 if(byId?!/^[0-9a-f]{8,64}$/.test(id):!(bn>=1&&bn<=9999999)){o.innerHTML='<div class="xer">'+esc(RFT.srBad)+'</div>';return}
 const my=RF.ss=(RF.ss||0)+1,alive=()=>my===RF.ss;
-o.innerHTML='<div class="xld"><span class="xspn"></span>'+esc(RFT.srLoad)+'</div>';
+o.innerHTML=rfGl();
 const found=new Map(),take=async c=>{try{const a=await rfDecode(c);if(byId?a.commit.indexOf(id)===0:a.drawBlockHeight===bn){if(!found.has(a.commit))found.set(a.commit,a)}}catch(e){}};
 const l=rfHistGet();if(l)for(const x of l){if(x&&typeof x.code==='string')await take(x.code)}
 if(!alive())return;

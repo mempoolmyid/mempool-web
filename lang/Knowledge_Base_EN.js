@@ -345,6 +345,27 @@ export default {
      "Mint rune is the ID of the rune being minted. The Find rune name button next to it shows the name and rules of that rune.\nPointer is the output number that receives runes that were not given a specific destination.\nAn edict is a transfer command inside the runestone. Each row names which rune (Rune ID), how much (Amount), and which output number it is sent to (Output). An amount of All remaining means all of the remaining rune is sent."
     ]
    ]
+  ],
+  [
+   "Testnet5",
+   [
+    [
+     "What is Testnet5",
+     "Testnet5 is a public Bitcoin test network. It works much like the main network but its coins have no monetary value, so developers and users can try things without risking real money.\nIt can be reset at any time, so do not rely on its history lasting forever."
+    ],
+    [
+     "Testnet5 addresses",
+     "Testnet5 addresses usually start with tb1. Older formats start with m, n, or 2. They are not the same as main network addresses, which start with bc1, 1, or 3.\nNever send real bitcoin to a test address."
+    ],
+    [
+     "Testnet5 explorer",
+     "Open the Testnet5 page to search an address, TXID, block hash, or block height. It also shows the latest blocks, a chain summary, pool statistics, and faucet status.\nEvery result has its own link, such as /testnet5/address/ or /testnet5/hash/, which you can copy and share."
+    ],
+    [
+     "Testnet5 faucet",
+     "A faucet gives out a small amount of test coins for free so you can try sending transactions. It may be empty or unavailable at times. Test coins should never be bought or sold."
+    ]
+   ]
   ]
  ],
  "sources": {

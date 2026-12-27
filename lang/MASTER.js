@@ -539,5 +539,8 @@ export default {
     'Not shown': '',
     'Fee value': '',
     'Try Testnet5 explorer': '',
+    'Block, transaksi, address, pool, dan faucet Testnet5': '',
+    'Data Testnet5': '',
+    '30–60 detik': '',
   },
 };

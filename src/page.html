@@ -734,6 +734,15 @@ select option:checked{background:#299cdb linear-gradient(#299cdb,#299cdb);color:
 .xch2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;color:var(--mu);font-size:12.5px}
 .xcp{padding:4px 12px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:var(--hd);font-size:12.5px;cursor:pointer;transition:border-color .2s,color .2s}
 .xcp:hover{border-color:var(--ac);color:var(--ac)}
+.lgl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin:12px 0;padding:28px 16px;overflow:hidden;border-radius:8px;background:linear-gradient(165deg,#56b6ea,#299cdb 62%,#1b76a8)}
+.lgm{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(3,1fr);width:min(260px,80%);aspect-ratio:500/70}
+.lgm i{background:url(/asset/logo) no-repeat;background-size:1200% 300%;animation:lgasm 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+.lgl figcaption{color:#fff;font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase}
+.lgl.sm{width:fit-content;max-width:100%;margin:6px auto;padding:14px 26px;gap:8px}
+.lgl.sm .lgm{width:150px}
+.lgl.sm figcaption{font-size:9.5px}
+@keyframes lgasm{0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.3)}42%,76%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.3)}}
+@media(prefers-reduced-motion:reduce){.lgm i{animation:none}}
 .xld{display:flex;align-items:center;gap:10px;margin:22px 0 0;color:var(--mu);font-size:13px}
 .xspn{width:16px;height:16px;border:2px solid var(--ln);border-top-color:var(--ac);border-radius:50%;animation:xsp .8s linear infinite}
 @keyframes xsp{to{transform:rotate(360deg)}}
@@ -2010,8 +2019,9 @@ S('Matriks sumber data',tbl(['Data','Sumber utama','Alternatif / cadangan'],[
 ['Kurs BTC ke mata uang lain',xl('coinbase.com'),xl('coingecko.com')+', '+xl('indodax.com')+' '+mu('(khusus IDR)')+', '+mp],
 ['Mata uang yang belum tersedia langsung','Harga USD × kurs dari '+xl('open.er-api.com'),'<a class="lk" href="https://github.com/fawazahmed0/exchange-api?utm_source=mempool.my.id" target="_blank" rel="noopener noreferrer">currency-api (fawazahmed0)</a>'],
 ['Candlestick BTC/USD',xl('exchange.coinbase.com'),'Tidak ada.'],
+['Block, transaksi, address, pool, dan faucet Testnet5',xl('api.testnet5.com'),'Tidak ada.'],
 ['Logo mining pool',mp,alt],['Notifikasi block baru',mp,'Pembaruan berkala']]),'Jika sumber utama gagal atau lambat, sistem beralih otomatis ke cadangan sesuai urutan pada kolom kanan.')+
-S('Interval pembaruan',tbl(['Jenis data','Perkiraan interval'],[['Fee, mempool, dan block terbaru','10–60 detik'],['Statistik mining dan difficulty','1–15 menit'],['Statistik Lightning Network','10–30 menit'],['Kurs BTC dan mata uang fiat','1–10 menit']]),'Interval bersifat perkiraan dan dapat berbeda sesuai kondisi sumber data dan jaringan.')}};
+S('Interval pembaruan',tbl(['Jenis data','Perkiraan interval'],[['Fee, mempool, dan block terbaru','10–60 detik'],['Statistik mining dan difficulty','1–15 menit'],['Statistik Lightning Network','10–30 menit'],['Data Testnet5','30–60 detik'],['Kurs BTC dan mata uang fiat','1–10 menit']]),'Interval bersifat perkiraan dan dapat berbeda sesuai kondisi sumber data dan jaringan.')}};
 
 const U_=[1,1e-3,1e-6,1e-8,1e-11],UD=[11,8,5,3,0];let cvT=0,CVL=0,KM='in',KL=0,JKP=0,JKN=0,JKO=null,JKF=null,CDT='7D',CDL=0;
 const NFS=(()=>{try{const p=new Intl.NumberFormat(undefined).formatToParts(1234567.5);return{g:(p.find(x=>x.type==='group')||{}).value||',',d:(p.find(x=>x.type==='decimal')||{}).value||'.'}}catch(e){return{g:',',d:'.'}}})();
@@ -2109,14 +2119,14 @@ const PATHS={'/fee':'fee','/mining':'mining','/stats/onchain':'stats-non','/stat
 let LVH='';
 const LEGH={'#kontak':'#contact'};
 /* URL tanpa '#': kunci rute internal '#tx/<id>' hanya nama di dalam kode, URL aslinya /tx/<id> */
-function pk(p){p=String(p||'').replace(/\/+$/,'')||'/';if(PATHS[p])return '#'+PATHS[p];const m=/^\/(tx|block|mining|wallet)\/([0-9A-Za-z]{8,100})$/.exec(p)||/^\/(block)\/(\d{1,7})$/.exec(p);return m?'#'+m[1]+'/'+m[2]:''}
+function pk(p){p=String(p||'').replace(/\/+$/,'')||'/';if(PATHS[p])return '#'+PATHS[p];const t5=/^\/testnet5\/(address|hash|block)\/([0-9A-Za-z]{1,90})$/.exec(p);if(t5)return '#testnet5/'+t5[1]+'/'+t5[2];const m=/^\/(tx|block|mining|wallet)\/([0-9A-Za-z]{8,100})$/.exec(p)||/^\/(block)\/(\d{1,7})$/.exec(p);return m?'#'+m[1]+'/'+m[2]:''}
 function lgc(){const h=location.hash;if(h.length<2)return;const k=LEGH[h]||h,m=/^#(tx|block|mining|wallet)\/([0-9A-Za-z]{8,100})$/.exec(k)||/^#(block)\/(\d{1,7})$/.exec(k);let p=null;if(m)p='/'+m[1]+'/'+m[2];else for(const q in PATHS)if('#'+PATHS[q]===k)p=q;if(p){try{history.replaceState(null,'',p+location.search)}catch(e){}}}
 function HH(){lgc();return pk(location.pathname)}
 function nav(k,rep){const r=String(k).slice(1),i=r.indexOf('/'),n=i>0?r.slice(0,i):r,p=i>0?'/'+r:(RPATH[n]||'/'+r);try{history[rep?'replaceState':'pushState'](null,'',p)}catch(e){location.assign(p);return}route()}
 function urlSync(hh){try{const k=hh.split('/')[0],pp=RPATH[k];let u=null;
 if(pp&&hh===k){if(!(k==='fee'&&location.pathname==='/')&&location.pathname!==pp)u=pp+location.search}
 if(u!==null)history.replaceState(null,'',u);else if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function setSeo(r){const k=(r==='fee'&&location.pathname==='/'&&!location.hash)?'home':r,s=SEO[k]||SEO.home;if(!s)return;document.title=s.t;const su=(r==='tx'||r==='block'||r==='wallet')?location.origin+location.pathname:s.u;
+function setSeo(r){const t5=r==='testnet5'&&ARG?'t5'+ARG.split('/')[0]:'',k=t5||((r==='fee'&&location.pathname==='/'&&!location.hash)?'home':r),s=SEO[k]||SEO.home;if(!s)return;document.title=s.t;const su=(t5||r==='tx'||r==='block'||r==='wallet')?location.origin+location.pathname:s.u;
 const q=(sel,v,a)=>{const e=document.querySelector(sel);if(e)e.setAttribute(a||'content',v)};
 q('meta[name=description]',s.d);q('link[rel=canonical]',su,'href');q('meta[property="og:title"]',s.t);q('meta[property="og:description"]',s.d);q('meta[property="og:url"]',su);q('meta[name="twitter:title"]',s.t);q('meta[name="twitter:description"]',s.d)}
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||a.hasAttribute('download'))return;let u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}
@@ -2613,6 +2623,10 @@ else if(a==='ex')opdSetInput(t.dataset.v,true);else if(a==='mode')opdSetMode(t.d
 else if(a==='toenc'){const q=$('opq'),en=$('ope');if(q&&en){en.value=q.value.slice(0,20000);opdSetMode('e');en.focus()}}});
 document.addEventListener('input',e=>{const t=e.target;if(!t)return;if(t.id==='opq')opdKindChip();else if(t.id==='ope')opdEncodeUpdate()});
 document.addEventListener('keydown',e=>{const t=e.target;if(t&&t.id==='opq'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();opdRun()}});
+/* Loader animasi logo, dari pecah lalu menyatu. Tag figure dipakai supaya t5Morph menggantinya utuh saat data datang */
+function lgl(c){let h='';for(let i=0;i<36;i++){const x=i%12,y=Math.floor(i/12);h+='<i style="background-position:'+(x/11*100)+'% '+(y*50)+'%;--dx:'+Math.round((x-5.5)*45+(i*37%141)-70)+'%;--dy:'+Math.round((y-1)*90+(i*53%121)-60)+'%;--r:'+((i*67%241)-120)+'deg;animation-delay:'+(i*29%220)+'ms"></i>'}
+const im=document.querySelector('.logo img'),ar=im&&im.naturalWidth?' style="aspect-ratio:'+im.naturalWidth+'/'+im.naturalHeight+'"':'';
+return '<figure class="lgl'+(c?' '+c:'')+'" role="status"><div class="lgm" aria-hidden="true"'+ar+'>'+h+'</div><figcaption>Loading</figcaption></figure>'}
 /*__RAFFLE_JS__*/
 /*__T5_JS__*/
 function route(){ddgL('route');const my=++rid;OR.seq++;OR.hash='';OR.busy=false;OB=-1;XQ='';tpHide();const hh=HH().slice(1)||'fee',sl=hh.indexOf('/');urlSync(hh);LVH=HH();let r=sl>0?hh.slice(0,sl):hh;ARG=sl>0?hh.slice(sl+1):'';
@@ -2620,6 +2634,8 @@ if(!P[r])r='fee';
 if(r==='block'&&!(hex64(ARG)||/^\d{1,7}$/.test(ARG)))r='mining';
 if(r==='tx'&&!hex64(ARG))r='mining';
 if(r==='wallet'&&!ADDR_RE.test(ARG))r='explorer';
+// pindah antar hasil testnet5 tidak menggambar ulang seluruh halaman
+if(r==='testnet5'&&cur===r&&$('t5b')){setSeo(r);$('nv').classList.remove('o');$('mb').setAttribute('aria-expanded','false');t5Sync();return}
 const lk=r+'/'+ARG;if(lk!==LASTR){LASTR=lk;BP=0;HFAIL=''}
 cur=r;setSeo(r);cvT=0;$('app').dataset.p=r;MBS=r==='mining'&&hex64(ARG)?ARG:'';
 if(r==='block'&&/^\d{1,7}$/.test(ARG)){const h0=ARG;gtx('/block-height/'+h0).then(t=>{t=t.trim();if(hex64(t)&&ARG===h0&&cur==='block')nav('#block/'+t,1);else throw 0}).catch(()=>{HFAIL=h0;sched()})}const a=$('app');
@@ -2637,7 +2653,7 @@ if(r=='contact')initTsLazy();
 if(r==='explorer')tgRender();
 if(r==='opreturn')opdInit();
 if(r==='raffle')rfInit();
-if(r==='testnet5')t5Init();
+if(r==='testnet5'){t5Init();t5Sync()}
 if(r==='wallet')wlStart();else WORG='';
 if(r=='explorer'&&pend){const v=pend,o=pendO;pend=null;pendO=undefined;$('q').value=v;org=o||v;show(v)}}
 

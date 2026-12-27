@@ -862,7 +862,17 @@ const DYN_SEO = {
     desc: 'Visualize which Bitcoin addresses sent funds to a wallet (inputs) and which addresses received funds from it (outputs), up to 3 hops, with your own wallet tags.',
   },
 };
+for (const [k, what] of [['address', 'Address'], ['hash', 'Hash'], ['block', 'Block']]) {
+  DYN_SEO['t5' + k] = {
+    k: 't5' + k,
+    title: 'Bitcoin Testnet5 ' + what + ' Details | Mempool.my.id',
+    desc: 'View this Bitcoin Testnet5 ' + what.toLowerCase() + ' with its live details on the test network explorer.',
+  };
+}
 const DYN_RX = [
+  ['t5address', /^\/testnet5\/address\/(?:tb1[02-9ac-hj-np-z]{8,87}|[mn2][1-9A-HJ-NP-Za-km-z]{25,39})$/],
+  ['t5hash', /^\/testnet5\/hash\/[0-9a-fA-F]{64}$/],
+  ['t5block', /^\/testnet5\/block\/\d{1,7}$/],
   ['tx', /^\/tx\/[0-9a-fA-F]{64}$/],
   ['block', /^\/block\/(?:[0-9a-fA-F]{64}|\d{1,7})$/],
   ['mining', /^\/mining\/[0-9a-fA-F]{64}$/],
