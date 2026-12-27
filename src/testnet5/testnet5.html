@@ -1,0 +1,111 @@
+<style>
+#app[data-p=testnet5] .s{grid-column:1/-1;opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+#app[data-p=testnet5] #t5b{display:contents}
+#app[data-p=testnet5] .xsi input{padding-right:14px}
+#app[data-p=testnet5] .nums+p{margin:14px 0 0}
+#app[data-p=testnet5] button[data-t5q]{background:none;border:0;padding:0;color:inherit;font:600 13px var(--mo);text-decoration:underline;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+#app[data-p=testnet5] a[data-t5q],#app[data-p=testnet5] .bxc{cursor:pointer}
+#app[data-p=testnet5] .bxc{background:linear-gradient(165deg,#ffb04a,#f7931a 62%,#b96a07)}
+#app[data-p=testnet5] .bxm{font-size:12px;max-width:100%;overflow-wrap:anywhere}
+#app[data-p=testnet5] .xtv small{display:inline-block;white-space:nowrap}
+#app[data-p=testnet5] .xsi input:not(:placeholder-shown){padding-right:150px}
+</style>
+<script>
+const T5T=T5L[(window.__L&&window.__L.code)||'EN']||T5L.EN;
+const T5={q:'',res:'',s:null,p:null,fc:null,err:false,timer:0,n:0,seq:0};
+const T5X='https://api.testnet5.com/explorer/v1',T5P='https://api.testnet5.com/api/pools/testnet5';
+function t5Get(u){return fetch(u,{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw r.status;return r.json()})}
+const t5Coin=v=>v==null?'-':(v/1e8).toLocaleString(LOC,{maximumFractionDigits:8})+' tBTC5';
+const t5Time=v=>v?new Date(v*1000).toISOString().slice(0,19).replace('T',' ')+' UTC':'-';
+const t5Hr=v=>{if(v==null)return '-';const u=['H/s','kH/s','MH/s','GH/s','TH/s','PH/s','EH/s'];let i=0;while(v>=1000&&i<6){v/=1000;i++}return v.toFixed(2)+' '+u[i]};
+const t5Link=(q,t)=>q==null?'-':'<button type="button" data-t5q="'+esc(q)+'">'+esc(t==null?q:t)+'</button>';
+const t5Sec=(t,h,c)=>'<section class="s"><div class="sh"><h2>'+t+'</h2>'+(c?'<p class="cap">'+c+'</p>':'')+'</div><div class="sb">'+h+'</div></section>';
+const t5Cube=b=>'<div class="bxc" role="button" tabindex="0" data-t5q="'+esc(b.height)+'" aria-label="Block '+esc(b.height)+'"><b class="bxh">'+f(b.height)+'</b><span class="bxm">'+t5Coin(b.fees)+'</span><span class="bxr">'+T5T.fees+'</span><span class="bxl">'+mlogo('','Miner',38)+'</span><span class="bxp">'+t5Tag(b.coinbase_tag)+'</span><span class="bxt">'+f(b.tx_count)+' tx · '+ago(b.time)+'</span></div>';
+function t5Body(){
+const s=T5.s,p=T5.p&&T5.p.pool,c=T5.fc,wait='<p>'+(T5.err?T5T.fail+' ('+esc(T5.err)+')':T5T.load)+'</p>';
+const ps=p&&p.poolStats||{};
+return t5Sec(T5T.blocks,s?pgr((s.latest_blocks||[]).slice(0,10).map(t5Cube).join('')):wait)
++t5Sec(T5T.chain,s?nums([[T5T.height,t5Link(s.height,f(s.height))],[T5T.diff,f(s.difficulty)],[T5T.hash,t5Hr(s.hashrate_144)],[T5T.avg,s.avg_block_time==null?'-':Math.round(s.avg_block_time)+' '+T5T.sec],[T5T.retarget,f(s.blocks_to_retarget)],[T5T.issued,t5Coin(s.circulating)],[T5T.mempool,f(s.mempool&&s.mempool.count)]].map(x=>[x[0],x[1]])):wait,s?T5T.from+' #'+f(s.height):'')
++t5Sec(T5T.pool,p?nums([[T5T.poolHash,t5Hr(ps.poolHashrate)],[T5T.miners,f(ps.connectedMiners)],[T5T.poolFee,esc(p.poolFeePercent)+'%'],[T5T.found,f(p.totalBlocks)]]):wait)
++t5Sec(T5T.faucet,c?nums([[T5T.balance,t5Coin(c.balance)],[T5T.claim,t5Coin(c.amount)],[T5T.status,c.available?T5T.open:T5T.closed]])+'<p><a class="lk" href="https://testnet5.com/faucet/" target="_blank" rel="noopener noreferrer">'+T5T.goFaucet+'</a></p>':wait)
+}
+// hanya bagian yang berubah yang diperbarui, supaya halaman tidak berkedip
+function t5Morph(o,n){
+const a=[...o.childNodes],b=[...n.childNodes];
+b.forEach((y,i)=>{const x=a[i];
+if(!x){o.appendChild(y);return}
+if(x.nodeName!==y.nodeName){o.replaceChild(y,x);return}
+if(x.nodeType!==1){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;return}
+const keep=x.tagName==='SECTION'||x.classList.contains('pgr');
+for(const at of [...y.attributes])if(at.name!=='style'&&!(keep&&at.name==='class')&&x.getAttribute(at.name)!==at.value)x.setAttribute(at.name,at.value);
+t5Morph(x,y)});
+a.slice(b.length).forEach(x=>x.remove())}
+function t5Draw(){const e=$('t5b'),r=$('t5r');if(e){const t=document.createElement('template');t.innerHTML=t5Body();t5Morph(e,t.content);pgAll()}if(r&&r._h!==T5.res){r._h=T5.res;r.innerHTML=t5Res()}}
+function t5Res(){return T5.res?'<div class="xr0 pg">'+T5.res+'</div>':''}
+function t5Page(){return head('Testnet5')+'<section class="s"><div class="sh"><h2>'+T5T.title+'</h2><p class="cap">'+T5T.intro+'</p></div><div class="sb"><form class="xsf" id="t5f" role="search"><div class="xsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="t5q" value="'+esc(T5.q)+'" placeholder="'+T5T.ph+'" aria-label="'+T5T.ph+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="xclr" id="t5x" aria-label="'+T5T.clear+'" title="'+T5T.clear+'">'+T5T.clear+'</button></div><button class="btn">'+T5T.find+'</button></form><p class="xpv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>'+T5T.priv+'</span></p><div id="t5r" aria-live="polite">'+t5Res()+'</div></div></section><div id="t5b">'+t5Body()+'</div>'}
+function t5Load(){
+const put=(k,u)=>t5Get(u).then(d=>{T5[k]=d;t5Draw()}).catch(e=>{T5.err=String((e&&e.name)||e);t5Draw()});
+T5.err=false;put('s',T5X+'/stats');
+if(T5.n++%2===0){put('p',T5P);put('fc',T5X+'/faucet')}
+}
+function t5Init(){
+clearInterval(T5.timer);T5.n=0;t5Load();
+T5.timer=setInterval(()=>{if(cur!=='testnet5'){clearInterval(T5.timer);return}if(!document.hidden)t5Load()},30000);
+}
+const t5Tag=v=>esc(String(v||'').replace(/\s*[-|·]?\s*https?:\/\/\S+/g,'').replace(/\[[^\]]*\]/g,'').replace(/^[\s\/]*(mined\s+(with|by)\s+)?/i,'').replace(/[\s\/]+$/,'').trim()||'-');
+const T5ST={witness_v0_keyhash:'v0_p2wpkh',witness_v0_scripthash:'v0_p2wsh',witness_v1_taproot:'v1_p2tr',pubkeyhash:'p2pkh',scripthash:'p2sh',nulldata:'op_return'};
+// ubah format api.testnet5.com ke format yang dipakai tampilan explorer utama
+function t5Es(d){
+const st=d.status||{},out=v=>({scriptpubkey_address:v.address,value:v.value,scriptpubkey_type:T5ST[v.script_type]||v.script_type,scriptpubkey_asm:v.script_asm,scriptpubkey:v.script_hex});
+return {txid:d.txid,version:d.version,locktime:d.locktime,size:d.size,weight:d.weight,fee:d.fee,__tip:T5.s&&T5.s.height,
+status:{confirmed:!!st.confirmed,block_height:st.height,block_hash:st.block_hash,block_time:st.time},
+vin:(d.vin||[]).map(v=>v.coinbase?{is_coinbase:true}:{prevout:out(v.prevout||v)}),
+vout:(d.vout||[]).map(out),__os:(d.vout||[]).map(v=>({spent:v.spent,txid:v.spent_txid}))};
+}
+// koin uji tidak punya harga, buang nilai fiat lalu arahkan semua link ke pencarian testnet5
+function t5Clean(html){
+const e=document.createElement('template');e.innerHTML=html;const c=e.content;
+c.querySelectorAll('[data-hv],.hv,.fi,.fi+*,.un,.xlk,.tgb').forEach(x=>x.remove());
+c.querySelectorAll('.xts').forEach(x=>{if(x.textContent.indexOf('≈')>=0)x.remove()});
+c.querySelectorAll('[data-x],[data-s]').forEach(x=>{x.setAttribute('data-t5q',x.getAttribute('data-x')||x.getAttribute('data-s'));x.removeAttribute('data-x');x.removeAttribute('data-s');x.removeAttribute('href')});
+c.querySelectorAll('a[href^="/tx/"],a[href^="/block/"]').forEach(x=>{x.setAttribute('data-t5q',x.getAttribute('href').split('/')[2]);x.removeAttribute('href')});
+const w=document.createTreeWalker(c,4);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/\bBTC\b/g,'tBTC5');
+return e.innerHTML;
+}
+const t5Head=(q,type,label)=>'<div class="xtp"><div class="xtl0"><div class="xhd"><span class="xbg '+type+'">'+label+'</span><div class="xqw"><span class="mono xq">'+esc(q)+'</span>'+cpBtn(q)+'</div></div></div></div>';
+function t5Addr(d,txs){
+const none={funded_txo_sum:0,spent_txo_sum:0,tx_count:0};
+return t5Clean(addressResultHtml(d.address,{chain_stats:{funded_txo_sum:d.received,spent_txo_sum:d.sent,tx_count:d.tx_count},mempool_stats:none},txs));
+}
+async function t5Find(q){
+q=String(q).trim();if(!q)return;
+const n=++T5.seq,loading='<div class="xld"><span class="xspn"></span>'+T5T.load+'</div>';
+const show=h=>{T5.res=h;t5Draw()};
+T5.q=q;const i=$('t5q');if(i)i.value=q;show(loading);scrollTo({top:0});
+try{
+const r=await t5Get(T5X+'/search?q='+encodeURIComponent(q));
+if(['block','tx','address'].indexOf(r.type)<0)throw 404;
+const d=await t5Get(T5X+'/'+r.type+'/'+encodeURIComponent(r.id));
+if(n!==T5.seq)return;
+if(r.type==='tx')show(t5Head(d.txid,'tx','Transaction')+t5Clean(txExplorer(t5Es(d))));
+else if(r.type==='block')show(t5Head(d.hash,'block','Block '+d.height)+t5Clean(blkx({id:d.hash,height:d.height,tx_count:d.tx_count,size:d.size,weight:d.weight,timestamp:d.time,previousblockhash:d.previous_hash,merkle_root:d.merkle_root,difficulty:d.difficulty,nonce:d.nonce}))+tbl(['TXID',T5T.total],(d.txs||[]).map(x=>[t5Link(x.txid),t5Coin(x.total_out)])));
+else{
+const head0=t5Head(d.address,'address','Address'),list=(d.txs||[]).slice(0,10),txs=[];
+show(head0+(list.length?loading:t5Addr(d,txs)));
+// satu per satu dengan jeda supaya tidak kena batas permintaan api
+for(const x of list){
+try{txs.push(t5Es(await t5Get(T5X+'/tx/'+x.txid)))}catch(e){break}
+if(n!==T5.seq)return;
+show(head0+t5Addr(d,txs)+(txs.length<list.length?loading:''));
+await new Promise(z=>setTimeout(z,300));
+if(n!==T5.seq)return;
+}
+if(!txs.length&&list.length)show(head0+t5Addr(d,txs));
+}
+}catch(e){if(n===T5.seq)show('<div class="xer">'+(e===404?T5T.none:e===400?T5T.bad:T5T.fail+' ('+esc((e&&e.name)||e)+')')+'</div>')}
+}
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#t5x'))return;e.preventDefault();T5.seq++;T5.q='';T5.res='';const i=$('t5q');if(i){i.value='';i.focus()}t5Draw()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.bxc[data-t5q]')){e.preventDefault();t5Find(e.target.getAttribute('data-t5q'))}});
+document.addEventListener('submit',e=>{if(e.target.id!=='t5f')return;e.preventDefault();t5Find($('t5q').value)});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-t5q]');if(t)t5Find(t.getAttribute('data-t5q'))});
+</script>

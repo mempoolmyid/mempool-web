@@ -1,0 +1,25 @@
+name = "mempool-staging"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+d1_databases = [{ binding = "stagingconnect", database_name = "btcfee", database_id = "c04e57ed-2aaa-46c8-a923-e09ef7b6098e" }, { binding = "rafflebot", database_name = "rafflebot", database_id = "c04e57ed-2aaa-46c8-a923-e09ef7b6098e" }]
+keep_vars = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[env.production]
+name = "btcfee"
+main = "src/index.js"
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+d1_databases = [{ binding = "connecttodb", database_name = "btcfee", database_id = "c04e57ed-2aaa-46c8-a923-e09ef7b6098e" }, { binding = "rafflebot", database_name = "rafflebot", database_id = "c04e57ed-2aaa-46c8-a923-e09ef7b6098e" }]
+
+[env.production.triggers]
+crons = ["* * * * *"]
+
+[env.production.vars]
+CUSTDOMAIN = "mempool.my.id"
+DEFDOMAIN = "btcfee.escaperoom-github.workers.dev"
+SITE_NAME = "mempool.my.id"
+REPO_URL = "https://github.com/mempoolmyid/mempool-web"
+TURNSTILE_SITEKEY = "0x4AAAAAAF_Bc-3C2SUebLAX"
