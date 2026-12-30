@@ -30,6 +30,7 @@ export function createAdsManager({ db, json, SEC, adminSend, hitLimited }) {
     d.prepare('CREATE TABLE IF NOT EXISTS promo (slot TEXT PRIMARY KEY, img TEXT, link TEXT, alt TEXT)'),
     d.prepare('CREATE TABLE IF NOT EXISTS visit_day (day TEXT PRIMARY KEY, vis INTEGER NOT NULL DEFAULT 0, uv INTEGER NOT NULL DEFAULT 0, nw INTEGER NOT NULL DEFAULT 0)'),
     d.prepare('CREATE TABLE IF NOT EXISTS ads_stat (day TEXT NOT NULL, slot TEXT NOT NULL, page TEXT NOT NULL, dev TEXT NOT NULL, ctry TEXT NOT NULL, serve INTEGER NOT NULL DEFAULT 0, view INTEGER NOT NULL DEFAULT 0, click INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, slot, page, dev, ctry))'),
+    d.prepare('CREATE TABLE IF NOT EXISTS adsense (k TEXT PRIMARY KEY, v TEXT)'),
   ]).catch((e) => { ready = null; throw e; }));
 
   async function promo(env, ctx, url) {
@@ -41,6 +42,46 @@ export function createAdsManager({ db, json, SEC, adminSend, hitLimited }) {
     const res = json({ rows }, 200, { 'Cache-Control': 'public, max-age=300' });
     ctx.waitUntil(caches.default.put(key, res.clone()));
     return res;
+  }
+
+  // AdSense: hanya ID penerbit dan atribut unit iklan yang disimpan. Tag script dibuat ulang oleh server, HTML mentah tidak pernah disisipkan.
+  let adc = { t: 0, v: {} };
+  async function adsense(env) {
+    if (Date.now() - adc.t > 60000) {
+      let v = {};
+      try {
+        const r = await db(env).prepare('SELECT v FROM adsense WHERE k = ?').bind('cfg').first();
+        const c = r && r.v ? JSON.parse(r.v) : {};
+        if (/^ca-pub-\d{16}$/.test(c.client)) v = c;
+      } catch (e) {}
+      adc = { t: Date.now(), v };
+    }
+    return adc.v;
+  }
+
+  function parseAdsense(head, unit) {
+    const ids = [...new Set((head + ' ' + unit).match(/ca-pub-\d{16}/g) || [])];
+    if (!head.trim() && !unit.trim()) return { v: {} };
+    if (!head.trim()) return { error: 'Isi kode verifikasi dulu' };
+    if (!/ca-pub-\d{16}/.test(head)) return { error: 'ID penerbit ca-pub tidak ditemukan' };
+    if (ids.length > 1) return { error: 'ID penerbit di dua kolom berbeda' };
+    const units = [];
+    for (const tag of (unit.match(/<ins\b[^>]*>/gi) || []).slice(0, 8)) {
+      const at = (n) => (new RegExp('data-' + n + '\\s*=\\s*["\']([A-Za-z0-9+_ -]{1,60})["\']').exec(tag) || [])[1] || '';
+      const slot = at('ad-slot');
+      if (/^\d{6,20}$/.test(slot)) units.push({ slot, format: at('ad-format'), layout: at('ad-layout'), key: at('ad-layout-key'), full: at('full-width-responsive') });
+    }
+    if (unit.trim() && !units.length) return { error: 'Kode unit iklan harus berisi tag ins dengan data-ad-slot' };
+    return { v: { client: ids[0], units } };
+  }
+
+  function showAdsense(c) {
+    if (!c.client) return { head: '', unit: '' };
+    const attr = (n, v) => (v ? '\n     data-' + n + '="' + v + '"' : '');
+    return {
+      head: '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + c.client + '"\n     crossorigin="anonymous"></script>',
+      unit: (c.units || []).map((u) => '<ins class="adsbygoogle"\n     style="display:block"' + attr('ad-client', c.client) + attr('ad-slot', u.slot) + attr('ad-format', u.format) + attr('ad-layout', u.layout) + attr('ad-layout-key', u.key) + attr('full-width-responsive', u.full) + '></ins>').join('\n'),
+    };
   }
 
   // (ipadmin4) IP admin cadangan di DB (admin_state kunci ipdb), cache 60 detik per isolate.
@@ -171,6 +212,14 @@ export function createAdsManager({ db, json, SEC, adminSend, hitLimited }) {
     if (act === 'logout') { await d.prepare('DELETE FROM adm_kv WHERE k = ?').bind(sk).run(); return reply({ ok: true }, 200, { 'Set-Cookie': '__Host-adm=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict' }); }
     if (act === 'list') return reply({ rows: (await d.prepare('SELECT slot, img, link, alt FROM promo').all()).results || [], slots: SLOTS });
     if (act === 'stats') return reply(await stats(d, b));
+    if (act === 'adsense') { adc.t = 0; return reply(showAdsense(await adsense(env))); }
+    if (act === 'adsense-save') {
+      const r = parseAdsense(String(b.head || '').slice(0, 4000), String(b.unit || '').slice(0, 20000));
+      if (r.error) return reply({ error: r.error }, 400);
+      await d.prepare('INSERT OR REPLACE INTO adsense (k, v) VALUES (?, ?)').bind('cfg', JSON.stringify(r.v)).run();
+      adc = { t: Date.now(), v: r.v };
+      return reply(showAdsense(r.v));
+    }
     if (act === 'save' || act === 'delete') {
       if (!has(SLOTS, b.slot)) return reply({ error: 'Slot salah' }, 400);
       if (act === 'delete') await d.prepare('DELETE FROM promo WHERE slot = ?').bind(b.slot).run();
@@ -194,5 +243,5 @@ export function createAdsManager({ db, json, SEC, adminSend, hitLimited }) {
     });
   }
 
-  return { promo, track, visit, admin, page };
+  return { promo, track, visit, admin, page, adsense };
 }

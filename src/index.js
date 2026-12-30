@@ -835,6 +835,21 @@ const SEO_PAGES = {
   },
   '/raffle': RAFFLE.seo,
   '/testnet5': TESTNET5.seo,
+  '/terms': {
+    k: 'terms',
+    title: 'Terms of Use – Mempool.my.id',
+    desc: 'Terms that apply when you use the Mempool.my.id Bitcoin explorer and tools.',
+  },
+  '/disclaimer': {
+    k: 'disclaimer',
+    title: 'Disclaimer – Mempool.my.id',
+    desc: 'Data accuracy limits, no financial advice, and liability notes for Mempool.my.id.',
+  },
+  '/privacy': {
+    k: 'privacy',
+    title: 'Privacy and Google AdSense – Mempool.my.id',
+    desc: 'How Mempool.my.id processes data and how Google AdSense cookies are used for advertising.',
+  },
   '/contact': {
     k: 'contact',
     title: 'Contact Mempool.my.id – Feedback and Support',
@@ -1095,7 +1110,7 @@ const PAGE_MIN = (() => {
 })();
 const SUB_RE = /__(?:LANG|SEO_MAP|SEO_LD|SEO_TITLE|SEO_DESC|SEO_URL|SEO_IMG|HTML_LANG|NONCE|BOOT|SITE_NAME|SITEKEY|REPO_LINK|GEO|CO)__/g;
 
-function pageResponse(env, boot, lang, pth, base, cc, co) {
+function pageResponse(env, boot, lang, pth, base, cc, co, ad) {
   const nonce = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16))));
   const subs = {};
   const name = siteName(env);
@@ -1137,6 +1152,11 @@ function pageResponse(env, boot, lang, pth, base, cc, co) {
   for (const K of ['Explorer Bitcoin: fee, mempool, block, mining dan Lightning.', 'Halaman ini membutuhkan JavaScript untuk menampilkan data live.']) {
     if (LD.strings && LD.strings[K]) html = html.split(K).join(escAttr(LD.strings[K]));
   }
+  // AdSense: dipasang hanya bila ID penerbit diisi di adsmanager.
+  if (ad) {
+    const tag = '<meta name="google-adsense-account" content="' + ad + '"><script async nonce="' + nonce + '" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ad + '" crossorigin="anonymous"></script>';
+    html = html.replace('</head>', () => tag + '</head>');
+  }
   const csp = [
     "default-src 'self'",
     "script-src 'self' 'nonce-" + nonce + "' https://challenges.cloudflare.com",
@@ -1148,13 +1168,23 @@ function pageResponse(env, boot, lang, pth, base, cc, co) {
     "base-uri 'none'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-  ].join('; ');
-  return new Response(html, {
+  ];
+  // Google hanya mendukung CSP berbasis nonce (strict-dynamic), bukan daftar domain.
+  const adCsp = {
+    'default-src': "default-src 'self' https:",
+    'script-src': "script-src 'nonce-" + nonce + "' 'strict-dynamic' 'unsafe-inline' 'unsafe-eval' https:",
+    'style-src': "style-src 'self' 'unsafe-inline' https:",
+    'img-src': "img-src 'self' data: blob: https:",
+    'connect-src': csp[4] + ' https:',
+    'frame-src': "frame-src 'self' https:",
+  };
+  const policy = (ad ? csp.map((d) => adCsp[d.split(' ')[0]] || d) : csp).join('; ');
+  const res = new Response(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-cache',
       'Vary': 'Cookie, Accept-Language',
-      'Content-Security-Policy': csp,
+      'Content-Security-Policy': policy,
       'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
       'X-Frame-Options': 'DENY',
       'Cross-Origin-Opener-Policy': 'same-origin',
@@ -1162,6 +1192,11 @@ function pageResponse(env, boot, lang, pth, base, cc, co) {
       ...SEC,
     },
   });
+  if (ad) {
+    res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  }
+  return res;
 }
 
 const QUOTA_LEVELS = [50, 75, 90, 95, 99];
@@ -1316,6 +1351,9 @@ const SITEMAP_META = {
   source: ['monthly', '0.5', 0],
   learn: ['monthly', '0.6', 0],
   contact: ['monthly', '0.4', 0],
+  terms: ['yearly', '0.3', 0],
+  disclaimer: ['yearly', '0.3', 0],
+  privacy: ['yearly', '0.3', 0],
 };
 
 function sitemapXml(base) {
@@ -1710,6 +1748,10 @@ export default {
       return new Response(request.method === 'HEAD' ? null : 'Contact: ' + sb + '/contact\nExpires: ' + new Date(Date.now() + 300 * 864e5).toISOString() + '\nPreferred-Languages: id, en\nCanonical: ' + sb + '/.well-known/security.txt\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400', ...SEC } });
     }
 
+    if (url.pathname === '/ads.txt') {
+      const c = (await ADS.adsense(env)).client;
+      return new Response(c ? 'google.com, ' + c.slice(3) + ', DIRECT, f08c47fec0942fa0\n' : 'not found\n', { status: c ? 200 : 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300', ...SEC } });
+    }
     if (url.pathname === '/robots.txt') {
       return new Response('User-agent: Twitterbot\nDisallow:\n\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ' + seoBase(env, url) + '/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });
     }
@@ -1757,8 +1799,8 @@ export default {
     if ((request.method === 'GET' || request.method === 'HEAD') && (dyn || Object.prototype.hasOwnProperty.call(SEO_PAGES, seoPath(url.pathname)))) {
       if (seoPath(url.pathname) !== url.pathname) return Response.redirect(url.origin + seoPath(url.pathname) + url.search, 301);
       const lg = pickLang(request, url);
-      const [bd, co] = await Promise.all([bootData(env), Promise.race([CHAT.online(env), sleep(300).then(() => true)])]);
-      const res = pageResponse(env, bd, lg, url.pathname, seoBase(env, url), request.cf && request.cf.country, co);
+      const [bd, co, ad] = await Promise.all([bootData(env), Promise.race([CHAT.online(env), sleep(300).then(() => true)]), ADS.adsense(env)]);
+      const res = pageResponse(env, bd, lg, url.pathname, seoBase(env, url), request.cf && request.cf.country, co, ad && ad.client);
       if (dyn) res.headers.set('X-Robots-Tag', 'noindex, follow');
       if (url.searchParams.get('lang')) res.headers.append('Set-Cookie', 'lang=' + lg + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
       return res;
