@@ -1481,7 +1481,7 @@ async function sourceReport(env, now) {
       try {
         const r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
           method: 'POST',
-          headers: { Authorization: 'Bearer ' + env.CF_API_TOKEN, 'Content-Type': 'application/json' },
+          headers: { Authorization: 'Bearer ' + (env.DUAL_ANALYTICS || env.CF_API_TOKEN), 'Content-Type': 'application/json' },
           body: JSON.stringify({ query: 'query ($zone: String!, $h0: Time!, $now: Time!) { viewer { zones(filter: { zoneTag: $zone }) { g: httpRequestsAdaptiveGroups(limit: 5, filter: { datetime_geq: $h0, datetime_leq: $now, requestSource: "eyeball" }, orderBy: [count_DESC]) { count dimensions { ' + dim + ' } } } } }', variables: { zone, h0: v.h0, now: v.now } }),
           signal: AbortSignal.timeout(8000),
         });
