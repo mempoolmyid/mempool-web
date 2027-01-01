@@ -25,7 +25,7 @@ Set lewat `npx wrangler secret put NAMA --env production`.
 | `TELEGRAM_BOT_TOKEN` | Token bot Telegram pengirim kode login |
 | `ADMINGRAM` | Chat ID Telegram penerima kode |
 
-Binding D1 memakai yang sudah ada (`stagingconnect` atau `connecttodb`). Tabel dibuat otomatis: `adm_kv`, `promo`, `ads_stat`.
+Binding D1 memakai yang sudah ada (`connecttodb`). Tabel dibuat otomatis: `adm_kv`, `promo`, `ads_stat`.
 
 ## Slot iklan
 
@@ -56,7 +56,7 @@ Logo di kiri atas diambil dari `/asset/logo` (tabel `siteasset` yang sudah dipak
 
 Kunjungan dari IP admin tidak masuk analitik. Kirim `/cekip` di Telegram, buka tautannya di perangkat yang mau didaftarkan (PC atau HP), lalu tekan **Simpan var**. IP pertama disimpan ke secret `IP_ADMIN`, IP berikutnya ke `IP_ADMIN_2` sampai `IP_ADMIN_5`, masing-masing dengan nama (ADMIN PC, ADMIN MOBILE, atau nama lain) di tabel `admin_state` (kunci `ipn_IP_ADMIN` dst).
 
-- Secret dibuat lewat API Cloudflare di Worker `btcfee` (live) dan `mempool-web` (staging) (ganti lewat variable `WORKER_NAMES`, pisah koma). Secret `DUAL_ANALYTICS` (token API) perlu izin Workers Scripts Edit, `CF_API_TOKEN` lama tetap untuk laporan kuota.
+- Secret dibuat lewat API Cloudflare di Worker `btcfee` (ganti lewat variable `WORKER_NAMES`, pisah koma). Secret `DUAL_ANALYTICS` (token API) perlu izin Workers Scripts Edit, `CF_API_TOKEN` lama tetap untuk laporan kuota.
 - Hanya IP admin yang disimpan. IP pengunjung lain tidak pernah disimpan, hanya dibandingkan di memori saat beacon masuk.
 - Hapus IP admin dengan menghapus secret `IP_ADMIN*` di Cloudflare.
-- Kalau secret gagal dibuat (misalnya izin token kurang), IP admin otomatis disimpan di tabel `admin_state` (kunci `ipdb`). DB dipakai bersama staging dan live, jadi berlaku di dua-duanya, dengan jeda sekitar 1 menit karena cache. Hapus dengan mengosongkan kunci `ipdb`.
+- Kalau secret gagal dibuat (misalnya izin token kurang), IP admin otomatis disimpan di tabel `admin_state` (kunci `ipdb`). Berlaku dengan jeda sekitar 1 menit karena cache. Hapus dengan mengosongkan kunci `ipdb`.

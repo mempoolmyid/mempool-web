@@ -703,6 +703,7 @@ if(b&&!RF.busy)b.disabled=RF.tip<RF.ann.drawBlockHeight+2||rfExp(RF.ann)}
 /* Polls the latest block while the draw step is open */
 async function rfTick(){
 if(!$('rfbk')||RF.step!==3||!RF.ann){clearInterval(RF.tm);RF.tm=0;return}
+if(document.hidden||window.__idle)return;
 try{await rfTip()}catch(e){return}
 rfBlockUp()}
 
@@ -793,6 +794,7 @@ function rfPendWatch(alive,dh){
 clearTimeout(RF.pw);
 RF.pw=setTimeout(async()=>{
 if(!alive()||!$('rfvo'))return;
+if(document.hidden||window.__idle){rfPendWatch(alive,dh);return}
 let t=null;try{t=await rfTip()}catch(e){}
 if(!alive()||!$('rfvo'))return;
 {const cb=$('rfcb');if(cb&&t)cb.textContent='#'+f(t.height)}
@@ -856,7 +858,7 @@ function rfPqTick(){
 clearTimeout(RF.pqt);
 RF.pqt=setTimeout(async()=>{
 const b=$('rfpq');if(!b)return;
-if(!document.hidden&&b.offsetParent!==null&&RF.step===4){
+if(!document.hidden&&!window.__idle&&b.offsetParent!==null&&RF.step===4){
 try{const t=await rfTip();if(RF.pq){RF.pq.tip=t.height;rfPqDraw()}}catch(e){}
 if(!RF.pq||Date.now()-RF.pq.at>300000)rfPqLoad()}
 rfPqTick()},30000)}

@@ -591,5 +591,9 @@ export default {
     'Anda juga dapat menghapus atau memblokir cookie lewat pengaturan browser. Sebagian fitur bisa terpengaruh.': '',
     'Setelan Iklan Google': '',
     'Cara Google memakai data': '',
+    'Halaman dijeda': '',
+    'Tidak ada aktivitas selama 5 menit, jadi pembaruan data dihentikan. Muat ulang halaman untuk sinkron dengan data terbaru.': '',
+    'Muat ulang': '',
+    'Tutup': '',
   },
 };

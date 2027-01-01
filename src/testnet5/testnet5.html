@@ -50,7 +50,7 @@ if(T5.n++%2===0){put('p',T5P);put('fc',T5X+'/faucet')}
 }
 function t5Init(){
 clearInterval(T5.timer);T5.n=0;t5Load();
-T5.timer=setInterval(()=>{if(cur!=='testnet5'){clearInterval(T5.timer);return}if(!document.hidden)t5Load()},30000);
+T5.timer=setInterval(()=>{if(cur!=='testnet5'){clearInterval(T5.timer);return}if(!document.hidden&&!window.__idle)t5Load()},30000);
 }
 const t5Tag=v=>esc(String(v||'').replace(/\s*[-|·]?\s*https?:\/\/\S+/g,'').replace(/\[[^\]]*\]/g,'').replace(/^[\s\/]*(mined\s+(with|by)\s+)?/i,'').replace(/[\s\/]+$/,'').trim()||'-');
 const T5ST={witness_v0_keyhash:'v0_p2wpkh',witness_v0_scripthash:'v0_p2wsh',witness_v1_taproot:'v1_p2tr',pubkeyhash:'p2pkh',scripthash:'p2sh',nulldata:'op_return'};

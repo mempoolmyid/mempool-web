@@ -32,7 +32,7 @@
 // rf16 link channel saja. Tabel users hanya mencerminkan ALLOW. Link cek di pesan selalu memakai domain situs (siteOf), bukan domain Worker.
 // rf16 Arsip GitHub. Raffle (saat pengumuman) dan pemenang (saat pesan pemenang) ditulis sebagai file BARU lewat API Contents tanpa sha,
 // rf16 jadi GitHub menolak bila file sudah ada dan Worker tidak pernah menimpa. Nama file adalah Announcement ID.
-// rf18 Link tombol Check the result mengikuti halaman yang dibuka. Dari staging dipakai STAGING_DOMAIN, dari live domain situs (siteOf dan baseOf).
+// rf18 Link tombol Check the result memakai domain situs (siteOf dan baseOf).
 // rf18 Pesan selamat datang hanya bahasa Inggris. Deskripsi bot (tampil sebelum /start) berisi peringatan jangan Start, dipasang sekali oleh botProfile.
 // rf19 Batas waktu undian. Pengumuman hanya diterima (dikirim dan diarsipkan) bila blok undian BELUM ditambang, supaya tidak ada pengumuman yang dibuat
 // rf19 setelah hasilnya terlihat. Arsip raffles memuat archivedAtTipHeight. Pemenang hanya dikirim cron setelah 3 konfirmasi.
@@ -135,24 +135,15 @@ const CHANNEL_URL = 'https://t.me/raffleann', SITE_DEF = 'mempool.my.id';
 // rf16 Variable RAFFLE_GH_REPO boleh mengganti repo. GH_TRIES = percobaan arsip sebelum pesan pemenang tetap dikirim tanpa arsip.
 const GH_REPO = 'mempoolmyid/raffle', GH_BRANCH = 'main', GH_TRIES = 5, GH_FIND = 5;
 
-// rf18 Domain link cek mengikuti halaman. STAGING_DOMAIN (lengkap dengan https, penutup / dibuang) dipakai bila halaman dibuka dari host staging
-// rf18 (host sama dengan STAGING_DOMAIN atau berakhiran workers.dev). Selain itu CUSTDOMAIN, kalau kosong atau workers.dev dipakai mempool.my.id.
-const stagingOf = (env) => {
-  let v = cv(env && env.STAGING_DOMAIN).toLowerCase().replace(/\/+$/, '');
-  if (v && !/^https?:\/\//.test(v)) v = 'https://' + v;
-  v = v.replace(/^http:/, 'https:');
-  return /^https:\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?::\d+)?$/.test(v) ? v : '';
-};
-const siteOf = (env, url) => {
-  const st = stagingOf(env), host = url && url.hostname ? String(url.hostname).toLowerCase() : '';
-  if (st && host && (/\.workers\.dev$/.test(host) || st.replace(/^https:\/\//, '').replace(/:\d+$/, '') === host)) return st;
+// rf18 Domain link cek. CUSTDOMAIN, kalau kosong atau workers.dev dipakai mempool.my.id.
+const siteOf = (env) => {
   const h = String((env && env.CUSTDOMAIN) || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[\/?#].*$/, '');
   return 'https://' + (/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(h) && !/\.workers\.dev$/.test(h) ? h : SITE_DEF);
 };
-// rf18 Domain yang tersimpan di kolom origin tabel pending, dipakai cron. Domain workers.dev hanya diterima bila sama dengan STAGING_DOMAIN.
+// rf18 Domain yang tersimpan di kolom origin tabel pending, dipakai cron. Domain workers.dev ditolak.
 const baseOf = (env, o) => {
   const s = String(o || '').toLowerCase().replace(/\/+$/, '');
-  if (/^https:\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?::\d+)?$/.test(s) && (!/\.workers\.dev(?::\d+)?$/.test(s) || s === stagingOf(env))) return s;
+  if (/^https:\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?::\d+)?$/.test(s) && !/\.workers\.dev(?::\d+)?$/.test(s)) return s;
   return siteOf(env);
 };
 

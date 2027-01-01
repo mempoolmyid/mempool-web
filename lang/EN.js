@@ -911,5 +911,8 @@ export default {
     'Anda juga dapat menghapus atau memblokir cookie lewat pengaturan browser. Sebagian fitur bisa terpengaruh.': 'You can also delete or block cookies in your browser settings. Some features may be affected.',
     'Setelan Iklan Google': 'Google Ads Settings',
     'Cara Google memakai data': 'How Google uses data',
+    'Halaman dijeda': 'Page paused',
+    'Tidak ada aktivitas selama 5 menit, jadi pembaruan data dihentikan. Muat ulang halaman untuk sinkron dengan data terbaru.': 'No activity for 5 minutes, so data updates have stopped. Reload the page to sync with the latest data.',
+    'Muat ulang': 'Reload',
   },
 };

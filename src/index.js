@@ -10,7 +10,7 @@ import { TESTNET5 } from './testnet5/index.js';
 
 const PAGE = PAGE_SRC.replace('/*__RAFFLE_CSS__*/', () => RAFFLE.css).replace('/*__RAFFLE_JS__*/', () => RAFFLE.js).replace('/*__T5_CSS__*/', () => TESTNET5.css).replace('/*__T5_JS__*/', () => TESTNET5.js);
 
-const db = (env) => env.stagingconnect || env.connecttodb;
+const db = (env) => env.connecttodb;
 
 const BASES = ['https://mempool.space', 'https://mempool.emzy.de', 'https://mempool.bitmixlist.org'];
 const UA = 'mempool.my.id/1.0';
@@ -1462,6 +1462,42 @@ async function pruneShare(env) {
 
 const tgHex = async (env) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tg:' + (env.TG_WEBHOOK_SECRET || env.TELEGRAM_BOT_TOKEN)))), (b) => b.toString(16).padStart(2, '0')).join('');
 
+// Rincian sumber request 1 jam terakhir. Per Worker selalu ada, path dan user agent butuh CF_ZONE_ID (boleh beberapa, pisah koma).
+async function sourceReport(env, now) {
+  const why = (e) => String(e && e.message || e).slice(0, 120);
+  const v = { acc: env.CF_ACCOUNT_ID, h0: new Date(now - 3600000).toISOString(), now: new Date(now).toISOString() };
+  const out = ['', '\u{1F50E} Sumber request 1 jam terakhir'];
+  try {
+    const a = await cfGql(env, 'query ($acc: String!, $h0: Time!, $now: Time!) { viewer { accounts(filter: { accountTag: $acc }) { w: workersInvocationsAdaptive(limit: 5, filter: { datetime_geq: $h0, datetime_leq: $now }, orderBy: [sum_requests_DESC]) { sum { requests } dimensions { scriptName } } } } }', v, 1);
+    out.push('Per Worker:');
+    for (const x of a.w) out.push('- ' + x.dimensions.scriptName + ': ' + nfmt(x.sum.requests));
+  } catch (e) { out.push('Per Worker: gagal diambil (' + why(e) + ')'); }
+  const zones = String(env.CF_ZONE_ID || '').split(',').map((s) => s.trim()).filter((s) => /^[a-f0-9]{32}$/i.test(s)).slice(0, 4);
+  if (!zones.length) { out.push('Path dan user agent: isi variable CF_ZONE_ID untuk menampilkan.'); return out; }
+  for (const [label, dim] of [['Path teratas', 'clientRequestPath'], ['User agent teratas', 'userAgent']]) {
+    const sum = new Map();
+    let err = '';
+    for (const zone of zones) {
+      try {
+        const r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + env.CF_API_TOKEN, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: 'query ($zone: String!, $h0: Time!, $now: Time!) { viewer { zones(filter: { zoneTag: $zone }) { g: httpRequestsAdaptiveGroups(limit: 5, filter: { datetime_geq: $h0, datetime_leq: $now, requestSource: "eyeball" }, orderBy: [count_DESC]) { count dimensions { ' + dim + ' } } } } }', variables: { zone, h0: v.h0, now: v.now } }),
+          signal: AbortSignal.timeout(8000),
+        });
+        const j = await r.json();
+        if (j.errors && j.errors.length) throw new Error(j.errors[0].message);
+        const z = j.data.viewer.zones[0];
+        if (!z) throw new Error('zona tidak ditemukan (periksa CF_ZONE_ID)');
+        for (const x of z.g) { const k = String(x.dimensions[dim] || '(kosong)').slice(0, 70); sum.set(k, (sum.get(k) || 0) + x.count); }
+      } catch (e) { err = why(e); }
+    }
+    if (sum.size) { out.push(label + ':'); for (const [k, n] of [...sum].sort((a, b) => b[1] - a[1]).slice(0, 5)) out.push('- ' + nfmt(n) + 'x ' + k); }
+    if (err) out.push(label + ': gagal diambil (' + err + ')');
+  }
+  return out;
+}
+
 async function quotaReport(env, now) {
   const limit = Number(env.CF_REQ_LIMIT) || 100000;
   const d1Write = Number(env.CF_D1_WRITE_LIMIT) || 100000;
@@ -1500,7 +1536,8 @@ async function quotaReport(env, now) {
     const v = (r && r.v) || 0, c = (r && r.c) || 0;
     out.push('Iklan hari ini (WIB): dimuat ' + nfmt(r && r.s) + ', tayangan ' + nfmt(v) + ', klik ' + nfmt(c) + ', CTR ' + (v ? (c / v * 100).toFixed(2) : '0.00') + '%');
   } catch (e) {}
-  return out.join('\n');
+  if (env.CF_API_TOKEN && env.CF_ACCOUNT_ID) out.push(...(await sourceReport(env, now)));
+  return out.join('\n').slice(0, 4000);
 }
 
 // === IPADMIN === (ipadmin1) (ipadmin2) IP admin disimpan sebagai secret IP_ADMIN, IP_ADMIN_2, dst. Hanya IP admin yang disimpan, IP pengunjung tidak pernah disimpan.
@@ -1512,7 +1549,7 @@ const ipaClean = (s) => String(s || '').replace(/[^A-Za-z0-9 ._-]/g, '').replace
 const ipaRnd = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => b.toString(16).padStart(2, '0')).join('');
 const ipaBtn = (text, data) => ({ text, callback_data: data });
 
-// (ipadmin4) Cadangan: kalau secret gagal dibuat, IP admin disimpan di DB (admin_state kunci ipdb). DB dipakai bersama staging dan live.
+// (ipadmin4) Cadangan: kalau secret gagal dibuat, IP admin disimpan di DB (admin_state kunci ipdb). Disimpan di DB.
 const ipaDbGet = async (env) => { try { const l = JSON.parse((await adminGet(env, 'ipdb')) || '[]'); return Array.isArray(l) ? l.filter((x) => x && x.slot && x.ip) : []; } catch (e) { return []; } };
 async function ipaAll(env) {
   const o = [];
@@ -1602,7 +1639,7 @@ async function ipaPutSecret(env, name, value) {
   const out = { ok: [], fail: [] };
   const tok = String(env.DUAL_ANALYTICS || env.CF_API_TOKEN || '').trim();
   if (!tok || !env.CF_ACCOUNT_ID) { out.fail.push('DUAL_ANALYTICS atau CF_ACCOUNT_ID belum di-set'); return out; }
-  const ws = String(env.WORKER_NAMES || 'btcfee,mempool-web').split(',').map((s) => s.trim()).filter((s) => /^[A-Za-z0-9_-]{1,63}$/.test(s));
+  const ws = String(env.WORKER_NAMES || 'btcfee').split(',').map((s) => s.trim()).filter((s) => /^[A-Za-z0-9_-]{1,63}$/.test(s));
   for (const w of ws) {
     try {
       const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + env.CF_ACCOUNT_ID + '/workers/scripts/' + w + '/secrets', {
@@ -1652,7 +1689,7 @@ async function ipaCallback(cq, env) {
       nl.push({ slot, ip: p.ip, name: p.name });
       await adminSet(env, 'ipdb', JSON.stringify(nl));
       if ((await ipaDbGet(env)).some((x) => x.ip === p.ip)) {
-        await edit('✅ Tersimpan di database: ' + slot + ' = ' + p.ip + ' (' + p.name + ').\nSecret Cloudflare gagal dibuat (' + r.fail.join(', ') + '), jadi IP disimpan di database yang dipakai bersama staging dan live. Kunjungan dari IP ini tidak dihitung di analitik iklan dalam sekitar 1 menit.');
+        await edit('✅ Tersimpan di database: ' + slot + ' = ' + p.ip + ' (' + p.name + ').\nSecret Cloudflare gagal dibuat (' + r.fail.join(', ') + '), jadi IP disimpan di database. Kunjungan dari IP ini tidak dihitung di analitik iklan dalam sekitar 1 menit.');
         return;
       }
       await edit('❗ Gagal membuat secret ' + slot + ': ' + r.fail.join(', ') + '\nPastikan token DUAL_ANALYTICS punya izin Workers Scripts Edit. Cara manual: npx wrangler secret put ' + slot + ' --env production, lalu isi dengan ' + p.ip);
