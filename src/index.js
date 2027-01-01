@@ -10,7 +10,7 @@ import { TESTNET5 } from './testnet5/index.js';
 
 const PAGE = PAGE_SRC.replace('/*__RAFFLE_CSS__*/', () => RAFFLE.css).replace('/*__RAFFLE_JS__*/', () => RAFFLE.js).replace('/*__T5_CSS__*/', () => TESTNET5.css).replace('/*__T5_JS__*/', () => TESTNET5.js);
 
-const db = (env) => env.connecttodb;
+const db = (env) => env.connecttodb || env.stagingconnect;
 
 const BASES = ['https://mempool.space', 'https://mempool.emzy.de', 'https://mempool.bitmixlist.org'];
 const UA = 'mempool.my.id/1.0';

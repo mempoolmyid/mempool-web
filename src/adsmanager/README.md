@@ -25,7 +25,7 @@ Set lewat `npx wrangler secret put NAMA --env production`.
 | `TELEGRAM_BOT_TOKEN` | Token bot Telegram pengirim kode login |
 | `ADMINGRAM` | Chat ID Telegram penerima kode |
 
-Binding D1 memakai yang sudah ada (`connecttodb`). Tabel dibuat otomatis: `adm_kv`, `promo`, `ads_stat`.
+Binding D1 memakai yang sudah ada (`connecttodb` atau `stagingconnect`). Tabel dibuat otomatis: `adm_kv`, `promo`, `ads_stat`.
 
 ## Slot iklan
 
